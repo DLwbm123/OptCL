@@ -24,11 +24,12 @@ def project(candidate, center, radius):
     return center + np.minimum(1., radius / np.maximum(length, 1e-100))[..., None] * offset
 
 
-def simulate(geometry, case, seeds):
+def simulate(geometry, case, seeds, three_batch=None):
     # Axes are stream, policy, parameter. Samples are shared across policies.
+    arms = ARMS if three_batch is None else ('protect', 'old_rms', 'batch_three', 'batch')
     group = len(seeds)
     rngs = [np.random.default_rng([int(seed), geometry, case]) for seed in seeds]
-    theta = np.zeros((group, len(ARMS), D))
+    theta = np.zeros((group, len(arms), D))
     m, anchor = np.zeros_like(theta), theta.copy()
     constant, cross, variance, evidence = np.zeros((4, group, len(ARMS)))
     omega = 0.
@@ -72,7 +73,12 @@ def simulate(geometry, case, seeds):
                     alerts &= mnorm > 0
                 variance = BETA * variance + (1 - BETA) * delta**2
                 cross += (1 - BETA**2) / (1 - BETA**(n+1)) * (ell-cross)
-        m = BETA * m + (1 - BETA) * g
+        next_m = BETA * m + (1 - BETA) * g
+        if three_batch is not None:
+            # Column two contains the three-batch policy in the follow-up.
+            alerts[:, 2] = three_batch(n, x[:, 2], se[:, 2], mnorm[:, 2],
+                                        dot(m[:, 2], next_m[:, 2]))
+        m = next_m
         offset = theta - anchor
         s2 = ETA**2 * g2
         A = 1 + s2 * omega / (2 * BUDGET)
@@ -109,7 +115,7 @@ def simulate(geometry, case, seeds):
     old[..., 0] += 4
     metrics['end_old_loss'] = .125 * dot(old, old)
     for i, seed in enumerate(seeds):
-        for j, arm in enumerate(ARMS):
+        for j, arm in enumerate(arms):
             yield dict(geometry=('iso','rank1')[geometry],
                        case=('static','variance','reverse','joint')[case],
                        seed=seed, arm=arm, **{k: v[i,j] for k,v in metrics.items()})
