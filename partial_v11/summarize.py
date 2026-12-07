@@ -1,5 +1,6 @@
 """Validate and summarize one completed run from its result directory."""
 import csv
+import json
 import statistics as stats
 from pathlib import Path
 
@@ -32,6 +33,39 @@ def summarize():
             state=max(int(r['state_bytes']) for r in group)/max(int(r['state_bytes']) for r in ref)
             peak=max(int(r['peak_cuda_bytes']) for r in group)/2**20
             out.append(f"| {case} | {arm} | {len(group)} | {partial} | {hit} | {passed} | {means(group,'Lu_at_joint'):.5g} | {steps:.2f} | {steps/means(ref,'joint_step'):.3f} | {means(group,'ms')/means(ref,'ms'):.3f} | {state:.3f} | {peak:.2f} |")
+    out+=['','## Admissions before interference','',
+          'Coverage is squared projection onto the protected span. The 0.90 coverage cutoff below is descriptive. '
+          'False admissions count old-phase directions with a measured population error above .0025; '
+          'off-span directions without an identifiable old response are excluded from that denominator.','',
+          '| Case | Arm | Eligible strong directions covered / acquired | Mean u coverage | Mean w coverage | '
+          'False / scored admissions | Median first old-phase admission |',
+          '|---|---|---:|---:|---:|---:|---:|']
+    for case in ('main','coordinate','zero','short_fit','offset'):
+        for arm in ('adam','whole','raw','white','oracle'):
+            group=[r for r in rows if (r['case'],r['arm'])==(case,arm)]
+            eligible=[r for r in group if float(r['Lu_switch'])<=.0025]
+            covered=sum(float(r['u_coverage'])>=.90 for r in eligible)
+            first=[]
+            risks=[]
+            for row in group:
+                old=[e for e in json.loads(row['promotions']) if e[0]<=int(row['warm'])]
+                if old:
+                    first.append(old[0][0])
+                risks.extend(e[3] for e in old if e[3] is not None)
+            median=stats.median(first) if first else '—'
+            out.append(f"| {case} | {arm} | {covered}/{len(eligible)} | {means(group,'u_coverage'):.3f} | {means(group,'w_coverage'):.3f} | {sum(r>.0025 for r in risks)}/{len(risks)} | {median} |")
+    if json.loads(Path('runtime.json').read_text()).get('physical_devices')==[6,7]:
+        out+=['','## Timing by physical GPU on the main stream','',
+              'Each time ratio uses the same seeds and physical GPU as its Adam reference. Each method runs through its own joint target or the common cap.','',
+              '| Arm | GPU 6 mean ms | Ratio | GPU 7 mean ms | Ratio |','|---|---:|---:|---:|---:|']
+        for arm in ('adam','whole','raw','white','oracle'):
+            cells=[]
+            for parity in (0,1):
+                subset=[r for r in rows if r['case']=='main' and int(r['seed'])%2==parity]
+                ms=means([r for r in subset if r['arm']==arm],'ms')
+                baseline=means([r for r in subset if r['arm']=='adam'],'ms')
+                cells.extend((f'{ms:.2f}',f'{ms/baseline:.3f}'))
+            out.append('| '+' | '.join([arm]+cells)+' |')
     data=read('reuse.csv')
     ratios=[]
     for rep in range(7):
