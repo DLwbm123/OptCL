@@ -115,6 +115,9 @@ class Partial(Memory):
         left,right=(e*q[:,None]).chunk(2)
         return float(left.mean(0) @ right.mean(0))/(2*e.size(1))
 
+    def nomination_moment(self,z,e):
+        return e.T @ z/len(z)
+
     def nominate(self,z,e):
         eig,v=torch.linalg.eigh(self.cov)
         supported=eig>max(1e-12,float(eig[-1])*1e-8)
@@ -123,7 +126,7 @@ class Partial(Memory):
             return
         scale=eig.sqrt() if self.whiten else torch.ones_like(eig)
         coordinates=v/scale
-        moment=(e.T @ z/len(z)) @ coordinates
+        moment=self.nomination_moment(z,e) @ coordinates
         q=torch.linalg.svd(moment,full_matrices=False)[2][-1]
         self.coordinate=coordinates @ q
         self.expected=float(self.coordinate @ self.cov @ self.coordinate)
