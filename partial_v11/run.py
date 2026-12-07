@@ -2,6 +2,7 @@
 import csv
 import gzip
 import json
+import os
 import random
 from pathlib import Path
 from time import perf_counter
@@ -187,11 +188,24 @@ def main():
     device=torch.device('cuda:0')
     with open('runtime.json','x') as f:
         json.dump(dict(torch=torch.__version__,gpu=torch.cuda.get_device_name(device),cuda=torch.version.cuda),f)
-    warm=selection(device)
-    if warm is None:
-        raise SystemExit('Calibration precondition failed; see selection.json')
-    print('Frozen warmup',warm,flush=True)
-    profile(device,warm)
+    phase=os.environ.get('RUN_PHASE','all')
+    if phase in ('all','setup'):
+        warm=selection(device)
+        if warm is None:
+            raise SystemExit('Calibration precondition failed; see selection.json')
+        print('Frozen warmup',warm,flush=True)
+        profile(device,warm)
+        if phase=='setup':
+            return
+    elif phase=='part':
+        warm=json.loads(Path('../setup/selection.json').read_text())['warm']
+        if warm is None:
+            raise SystemExit('Calibration precondition failed')
+    else:
+        raise ValueError('Unknown run phase')
+    parts=2 if phase=='part' else 1
+    part=int(os.environ.get('RUN_PART','0'))
+    assert 0<=part<parts
     with open('evaluation.csv','x',newline='') as f, gzip.open('curves.csv.gz','xt',compresslevel=2,newline='') as g:
         writer=None
         curves=csv.writer(g)
@@ -199,7 +213,7 @@ def main():
         for case in ('main','coordinate','zero','short_fit','offset'):
             seeds=range(86000,86064) if case=='main' else range(87000,87008)
             n=24 if case=='short_fit' else warm+5*(case=='offset')
-            for seed in seeds:
+            for seed in seeds[part::parts]:
                 data=stream(seed,case,n,device)
                 arms=list(ARMS)
                 random.Random(seed).shuffle(arms)
