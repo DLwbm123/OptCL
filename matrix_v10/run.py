@@ -113,11 +113,11 @@ def stream(seed, case):
     return data, warm, old_axes, teacher, new_axis, 2*c
 
 
-def trial(inputs, seed, case, arm, rate, curves=None):
+def trial(inputs, seed, case, arm, rate, curves=None, optimizer_cls=Optimizer):
     batches,warm,axes,teacher,new,target = inputs
     old_span = np.linalg.qr(axes.T)[0]
     w = np.zeros((M,D))
-    opt = Optimizer(arm,rate)
+    opt = optimizer_cls(arm,rate)
     old, fresh = [], []
     elapsed = [0.]
     peak = opt.state_bytes()
