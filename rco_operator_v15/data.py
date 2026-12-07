@@ -42,6 +42,8 @@ class World:
         kv=nv=v
         if self.stress in ('angle30','angle60','compatible'):
             kv=rotate(60 if self.stress=="angle30" else 30,0,3)
+        if self.stress=='compatible_mixed':
+            kv=rotate(45,0,1)
         if self.stress=='noise_axes':
             nv=rotate(45,1,3)
         if self.stress=='pure':
@@ -56,6 +58,15 @@ class World:
             mu=mu@torch.linalg.solve(h,free)@torch.linalg.solve(free.T@torch.linalg.solve(h,free),free.T)
             # Ensure unconstrained minimizer lies in the historical null space.
             mu=mu@h
+        if self.stress=='compatible_mixed':
+            free=kv[:,ks==0]
+            opt=torch.linalg.solve(h,mu.T).T@free@free.T
+            opt=.8*opt/torch.linalg.norm(opt)
+            mu=opt@h
+            assert torch.linalg.norm(opt@k)<1e-12
+            sensitive=kv[:,ks>0]
+            fraction=torch.linalg.norm(mu@sensitive)/torch.linalg.norm(mu)
+            assert .1<fraction<.99
         noise=(energy*(1-pi)).sqrt()
         samples=normal(2,256,4)
         coeff=samples.reshape(2,8,32,4).mean(2)*16*noise

@@ -1,0 +1,5 @@
+# Compatible stress correction, after main confirmation
+
+The original compatible case rotated within the historical range. The historical null space stayed invariant under H. Its feasible optimum was valid but its population gradient did not mix protected and free coordinates. Keep all original rows; do not use the original case as evidence for mixed-gradient compatibility.
+
+Use independent seeds 231000–231127 for this one repaired case, all original arms, the original frozen hyperparameters, b=.02, and real old moments. Rotate a sensitive and a free axis by 45 degrees. Project the unconstrained optimum onto the new history null space, fix its Frobenius norm at .8, and generate the population gradient by applying H to that optimum. Assert zero true historical cost, feasibility under radius one, and nontrivial protected/free gradient components. Retain the same sample noise model, finite geometry, old-input sampling and projection. Report raw and normalized loss gains, confidence intervals and failures; this separate descriptive correction cannot change the frozen P1 gate.
