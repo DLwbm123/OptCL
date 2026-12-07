@@ -83,6 +83,7 @@ def trial(data,seed,case,warm,arm,horizon=H,duplicate=False,partial_cls=Partial,
     cuda_sync(device)
     start=perf_counter()
     bookkeeping=0.
+    first_gate = getattr(mem, "observe_first", None)
     for t in range(warm+horizon+1):
         if audit is not None:
             audit(t,W,mem)
@@ -102,7 +103,10 @@ def trial(data,seed,case,warm,arm,horizon=H,duplicate=False,partial_cls=Partial,
         basis=None
         if isinstance(mem,(Whole,Partial)):
             observed=x[t] @ W.T-y[t] if duplicate and mem.previous is not None else e
-            basis=mem.observe(t+1,x[t],observed,y[t])
+            if first_gate is not None and mem.u.size(1)==0:
+                basis=first_gate(t+1,x[t],observed,y[t],W)
+            else:
+                basis=mem.observe(t+1,x[t],observed,y[t])
         elif arm=='oracle':
             indices=[i for i in (0,1) if not protected[i] and values[i]<=.0025]
             if indices:
@@ -114,6 +118,8 @@ def trial(data,seed,case,warm,arm,horizon=H,duplicate=False,partial_cls=Partial,
         W.addcdiv_(m,(v/(1-.999**(t+1))).sqrt()+1e-8,value=-.02/(1-.9**(t+1)))
         if mem:
             mem.protect(W)
+            if basis is not None and first_gate is not None and mem.u.size(1)==0:
+                basis=mem.check_write(W,t+1)
             if basis is not None:
                 mem.admit(W,basis)
                 cuda_sync(device)
