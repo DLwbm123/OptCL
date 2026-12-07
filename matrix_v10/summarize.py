@@ -42,3 +42,27 @@ for case in cases:
         values=['%.4g / %.4g'%(col(data,'old_'+str(t)).mean(),col(data,'new_'+str(t)).mean()) for t in (2,16,32,96)]
         out.append('| '+' | '.join([case,arm]+values)+' |')
 (root/'tables.md').write_text('\n'.join(out)+'\n')
+
+for folder,first,variants in (
+    ('results',83000,('adam','anchor','shared','soft_euclidean')),
+    ('fit_results',84000,('adam','soft_euclidean','fit'))):
+    target=root.parent/'cost'/folder
+    with (target/'evaluation.csv').open() as f:
+        cohort=list(csv.DictReader(f))
+    out=['# Independent evaluation at learning rate 0.02','',
+         'Paired percentile intervals resample the same 32 seeds across arms. Timing is CPU training time to the target.','',
+         '| Case | Arm | Acquired /32 | Hit /32 | Promoted before interference /32 | Old loss at switch | Old loss at target | Paired old difference vs Adam [95% CI] | Steps | Ratio | Training time (ms) | Time ratio | State (bytes) |',
+         '|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|']
+    for case in cases:
+        for arm in variants:
+            data=sorted((r for r in cohort if r['case']==case and r['arm']==arm),key=lambda r:int(r['seed']))
+            assert [int(r['seed']) for r in data]==list(range(first,first+32))
+            if arm=='adam':
+                ref=data
+            delta=col(data,'old_target')-col(ref,'old_target')
+            lo,hi=np.quantile(delta[boot].mean(axis=1),[.025,.975])
+            old=col(data,'old_acq')
+            hit=col(data,'hit')
+            ms=col(data,'ms').mean()
+            out.append(f"| {case} | {arm} | {sum(old<=.005)} | {sum(hit<=96)} | {sum(col(data,'promotion_at_switch')>0)} | {old.mean():.5g} | {col(data,'old_target').mean():.6g} | {delta.mean():.5g} [{lo:.5g}, {hi:.5g}] | {hit.mean():.2f} | {hit.mean()/col(ref,'hit').mean():.2f} | {ms:.3f} | {ms/col(ref,'ms').mean():.2f} | {int(max(col(data,'state_bytes')))} |")
+    (target/'tables.md').write_text('\n'.join(out)+'\n')

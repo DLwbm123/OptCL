@@ -33,15 +33,20 @@ class Optimizer:
         self.promoted = self.t
         self.previous = self.sketch = None
 
+    demand_limit = 1e-4
+
+    def window_signal(self,w,raw):
+        response = np.sum((w @ self.previous)**2)
+        self.ema = .9*self.ema + .1*response
+        return np.sum((raw @ self.previous)**2) / (
+            self.ema + (R/D)*np.sum(w*w) + 1e-12)
+
     def observe(self, x, w, raw):
         self.sketch += x.T @ x[:, :R]
         if self.previous is not None:
             self.energy += np.sum((x @ self.previous)**2)
             self.total += np.sum(x*x)
-            response = np.sum((w @ self.previous)**2)
-            self.ema = .9*self.ema + .1*response
-            self.demand += np.sum((raw @ self.previous)**2) / (
-                self.ema + (R/D)*np.sum(w*w) + 1e-12)
+            self.demand += self.window_signal(w,raw)
         if self.t % 16:
             return
         basis, s, _ = np.linalg.svd(self.sketch, full_matrices=False)
@@ -49,7 +54,7 @@ class Optimizer:
         if valid and self.previous is not None:
             cosine = np.linalg.svd(self.previous.T @ basis, compute_uv=False)[-1]
             stable = cosine**2 >= .99 and self.energy >= .000999*self.total
-            self.streak = self.streak+1 if stable and self.demand/16 <= 1e-4 else 0
+            self.streak = self.streak+1 if stable and self.demand/16 <= self.demand_limit else 0
         else:
             self.streak = 0
         if valid and (self.arm == 'immediate' or self.streak >= 2):
