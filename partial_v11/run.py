@@ -57,7 +57,7 @@ def cuda_sync(device):
         torch.cuda.synchronize(device)
 
 
-def trial(data,seed,case,warm,arm,horizon=H,duplicate=False):
+def trial(data,seed,case,warm,arm,horizon=H,duplicate=False,partial_cls=Partial,audit=None):
     x,y,W0,axes,teacher,probe=data
     W=W0.clone()
     m=torch.zeros_like(W)
@@ -67,7 +67,7 @@ def trial(data,seed,case,warm,arm,horizon=H,duplicate=False):
     if arm=='whole':
         mem=Whole(probe)
     elif arm in ('raw','white'):
-        mem=Partial(probe,arm=='white')
+        mem=partial_cls(probe,arm=='white')
     elif arm=='oracle':
         mem=Memory(probe)
         mem.probe=None
@@ -84,6 +84,8 @@ def trial(data,seed,case,warm,arm,horizon=H,duplicate=False):
     start=perf_counter()
     bookkeeping=0.
     for t in range(warm+horizon+1):
+        if audit is not None:
+            audit(t,W,mem)
         values=losses(W,axes,teacher).tolist()
         elapsed=perf_counter()-start-bookkeeping
         lu,lw,ln=values

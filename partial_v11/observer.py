@@ -100,8 +100,7 @@ class Partial(Memory):
         if self.coordinate is not None:
             q=z @ self.coordinate
             # Batch order is randomly permuted upstream. Both halves use the same W.
-            left,right=(e*q[:,None]).chunk(2)
-            risk=float(left.mean(0) @ right.mean(0))/(2*e.size(1))
+            risk=self.validation_risk(z,e,q)
             self.mean += risk/4
             self.squares += risk*risk
             self.energy += float(q.square().mean())/4
@@ -111,6 +110,10 @@ class Partial(Memory):
             basis=self.candidate if accepted else None
             self.clear()
             return basis
+
+    def validation_risk(self,z,e,q):
+        left,right=(e*q[:,None]).chunk(2)
+        return float(left.mean(0) @ right.mean(0))/(2*e.size(1))
 
     def nominate(self,z,e):
         eig,v=torch.linalg.eigh(self.cov)
