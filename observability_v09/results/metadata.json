@@ -1,0 +1,32 @@
+{
+  "base_commit": "56848308014a813034c0f70f0b44744f94fd6707",
+  "seed_start": 79000,
+  "seed_count": 256,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dtype": "float64",
+  "wall_seconds": 133.68284842399953,
+  "blas_threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "persistent_float_state_bytes": {
+    "momentum": 512,
+    "adam": 1024,
+    "projected_momentum_rank2": 1552,
+    "projected_adam_rank2": 2064
+  },
+  "state_notes": "Diagnostic FP64 counts include basis eigenvalues for learned rank 2; exclude model/gradient and temporary current-batch arrays. The controller freezes bases. FP32 analogues are half these counts. Metadata is not a measured peak-memory claim.",
+  "neural_network_runtime_measured": false,
+  "autonomous_memory_evaluated": false,
+  "files": {
+    "identification.csv": "6ba6bde8a8f7920e30a85bdc5fc57a0cc2383b955f0a6e670ad3b46a0e4c29ad",
+    "control.csv": "3f7a348e0f3ac2c889174ce367fe7318a18607fcbba9e2163250f0904cb68842",
+    "v08_reproduction.csv": "0acdcc1304d5f87a82a27e4c3c08264d6b4c53904c91ff0f27a437559bb185e6",
+    "run.py": "16d91b9f387835908ba1ced7797a70d4592db74037124529a21e525f497ed793",
+    "protocol.md": "1bc4b61dc13d5036b42c33f22a2653e902895fb8346618bc1e998306b9b0f7e8"
+  },
+  "original_v08_sha256": "41d7dc38927c98d5f31bd84d313fe1dc87ad7c1dd4e2fc8f7b13d85ae262151c"
+}
