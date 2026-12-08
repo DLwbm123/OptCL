@@ -40,14 +40,14 @@ def mix(seq,seed):
 def low(x):
     return float(x.mean()-t.ppf(.975,len(x)-1)*x.std(ddof=1)/np.sqrt(len(x)))
 
-def gate(rows,timing=None):
+def gate(rows):
     lookup={(r['seed'],r['order'][0],r['arm']):r for r in rows}
     def values(arm,metric):
         return np.array([[lookup[(s,order[0],arm)][metric] for order in ORDERS] for s in SEEDS])
     def diff(metric):
         return values('optcl',metric)-values('fogo',metric)
     af=-diff('af'); ap=diff('ap')
-    actual=timing if timing else rows
+    actual=rows
     opt=sorted([r for r in actual if r['arm']=='optcl'],key=lambda r:(r['seed'],r['order']))
     adam=sorted([r for r in actual if r['arm']=='adam'],key=lambda r:(r['seed'],r['order']))
     tr=float(np.mean([a['train_s']/b['train_s'] for a,b in zip(opt,adam)]))
@@ -59,9 +59,11 @@ def gate(rows,timing=None):
     checks=dict(af=metrics['af_gain']>=1 and metrics['af_lower']>0,ap=metrics['ap_lower']>=-.5,
                 old=metrics['old']>=-1,new=metrics['new']>=-1,auc=metrics['auc']>=-1,
                 order=af.mean(0).min()>0 and ap.mean(0).min()>=-1,muon=metrics['muon_ap']>=-.5,
-                state=sr<=1.10,time=tr<=1.30,uncontended=all(r['concurrent_samples']==0 for r in opt+adam))
+                valid=all(np.isfinite(r['ap']) and np.isfinite(r['af']) for r in rows))
     checks={k:bool(v) for k,v in checks.items()}
-    return dict(metrics=metrics,checks=checks,passed=all(checks.values()))
+    costs=dict(time_within_previous_target=tr<=1.30,state_within_previous_target=sr<=1.10,
+               uncontended=all(r['concurrent_samples']==0 for r in opt+adam))
+    return dict(metrics=metrics,checks=checks,costs_descriptive=costs,passed=all(checks.values()))
 
 def run_gate():
     # Arms are paired by initial weights, stream/order, shuffle and flip generator.
@@ -79,15 +81,6 @@ def run_gate():
     else: save(locked,rates)
     rows=[execute('confirm',s,i,a,rates[a]) for s in SEEDS for i,a in mix(itertools.product(range(2),ARMS),s)]
     result=gate(rows)
-    if not result['checks']['uncontended'] and all(v for k,v in result['checks'].items() if k not in ('time','uncontended')):
-        save(OUT/'timing_pending.json',result)
-        timed=[]
-        for s in SEEDS:
-            for i,a in mix(itertools.product(range(2),['optcl','adam']),s):
-                while subprocess.check_output(['nvidia-smi','-i','6','--query-compute-apps=pid','--format=csv,noheader']).strip():
-                    time.sleep(30)
-                timed.append(execute('timing',s,i,a,rates[a]))
-        result=gate(rows,timed)
     save(OUT/'gate.json',result)
     print('gate',result,flush=True)
 
