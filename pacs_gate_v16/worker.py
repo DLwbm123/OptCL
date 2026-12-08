@@ -40,7 +40,7 @@ def timepoint():
     return time.monotonic()
 
 def peers():
-    command=['nvidia-smi','-i','6','--query-compute-apps=pid','--format=csv,noheader,nounits']
+    command=['nvidia-smi','-i',os.environ['RUN_DEVICE'],'--query-compute-apps=pid','--format=csv,noheader,nounits']
     result=subprocess.run(command,capture_output=True,text=True,timeout=10,check=True)
     return sum(v.strip().isdigit() and int(v.strip())!=os.getpid() for v in result.stdout.splitlines())
 
@@ -167,7 +167,7 @@ def trajectory(cfg):
             row=[acc(model,data,pair) for pair in test]
             curve.append(dict(domain=j,epoch=epoch+1,acc=row))
             counts.append(peers())
-            save('progress.json',{'id':cfg['id'],'domain':j,'epoch':epoch+1,'train_s':elapsed})
+            save('progress.'+os.environ['RUN_DEVICE']+'.json',{'id':cfg['id'],'domain':j,'epoch':epoch+1,'train_s':elapsed})
         t=timepoint()
         if arm=='fogo':
             opt.freeze_current_codebooks(); books=opt.codebook_state_dict()
@@ -188,5 +188,5 @@ def trajectory(cfg):
                 slots=[b.admitted for b in mem.banks] if mem else [])
 
 if __name__=='__main__':
-    cfg=json.loads(Path('current.json').read_text())
+    cfg=json.loads(Path(os.environ['RUN_CONFIG']).read_text())
     save(Path('results')/(cfg['id']+'.json'),trajectory(cfg))
