@@ -4,7 +4,7 @@ source /data/bmw/env.sh
 export PATH=/data/bmw/envs/g6/bin:$PATH OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1 TORCH_HOME="$PWD/cache" XDG_CACHE_HOME="$PWD/cache" TMPDIR="$PWD/cache"
 export TORCHINDUCTOR_CACHE_DIR="$PWD/cache/inductor" TRITON_CACHE_DIR="$PWD/cache/triton"
-export RUN_DEVICES=4,5
+export RUN_DEVICES=5
 ulimit -f 4000000
 exec 9>active.lock
 flock -n 9 || exit 1
