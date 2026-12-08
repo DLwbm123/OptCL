@@ -6,6 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.stats import t
 
 def main():
     out=Path('results')
@@ -43,6 +44,18 @@ def main():
                 if series: ax.plot(range(1,16),np.mean(series,axis=0),label=arm)
             ax.set(xlabel='Epoch on second domain',ylabel=f'{name.capitalize()} domain accuracy (%)')
             ax.legend();fig.tight_layout();fig.savefig(out/f'curve_{name}.png',dpi=150);plt.close(fig)
+    if len(confirm)==48:
+        paired={(r['seed'],tuple(r['order']),r['arm']):r for r in confirm}
+        with (out/'paired.csv').open('w') as f:
+            w=csv.writer(f);w.writerow(['contrast','mean_pp','ci95_low','ci95_high','paired_seeds'])
+            for metric,sign in [('af',-1),('ap',1)]:
+                diffs=[]
+                for seed in sorted({r['seed'] for r in confirm}):
+                    values=[sign*(r[metric]-paired[seed,tuple(r['order']),'fogo'][metric])
+                            for r in confirm if r['seed']==seed and r['arm']=='optcl']
+                    diffs.append(np.mean(values))
+                margin=t.ppf(.975,len(diffs)-1)*np.std(diffs,ddof=1)/np.sqrt(len(diffs))
+                w.writerow([metric,np.mean(diffs),np.mean(diffs)-margin,np.mean(diffs)+margin,len(diffs)])
     table=out/'main_table.json'
     if table.exists():
         records=json.loads(table.read_text())
