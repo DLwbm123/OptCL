@@ -175,7 +175,7 @@ def correct(mem, mode):
         scale=(1-torch.stack(b.radii)/r.norm(dim=0).clamp_min(1e-8)).clamp_min(0)
         b.weight.sub_((r*scale)@q.T)
 
-def suffix(path, seed, domains, lr, mode, data):
+def suffix(path, seed, domains, lr, mode, data, audit=None):
     state=torch.load(path,weights_only=False)
     model=make_model(seed)
     model.load_state_dict(state['model'])
@@ -192,6 +192,8 @@ def suffix(path, seed, domains, lr, mode, data):
     head=mem.banks[-1].module
     w0,b0=head.weight.detach().clone(),head.bias.detach().clone()
     h0,_=features(model,diag)
+    if audit is not None:
+        audit.start(model, mem, diag)
     name=f'{seed}-{old}-{lr:g}-{mode}'
     conv=[]
     if lr==5e-5 and mode=='off':
@@ -219,8 +221,12 @@ def suffix(path, seed, domains, lr, mode, data):
                 candidate=[p.detach().clone() for p in params]
                 _,raw_loss=features(model,diag)
                 pre=residuals(mem)
+                if audit is not None and n == 1:
+                    audit.snapshot("adam", model, mem, diag)
             with torch.no_grad():
                 correct(mem,mode)
+                if audit is not None:
+                    audit.projected(n, model, mem, diag)
                 if sample:
                     _,after_loss=features(model,diag)
                     delta=[c-a for c,a in zip(candidate,prior)]
