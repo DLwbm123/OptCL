@@ -27,7 +27,7 @@ def recalculate(matrix):
                               mean(a["cross"] for a in matrix[-1]))))
 
 
-def collect(folder, pairs, arms, official=False):
+def collect(folder, pairs, arms, official=False, transports=()):
     tracks, budget = {}, {}
     assert len({k[1] for k in pairs})==len(pairs)
     for order, seed in pairs:
@@ -50,7 +50,7 @@ def collect(folder, pairs, arms, official=False):
             report.update({key:max(s[key] for s in stages)*1.e-6
                            for key in ("peak","state","readout_bytes","retained")})
             budget.setdefault(arm,[]).append(report)
-            assert set(data["matrices"])==({"unit"} if arm=="frozen" else {"unit","raw"})
+            assert set(data["matrices"])==set(transports)|({"unit"} if arm=="frozen" else {"unit","raw"})
             for head, matrix in data["matrices"].items():
                 row = recalculate(matrix)
                 for name,value in row.items():
