@@ -1,0 +1,140 @@
+"""Shared ten-task training loop. Evaluation has no return path into updates."""
+import json
+from pathlib import Path
+import torch
+from .cifar import OUT, Images, Sequence, initialize, expand, capture, strict, epoch, now, metrics, score, record
+from .blocks import BlockStep
+from .step import ResponseStep
+from .readout import JointReadout
+
+MEAN_BLOCKS = (0.08730294862339552, 0.3044898514940063, 0.32184393525462435)
+MEAN_SCALAR = 0.3694532383472072
+
+
+def numerical_bytes(obj, model):
+    """Unique numerical storage, excluding model parameters and buffers."""
+    seen = {id(model)}
+    storage = {(t.device, t.untyped_storage().data_ptr())
+               for t in (*model.parameters(), *model.buffers())}
+
+    def visit(x):
+        if id(x) in seen:
+            return 0
+        seen.add(id(x))
+        if isinstance(x, torch.Tensor):
+            s = x.untyped_storage()
+            key = (x.device, s.data_ptr())
+            if key in storage:
+                return 0
+            storage.add(key)
+            return s.nbytes()
+        if isinstance(x, dict):
+            return sum(visit(v) for v in x.values())
+        if isinstance(x, (tuple, list)):
+            return sum(visit(v) for v in x)
+        if isinstance(x, (torch.optim.Optimizer, torch.nn.Module, ResponseStep, BlockStep)) or \
+                type(x).__module__.startswith("interventions"):
+            return visit(vars(x))
+        return 0
+
+    return visit(obj)
+
+
+def controller(arm, model, panel):
+    if arm in ("adam", "frozen", "fogo", "muon"):
+        return None
+    if arm in ("block", "vector", "noold"):
+        return BlockStep(model, panel, MEAN_BLOCKS if arm=="vector" else None, risk=arm!="noold")
+    if arm in ("scalar", "constant", "local", "isotropic", "scaled"):
+        return ResponseStep(model, panel()[0], 10, risk=arm if arm in ("local", "isotropic") else "none",
+                            fixed=MEAN_SCALAR if arm=="constant" else None)
+    raise ValueError(arm)
+
+
+def train(seq, seed, arm, path, reference=None, factory=controller):
+    model = initialize(seed)
+    readout = JointReadout(512, 100, "cuda")
+    books = None
+    matrices, stages = {}, []
+    for g, ids in enumerate(seq.fit):
+        torch.cuda.reset_peak_memory_stats()
+        start = now()
+        expand(model, g*10, seed)
+        old = {k: p[:10*g].clone() for k, p in model.fc.state_dict().items()}
+
+        def panel():
+            return capture(model, seq.train, ids)
+
+        ctl = factory(arm, model, panel)
+        ref = arm in ("fogo", "muon")
+        opt = None
+        if ref:
+            opt = reference(model, g, arm, books)
+            books = None
+        elif arm!="frozen":
+            opt = torch.optim.Adam(model.parameters(), lr=2.5e-5)
+        checks = []
+        xtrain = None
+        stride = 3 if arm=="scaled" else 1
+        if opt is not None:
+            for ep in range(15):
+                epoch(model, opt, seq, g, seed, ep)
+                if ctl is not None and (ep+1)%stride==0:
+                    x, z = panel()
+                    isblock = isinstance(ctl, BlockStep)
+                    extra = ctl.proposal(x) if isblock and ctl.fixed is None else None
+                    with strict():
+                        xtrain, log = ctl.commit(x, z, lambda: panel()[0], extra if isblock else stride)
+                    checks.append(log)
+                    del x, z, extra
+        if ref:
+            books = opt.end(expected_steps=15*seq.steps)
+        assert all(torch.equal(p[:g*10], old[k]) for k,p in model.fc.state_dict().items())
+        backbone_seconds = now()-start
+        state = numerical_bytes([opt.opt if ref else opt, books, ctl], model)
+        persistent = numerical_bytes(books, model)
+        del opt, ctl
+        t0 = now()
+        if xtrain is None:
+            xtrain = panel()[0]
+        readout.observe(xtrain, seq.lut[seq.train.y[ids]], 10*(g+1))
+        read_seconds = now()-t0
+        del xtrain
+        peak = torch.cuda.max_memory_allocated()
+        t0 = now()
+        features, raw, y = seq.evaluate(model, g)
+        outputs = dict(unit=readout(features))
+        if arm!="frozen":
+            outputs["raw"] = raw
+        for name, z in outputs.items():
+            matrices.setdefault(name, []).append(score(z, y))
+        del outputs, z, features, raw, y
+        eval_seconds = now()-t0
+        stages.append(dict(train=backbone_seconds+read_seconds, update=backbone_seconds, readout=read_seconds,
+                           evaluate=eval_seconds, state=state, retained=persistent,
+                           readout_bytes=numerical_bytes(readout, model), peak=peak, checks=checks))
+        endpoints = {h:metrics(m) for h,m in matrices.items()}
+        record(path.name, dict(arm=arm, seed=seed, order=seq.order, classes=seq.classes.tolist(),
+                               split=seq.split, train_per_task=len(ids), eval_per_task=len(seq.valid[g]),
+                               steps=seq.steps*15 if arm!="frozen" else 0,
+                               matrices=matrices, stages=stages, endpoints=endpoints))
+        print("progress", seed, arm, g+1, round(stages[-1]["train"],2), flush=True)
+
+
+def run(pairs, arms, official=False, reference=None, factory=controller):
+    torch.set_num_threads(1)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = True
+    data = Images("train")
+    test = Images("test") if official else None
+    for i, (order, seed) in enumerate(pairs):
+        seq = Sequence(data, order, test)
+        for arm in arms[i%len(arms):]+arms[:i%len(arms)]:
+            path = OUT/f"{seed}-{arm}.json"
+            if path.exists():
+                state = json.loads(path.read_text())
+                assert (state["order"], state["seed"], state["arm"], state["split"])==(
+                    order, seed, arm, seq.split)
+                if len(state["stages"])==10:
+                    continue
+            train(seq, seed, arm, path, reference, factory)
