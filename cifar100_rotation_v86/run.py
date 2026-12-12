@@ -24,5 +24,9 @@ if __name__=="__main__":
     torch.backends.cudnn.benchmark=False
     torch.backends.cuda.matmul.allow_tf32=True
     seq=Sequence(Images("train"),42)
-    for mode in ("midpoint","local","direct"):
+    retry=(OUT/"recheck").exists()
+    if retry:
+        from recover import install
+        install()
+    for mode in (("direct",) if retry else ("midpoint","local","direct")):
         trial(seq,316100,mode)
