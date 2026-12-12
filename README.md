@@ -31,7 +31,18 @@
 
 补充诊断包括[旧输入漂移预测](cifar100_drift_v67/report_zh.md)、[翻转一致性](cifar100_orbit_v68/report_zh.md)、[上轮与本轮更新分开分配](cifar100_history_v71/report_zh.md)、[分段临时位移](cifar100_deployment_v72/report_zh.md)、[以候选分类行作为拟合中心](cifar100_transfer_v73/report_zh.md)和[运输时保护新增类函数](cifar100_invariance_v76/report_zh.md)。这些记录同时保留代价下降但准确率未提高的情形。
 
+### 正式候选锁定后的独立开发研究
+
+以下尝试只用开发数据，均不参与正式评价的选择。对同一开发流反复探索不能视作独立统计证据。
+
+- [逐个历史任务的相对风险](cifar100_strata_v81/report_zh.md)在 135 次更新中全部改善最坏的代理代价，但 ACC 低 0.18 pp。限制旧分类行的响应仍不足以处理组间竞争。
+- [不可同时满足的组间要求](cifar100_conflicts_v85/report_zh.md)给出原分数表上任意常量组偏置的上界。按主要读出观察，1,481 张的组内与统一预测差距中至少 1,076 张无法净挽回。进一步尝试[保持梯度内积的半角旋转](cifar100_rotation_v86/report_zh.md)，ACC 与原版持平，完整转角有明确的数值与学习失败。
+
+### PACS 的迁移检验
+
 PACS 使用共享七类头和项目划分，不与 CIFAR-100 的类增量数字混合。[固定入口](pacs_response_v50/report_zh.md)、[滚动入口](pacs_motion_v59/report_zh.md)、[跨轮误差回送](pacs_carry_v63/report_zh.md)、[历史支持估计](pacs_overlap_v66/report_zh.md)和[联合补偿](pacs_joint_v70/report_zh.md)都未能同时满足新域学习和旧域保持的校准条件。
+
+[训练与部署分离](pacs_shadow_v77/report_zh.md)减轻了反复回退导致的学习不足。[归一化最大风险](pacs_relative_v79/report_zh.md)和[真实网络探针](pacs_realized_v83/report_zh.md)进一步定位了分配误差。[只对降低余量的变化定价](pacs_directed_v88/report_zh.md)恢复了新域学习，但 AF 为 5.39 pp，高于 FOGO 的 5.17 pp。没有进入这条路线的独立训练种子确认和四域测试主表。
 
 ## 早期 CIFAR-100 两任务实验
 
