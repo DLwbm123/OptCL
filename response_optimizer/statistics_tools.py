@@ -80,7 +80,7 @@ def write_tables(folder, pairs, tracks, budget, comparisons, tag, stem=""):
     prefix = folder/stem if stem else folder
     prefix.mkdir(exist_ok=True)
     with (prefix/"individual.csv").open("w",newline="") as stream:
-        out = csv.writer(stream)
+        out = csv.writer(stream,lineterminator="\n")
         out.writerow(("order","seed","arm","head",*COLUMNS))
         for name, scores in tracks.items():
             for key, row in zip(pairs,scores):
