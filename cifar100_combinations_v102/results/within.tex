@@ -1,0 +1,26 @@
+% Requires \usepackage[table]{xcolor}, \usepackage{booktabs,graphicx}.
+\begin{table*}[t]
+\centering
+\begingroup
+\definecolor{optrow}{HTML}{EDF8F2}\definecolor{optink}{HTML}{00663E}
+\caption{\textbf{Optimizers with continual learning methods on CIFAR-100 Class-IL.} Shared statistical readout. AP is final 100-class accuracy. AF is average forgetting over the first nine tasks. Mean $\pm$ sample SD over three orders and two seeds per order. Within each method, best results are \textbf{bold} and second-best results are \underline{underlined}.}
+\label{tab:combinations-within}
+\renewcommand{\arraystretch}{1.14}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\rowcolor[HTML]{DFEBFF} \textbf{CL Method} & \textbf{Optimizer} & \textbf{Memory} & \textbf{Mem. Usage (MiB) $\downarrow$} & \textbf{Train Time (min) $\downarrow$} & \textbf{AP (\%) $\uparrow$} & \textbf{AF (pp) $\downarrow$} \\
+\midrule
+\rowcolor[HTML]{F7F8F9} EWC & Muon & Fisher + stats & \textbf{88.0} & \underline{4.88} & 27.73 $\pm$ 2.12 & 69.43 $\pm$ 2.44 \\
+EWC & FOGO & Fisher + centroids + stats & \underline{90.1} & 12.36 & \underline{31.75 $\pm$ 2.13} & \underline{65.11 $\pm$ 3.08} \\
+\rowcolor{optrow} \textcolor{optink}{EWC} & \textcolor{optink}{\textbf{OptCL}} & \textcolor{optink}{Fisher + weights + stats} & \textcolor{optink}{130.7} & \textcolor{optink}{\textbf{2.57}} & \textcolor{optink}{\textbf{59.03 $\pm$ 0.44}} & \textcolor{optink}{\textbf{20.94 $\pm$ 1.35}} \\
+\midrule
+\rowcolor[HTML]{F7F8F9} DER++ & Muon & Buffer + logits + stats & \textbf{55.7} & \underline{4.62} & 40.79 $\pm$ 0.62 & 55.24 $\pm$ 1.62 \\
+DER++ & FOGO & Buffer + logits + centroids + stats & \underline{57.8} & 12.10 & \underline{41.82 $\pm$ 0.80} & \underline{54.76 $\pm$ 1.87} \\
+\rowcolor{optrow} \textcolor{optink}{DER++} & \textcolor{optink}{\textbf{OptCL}} & \textcolor{optink}{Buffer + logits + weights + stats} & \textcolor{optink}{98.3} & \textcolor{optink}{\textbf{2.44}} & \textcolor{optink}{\textbf{58.12 $\pm$ 0.52}} & \textcolor{optink}{\textbf{21.68 $\pm$ 1.64}} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Stats include feature moments and the deployed linear classifier. Weights denote the saved long-term model. Memory counts extra state at task boundaries. Time includes readout construction and excludes evaluation.\end{minipage}
+\endgroup
+\end{table*}

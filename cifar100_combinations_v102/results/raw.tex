@@ -1,0 +1,26 @@
+% Requires \usepackage[table]{xcolor}, \usepackage{booktabs,graphicx}.
+\begin{table*}[t]
+\centering
+\begingroup
+\definecolor{optrow}{HTML}{EDF8F2}\definecolor{optink}{HTML}{00663E}
+\caption{\textbf{Optimizers with continual learning methods on CIFAR-100 Class-IL.} Native classifier. AP is final 100-class accuracy. AF is average forgetting over the first nine tasks. Mean $\pm$ sample SD over three orders and two seeds per order. Within each method, best results are \textbf{bold} and second-best results are \underline{underlined}.}
+\label{tab:combinations-raw}
+\renewcommand{\arraystretch}{1.14}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\rowcolor[HTML]{DFEBFF} \textbf{CL Method} & \textbf{Optimizer} & \textbf{Memory} & \textbf{Mem. Usage (MiB) $\downarrow$} & \textbf{Train Time (min) $\downarrow$} & \textbf{AP (\%) $\uparrow$} & \textbf{AF (pp) $\downarrow$} \\
+\midrule
+\rowcolor[HTML]{F7F8F9} EWC & Muon & Fisher & \textbf{85.3} & \underline{4.81} & 24.05 $\pm$ 1.65 & 44.00 $\pm$ 3.07 \\
+EWC & FOGO & Fisher + centroids & \underline{87.4} & 12.29 & \underline{28.21 $\pm$ 1.85} & \underline{40.66 $\pm$ 3.73} \\
+\rowcolor{optrow} \textcolor{optink}{EWC} & \textcolor{optink}{\textbf{OptCL}} & \textcolor{optink}{Fisher + weights} & \textcolor{optink}{127.9} & \textcolor{optink}{\textbf{2.48}} & \textcolor{optink}{\textbf{44.59 $\pm$ 3.56}} & \textcolor{optink}{\textbf{9.51 $\pm$ 3.29}} \\
+\midrule
+\rowcolor[HTML]{F7F8F9} DER++ & Muon & Buffer + logits & \textbf{52.9} & \underline{4.55} & 52.85 $\pm$ 0.95 & 28.41 $\pm$ 1.63 \\
+DER++ & FOGO & Buffer + logits + centroids & \underline{55.0} & 12.03 & \textbf{54.91 $\pm$ 1.23} & \underline{27.43 $\pm$ 1.67} \\
+\rowcolor{optrow} \textcolor{optink}{DER++} & \textcolor{optink}{\textbf{OptCL}} & \textcolor{optink}{Buffer + logits + weights} & \textcolor{optink}{95.6} & \textcolor{optink}{\textbf{2.36}} & \textcolor{optink}{\underline{52.91 $\pm$ 2.73}} & \textcolor{optink}{\textbf{5.80 $\pm$ 2.39}} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize All predictions use the trained classifier. Weights denote the saved long-term model. No statistical readout is counted. Memory counts extra state at task boundaries. Time excludes statistical readout construction and evaluation.\end{minipage}
+\endgroup
+\end{table*}
