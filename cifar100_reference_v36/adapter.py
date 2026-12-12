@@ -33,7 +33,8 @@ def bytes_of(obj):
 
 
 class Reference:
-    def __init__(self, model, group, arm, books, upstream):
+    def __init__(self, model, group, arm, books, upstream, deterministic=False):
+        self.deterministic = deterministic
         self.current = model.fc
         self.rows = nn.Module()
         for name, p in model.fc.named_parameters():
@@ -70,7 +71,16 @@ class Reference:
     def step(self):
         for view, p in zip(self.rows.parameters(), self.current.parameters()):
             view.grad = p.grad[-10:]
-        self.opt.step()
+        if not self.deterministic:
+            self.opt.step()
+        else:
+            enabled = torch.are_deterministic_algorithms_enabled()
+            warn = torch.is_deterministic_algorithms_warn_only_enabled()
+            try:
+                torch.use_deterministic_algorithms(True)
+                self.opt.step()
+            finally:
+                torch.use_deterministic_algorithms(enabled, warn_only=warn)
         self.steps += 1
 
     def end(self, expected_steps=540):

@@ -5,7 +5,7 @@ import os
 from .cifar import BASE, OUT
 
 
-def load():
+def load(deterministic=False):
     sys.path.insert(0,str(BASE))
     before = Path.cwd()
     try:
@@ -21,5 +21,5 @@ def load():
 
     def reference(model, group, arm, books):
         assert arm in ("fogo","muon")
-        return Reference(model,group,arm,books,upstream)
+        return Reference(model,group,arm,books,upstream,deterministic=deterministic and arm=="fogo")
     return reference
