@@ -11,6 +11,7 @@ from .upstream import load
 from cifar100_readouts_v49.run import Ablate
 
 PROFILE = json.loads((OUT.parent/"cifar100_schedule_v52/schedule.json").read_text())
+MEAN_EXPOSURE = 0.43400872001718477
 
 
 class Scheduled(BlockStep):
@@ -22,6 +23,26 @@ class Scheduled(BlockStep):
     def commit(self,candidate,logits,measure,points):
         self.fixed = next(self.rules)
         return super().commit(candidate,logits,measure,points)
+
+
+class Matched(DualStep):
+    """Factorial control with fixed long-term rates, a fixed residual, or both."""
+    def __init__(self,model,panel,loader,group,arm):
+        super().__init__(model,panel,loader)
+        self.rules = PROFILE[int(group>0)] if arm!="static" else None
+        self.exposure = MEAN_EXPOSURE if arm!="hybrid" else None
+
+    def proposal(self,candidate):
+        need_ray = self.exposure is None and getattr(self,"n",0)==14
+        if self.rules is not None and not need_ray:
+            return None
+        return super().proposal(candidate)
+
+    def allocation(self,points):
+        if self.rules is None:
+            return super().allocation(points)
+        a = self.rules[self.n-1]
+        return a,None,dict(a=a)
 
 
 def build(seq,arm,model,panel):
@@ -37,6 +58,8 @@ def build(seq,arm,model,panel):
         return ctl
     if arm=="dual":
         return DualStep(model,panel,loader)
+    if arm in ("static","hybrid","offline"):
+        return Matched(model,panel,loader,g,arm)
     if arm in ("coherent","target","paired"):
         from .orbit import OrbitStep,Mirror
         def two_views():

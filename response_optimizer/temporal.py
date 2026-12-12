@@ -31,10 +31,12 @@ class DualStep(RecomputeStep):
             self.target = contrast(logits[:,-10:])
         slow,log = super().commit(candidate,logits,measure,points)
         if len(w)>10:
-            v = [y-x for x,y in zip(points,points[1:])]
-            # The solve above overwrites the new rows. Recover the pre-transfer
-            # rows from the caller's snapshot of the proposal for the risk.
-            log.update(balance(v,log["a"],self.proposal_head,self,getattr(self,"historic_rows",None)))
+            if getattr(self,"exposure",None) is not None:
+                log.update(s=self.exposure)
+            else:
+                v = [y-x for x,y in zip(points,points[1:])]
+                # Use pre-transfer classifier rows to price the proposal.
+                log.update(balance(v,log["a"],self.proposal_head,self,getattr(self,"historic_rows",None)))
             self.accepted = [p.clone() for p,_,_ in self.anchor]
             self.accepted_head = [p[-10:].clone() for p in self.model.fc.parameters()]
             self.a = log["a"]
