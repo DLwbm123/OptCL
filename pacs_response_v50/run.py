@@ -42,7 +42,7 @@ def model_init(seed):
 
 
 def trajectory(data,stage,seed,oi,mult,anchor="task"):
-    assert anchor in ("task","local","body")
+    assert anchor in ("task","local","body","carry","project")
     name = ("" if anchor=="task" else anchor+"-")+f"{stage}-{seed}-{oi}-{mult}.json"
     if (OUT/name).exists():
         return json.loads((OUT/name).read_text())
@@ -59,6 +59,7 @@ def trajectory(data,stage,seed,oi,mult,anchor="task"):
         t0 = now()
         opt = v.get_optimizer(model,cfg,saved_codebooks=None,task_id=j)
         ctl = DomainStep(model,data,train,history) if j else None
+        debt = None
         elapsed += now()-t0
         for ep in range(1 if stage=="smoke" else 15):
             t0 = now()
@@ -87,10 +88,14 @@ def trajectory(data,stage,seed,oi,mult,anchor="task"):
             if stage!="smoke":
                 assert steps==(len(train[1])+31)//32
             if ctl is not None:
-                features,log = ctl.commit()
+                if anchor in ("carry","project"):
+                    from feedback import correct
+                    features,log,debt = correct(ctl,debt,anchor)
+                else:
+                    features,log = ctl.commit()
                 checks.append(log)
             elapsed += now()-t0
-            state = max(state,numerical_bytes([opt,history,{k:val for k,val in vars(ctl).items() if k not in ("data","pair","model")} if ctl else None],model))
+            state = max(state,numerical_bytes([opt,history,debt,{k:val for k,val in vars(ctl).items() if k not in ("data","pair","model")} if ctl else None],model))
             row = [v.acc(model,data,p) for p in test]
             curve.append(dict(domain=j,epoch=ep+1,acc=row,steps=steps))
         if j+1<len(order):

@@ -66,9 +66,11 @@ class DomainStep:
         self.tri = factor(self.x,history)
 
     @torch.no_grad()
-    def commit(self):
+    def commit(self,carry=None,extra=False):
         model = self.model
         proposal, z = capture(model,self.data,self.pair)
+        if carry is not None:
+            z = z+carry
         back = model.backbone
         one,two = [],[]
         with torch.autocast("cuda",dtype=torch.bfloat16):
@@ -91,4 +93,6 @@ class DomainStep:
         log["fit"] = float((z-before-x@b).norm()/z.norm().clamp_min(1.e-12))
         log["historic_rms"] = float((b*(self.history@b)).sum().clamp_min(0.).sqrt())
         assert torch.isfinite(w).all()
+        if extra:
+            return x,log,z
         return x,log
