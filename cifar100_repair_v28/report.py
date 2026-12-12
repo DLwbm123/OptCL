@@ -42,7 +42,13 @@ def summarize(folder, reference, arms):
         paths = sorted(folder.glob(f"??????-?-{arm}.json"))
         assert paths
         for head in ("raw", "standard"):
-            records = [compare(p, reference / (p.stem.rsplit("-", 1)[0] + ".json"), head) for p in paths]
+            records = []
+            for p in paths:
+                stem = p.stem.rsplit("-", 1)[0]
+                baseline = reference / f"{stem}-adam.json"
+                if not baseline.is_file():
+                    baseline = reference / f"{stem}.json"
+                records.append(compare(p, baseline, head))
             results[f"{arm}-{head}"] = dict(records=records, gates=gates(records))
     (folder / "summary.json").write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
     lines = ["# 骨干更新对照", "", "各行先对两个顺序等权平均。raw 对照原始 Adam，standard 两边都用相同的标准化余量修正。"
@@ -64,7 +70,7 @@ def summarize(folder, reference, arms):
             lines.append(f'|{r["seed"]}|{order}|{name}|' +
                          "|".join(f"{v:.2f}" if v is not None else "不可达" for v in values) + "|")
     (folder / "tables.md").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines[:5 + len(results)]))
+    print("\n".join(lines[:6 + len(results)]))
 
 
 if __name__ == "__main__":
