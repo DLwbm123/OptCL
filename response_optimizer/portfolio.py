@@ -61,6 +61,11 @@ def build(seq,arm,model,panel):
     if arm in ("frontier","axes"):
         from .frontier import FrontierStep
         return FrontierStep(model,panel,loader,arm=="axes")
+    if arm in ("prior","matchednorm","keeprows"):
+        from .prior import PriorStep
+        step = PriorStep(model,panel,loader)
+        step.mode = arm
+        return step
     if arm in ("history","free"):
         from .history import HistoryStep
         return HistoryStep(model,panel,loader,arm=="free")
