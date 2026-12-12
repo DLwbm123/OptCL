@@ -1,10 +1,16 @@
 # OptCL · 持续学习优化器
 
-本项目研究持续学习中的一次参数更新如何分配给共享骨干和分类头。当前模型需要任务边界，重点验证预训练 ResNet-18 上的完整类增量序列。早期的无任务边界优化器研究和所有负结果保留在各版本目录中。
+本项目研究持续学习时如何修正基础优化器已经提出的更新。图像主线把响应分给共享骨干与新增分类行，另一条分支检验同一更新接口能否适配卷积骨干和固定词表的低秩微调。两者都需要训练侧任务边界。早期的无任务边界研究与负结果保留在各版本目录中。
 
 **阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
 
 正式评价固定使用 CIFAR-100 原始训练集 50,000 张、官方测试集 10,000 张。12 个新排列作为主要配对，固定排列的 6 次重复单列。共同读出和原始头必须同时比较。这里的 FOGO 是同训练流的预训练适配，与原论文从头训练、带回放的实验有明确的[协议差异](response_optimizer/position_zh.md)。
+
+### 对照与跨模型问题
+
+- **是否需要实时计算**　[固定日程举例](response_optimizer/schedule_example_zh.md)说明每轮参数插值、与学习率的区别，以及同时固定长期和临时位移的控制组。
+- **是否能与其他方法搭配**　[三种优化器与 EWC、DER++](cifar100_combinations_v102/protocol.md)使用 3 个新类序和每个类序 2 个训练种子，分开报告共有统计读出与训练头。
+- **能否适配固定词表**　[统一接口与接入示例](response_control/README.md) · [量化误差、累计响应和上界](response_control/theory_zh.md) · [ResNet-18 与 Qwen2.5-1.5B 的开发协议](transfer_study_v104/protocol.md)。这项检验使用独立候选，不能把图像主线的正式结果直接归给这一版本。
 
 ## 十任务类增量研究
 
@@ -34,6 +40,9 @@
 ### 正式候选锁定后的独立开发研究
 
 以下尝试只用开发数据，均不参与正式评价的选择。对同一开发流反复探索不能视作独立统计证据。
+
+- [任务内与跨组错误分解](response_attribution/README.md) · [共享判别读出](cifar100_pairs_v90/report_zh.md) · [延迟转移](cifar100_lag_v92/report_zh.md) · [历史分类余量](cifar100_geometry_v94/report_zh.md) · [局部保真与整网的反例](cifar100_fidelity_v96/report_zh.md)。
+- [扩展新行并控制旧组中心](cifar100_centers_v98/protocol.md)与[跨组区分方向](cifar100_tangent_v100/protocol.md)分别预设了同轨迹读出对照和等角镜像对照。
 
 - [逐个历史任务的相对风险](cifar100_strata_v81/report_zh.md)在 135 次更新中全部改善最坏的代理代价，但 ACC 低 0.18 pp。限制旧分类行的响应仍不足以处理组间竞争。
 - [不可同时满足的组间要求](cifar100_conflicts_v85/report_zh.md)给出原分数表上任意常量组偏置的上界。按主要读出观察，1,481 张的组内与统一预测差距中至少 1,076 张无法净挽回。进一步尝试[保持梯度内积的半角旋转](cifar100_rotation_v86/report_zh.md)，ACC 与原版持平，完整转角有明确的数值与学习失败。
