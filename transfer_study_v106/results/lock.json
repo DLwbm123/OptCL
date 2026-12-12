@@ -1,0 +1,66 @@
+{
+  "frozen": true,
+  "confirm": false,
+  "primary": "balanced",
+  "metric": "raw",
+  "pairs": [
+    [
+      4581,
+      342101
+    ],
+    [
+      4582,
+      342102
+    ],
+    [
+      4583,
+      342103
+    ]
+  ],
+  "arms": [
+    "base",
+    "balanced",
+    "isotropic",
+    "equal",
+    "robust"
+  ],
+  "anchors": [
+    "dual",
+    "offline"
+  ],
+  "tasks": 10,
+  "capacity": 10,
+  "vision": {
+    "trainable": 11176512,
+    "lr": 0.000025,
+    "batch": 128,
+    "epochs": 15,
+    "panel_per_class": 12,
+    "train": 4500,
+    "dev": 500,
+    "steps": 540
+  },
+  "language": {
+    "model": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "dataset": "clinc/clinc_oos",
+    "version": "155b9c710419136e17307b80d0a13e68cd46b4ec",
+    "split": "plus/train",
+    "trainable": 311296,
+    "depth": 8,
+    "rank": 8,
+    "alpha": 16,
+    "lr": 0.0002,
+    "batch": 32,
+    "epochs": 3,
+    "panel_per_class": 8,
+    "train": 1200,
+    "dev": 300,
+    "steps": 114
+  },
+  "rank_control": [
+    "truncate"
+  ],
+  "spectrum": 8,
+  "description": "One shared minimax weight over finite map responses. Development only."
+}
