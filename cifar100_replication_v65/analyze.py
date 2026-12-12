@@ -14,6 +14,9 @@ primary = cfg["primary"]
 a = primary+"/within"
 columns = ("acc","aaa","af","old","last","plasticity")
 m,c = collect(data,pairs,arms,transports=cfg["transports"])
+for _,seed in pairs:
+    heads = json.loads((data/f"{seed}-frozen.json").read_text())["matrices"]
+    assert heads["unit"]==heads["within"]==heads["whole"]
 against = ["frozen/within","adam/raw","adam/within","vector/within","profile/within","block/within",
            primary+"/unit",primary+"/whole"]
 if primary!="dual":

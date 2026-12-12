@@ -6,6 +6,9 @@ from torch.nn import functional as F
 
 @torch.no_grad()
 def rotation(source,dest,labels,center):
+    if torch.equal(source,dest):
+        # No motion. Identity is optimal and the relative error is 0/0.
+        return torch.eye(source.shape[1],device=source.device,dtype=torch.float64),0.
     x = F.normalize(source.double(),dim=1)
     y = F.normalize(dest.double(),dim=1)
     if center:
