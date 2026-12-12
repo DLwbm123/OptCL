@@ -16,8 +16,13 @@ from pacs_response_v50.run import (v,DomainStep,capture,model_init,record,now,
                                    numerical_bytes,ORDERS)
 
 
-def trajectory(data,stage,seed,oi,mult,arm):
-    assert stage in ("cal","confirm") and arm in ("shadow","scalar","feedback")
+def trajectory(data,stage,seed,oi,mult,arm,allocator=None):
+    assert stage in ("cal","confirm")
+    if allocator is None:
+        assert arm in ("shadow","scalar","feedback")
+        allocator=Allocation(arm=="scalar")
+    else:
+        assert arm not in ("shadow","scalar","feedback")
     fname=f"{arm}-{stage}-{seed}-{oi}-{mult}.json"
     if (OUT/fname).is_file():
         return json.loads((OUT/fname).read_text())
@@ -26,7 +31,6 @@ def trajectory(data,stage,seed,oi,mult,arm):
     seen,curve,logs=[],[],[]
     elapsed,peak,state=0.,0,0
     history=None
-    allocator=Allocation(arm=="scalar")
     for j,domain in enumerate(ORDERS[oi]):
         torch.cuda.reset_peak_memory_stats()
         train=data.load(domain,("train",))
