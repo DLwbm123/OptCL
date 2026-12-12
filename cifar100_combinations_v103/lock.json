@@ -1,0 +1,48 @@
+{
+  "frozen": true,
+  "split": "official",
+  "tasks": 10,
+  "increment": 10,
+  "train": 500,
+  "test": 100,
+  "batch": 128,
+  "epochs": 15,
+  "orders": [
+    4551,
+    4552,
+    4553
+  ],
+  "seeds": [
+    339101,
+    339102
+  ],
+  "arms": [
+    "ewc-adam",
+    "der-adam"
+  ],
+  "primary": "within",
+  "companion": "raw",
+  "ewc": {
+    "coefficient": 5000,
+    "samples": 1024,
+    "mode": "online"
+  },
+  "der": {
+    "capacity": 500,
+    "replay": 32,
+    "alpha": 0.1,
+    "beta": 0.5,
+    "temperature": 1
+  },
+  "version": "Matched addendum to v102, one fixed baseline, no retraining the three prior arms",
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.000025,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0
+  }
+}

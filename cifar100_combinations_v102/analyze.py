@@ -80,12 +80,13 @@ def check_predictions(data, head, classes):
     return metrics
 
 
-def load(folder=DEST):
-    cfg = read(ROOT/"lock.json")
+def load(folder=DEST, *, root=ROOT, methods=METHOD):
+    cfg = read(root/"lock.json")
     assert cfg == read(folder/"lock.json")
     pairs = list(product(cfg["orders"],cfg["seeds"]))
-    assert len(pairs) == 6 and len(set(pairs)) == 6 and set(cfg["arms"]) == set(ORDER)
-    expected = {f"{o}-{s}-{k}.json" for o,s in pairs for k in ORDER}
+    arms = [f"{cl}-{algo}" for cl,algo in product(CL, methods)]
+    assert len(pairs) == 6 and len(set(pairs)) == 6 and set(cfg["arms"]) == set(arms)
+    expected = {f"{o}-{s}-{k}.json" for o,s in pairs for k in arms}
     assert expected == {p.name for p in folder.glob("????-??????-*.json")}
     # Verify completion before opening any endpoint or matrix.
     runs = {k:read(folder/k) for k in sorted(expected)}
@@ -94,7 +95,7 @@ def load(folder=DEST):
     for o,s in pairs:
         classes = np.random.default_rng(o).permutation(100).reshape(10,10)
         shared = {}
-        for arm in ORDER:
+        for arm in arms:
             data = runs[f"{o}-{s}-{arm}.json"]
             assert (data["order"],data["seed"],data["arm"]) == (o,s,arm)
             assert data["classes"] == classes.tolist()
@@ -108,7 +109,7 @@ def load(folder=DEST):
             peak = max(r["peak"] for r in stages)/MIB
             for head in READOUTS:
                 e = check_predictions(data,head,classes)
-                key = dict(order=o,seed=s,cl=CL[cl],optimizer=METHOD[method],head=head)
+                key = dict(order=o,seed=s,cl=CL[cl],optimizer=methods[method],head=head)
                 timed, stored = ("train","full_bytes") if head == "within" else ("core","raw_bytes")
                 # Maximum carry-over at the nine actual transitions, never sum of separate peaks.
                 at = max(stages[:-1],key=lambda x:x[stored])
@@ -120,15 +121,15 @@ def load(folder=DEST):
                 for t,row in enumerate(data["matrices"][head],1):
                     for i,item in enumerate(row,1):
                         course.append(dict(**key,stage=t,group=i,**item))
-    assert len(individual) == 72 and len(course) == 3960
+    assert len(individual) == 12*len(arms) and len(course) == 660*len(arms)
     return individual, course, cfg["orders"]
 
 
-def combine(individual,orders):
+def combine(individual,orders,methods=METHOD):
     aggregate, paired = [], []
     for head, cl in product(READOUTS, CL.values()):
         matches = {}
-        for name in METHOD.values():
+        for name in methods.values():
             r = {(v["order"],v["seed"]):v for v in individual
                  if (v["cl"],v["optimizer"],v["head"]) == (cl,name,head)}
             assert len(r) == 6 and len(set(v["mib"] for v in r.values())) == 1
@@ -141,7 +142,7 @@ def combine(individual,orders):
                     row[col+"_sd"] = stdev(values)
             row["peak_training_mib"] = max(v["peak_training_mib"] for v in r.values())
             aggregate.append(row)
-        for against in ("Muon","FOGO"):
+        for against in (name for name in methods.values() if name != "OptCL"):
             l, r = matches["OptCL"], matches[against]
             assert l.keys() == r.keys()
             for o in [*orders,"all"]:
@@ -153,8 +154,8 @@ def combine(individual,orders):
     return aggregate, paired
 
 
-def write_markdown(rows, paired, folder):
-    lines = ["# 三种优化器与两种持续学习方法的完整输出","",
+def write_markdown(rows, paired, folder, title="三种优化器与两种持续学习方法的完整输出"):
+    lines = ["# "+title,"",
              "统一读出 within 和实际分类头 raw 共用训练轨迹。ACC 即最终 AP，AF 为前九组平均遗忘。"
              "当前为十组首次学完时的准确率均值。所有准确率为百分数，差值为百分点。"
              "峰值为整场组合实验的训练进程分配峰值，不含评估，两个读出共用这一观测。",""]

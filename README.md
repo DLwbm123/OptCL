@@ -11,7 +11,7 @@
 ### 对照与跨模型问题
 
 - **是否需要实时计算**　[固定日程举例](response_optimizer/schedule_example_zh.md)说明每轮参数插值、与学习率的区别，以及同时固定长期和临时位移的控制组。
-- **是否能与其他方法搭配**　[三种优化器与 EWC、DER++](cifar100_combinations_v102/protocol.md)使用 3 个新类序和每个类序 2 个训练种子，分开报告共有统计读出与训练头。
+- **是否能与其他方法搭配**　[三种优化器与 EWC、DER++](cifar100_combinations_v102/protocol.md)使用 3 个新类序和每个类序 2 个训练种子，分开报告共有统计读出与训练头。原表[首个类序的中期查看](cifar100_combinations_v102/execution_zh.md)后，另行锁定[同设置 Adam 补充对照](cifar100_combinations_v103/protocol.md)。四方表保留原有全部训练。
 - **能否适配固定词表**　[统一接口与接入示例](response_control/README.md) · [量化误差、累计响应和上界](response_control/theory_zh.md) · [ResNet-18 与 Qwen2.5-1.5B 的开发协议](transfer_study_v104/protocol.md)。这项检验使用独立候选，不能把图像主线的正式结果直接归给这一版本。
 
 ## 十任务类增量研究
