@@ -7,7 +7,7 @@
 给定当前训练集的缺口 r、特征 h、旧统计 μ₀ 与正则化协方差 H，固定斜率 w 后，最小代价的旧均值位移为
 
 $$
-p(w)=[\\bar r - w^\\top(\\bar h-\\mu_0)+\\kappa\\,\\mathrm{std}(r-w^\\top h)]_+.
+p(w)=[\bar r - w^\top(\bar h-\mu_0)+\kappa\,\mathrm{std}(r-w^\top h)]_+.
 $$
 
 因为可行截距构成半直线，而目标关于旧均值位移是平方函数，取零与下界的较大者就是最优解。剩下的目标为 wᵀHw+p(w)²。标准差是中心化仿射映射的范数，正部分非负凸，平方在此域单调，所以 H 正定时问题强凸。求得 b=p(w)−wᵀμ₀。此类矩约束及其保守性与[极小极大概率机](https://proceedings.neurips.cc/paper_files/paper/2001/file/f48c04ffab49ff0e5d1176244fdfb65c-Paper.pdf)有关。单侧二阶矩界只涉及当前训练经验分布。
