@@ -57,6 +57,10 @@ def controller(arm, model, panel):
 
 def train(seq, seed, arm, path, reference=None, factory=controller, transports=()):
     model = initialize(seed)
+    paired = arm in ("coherent","target","paired")
+    if paired:
+        from .orbit import Mirror
+        aux = Mirror(seq.train)
     readout = JointReadout(512, 100, "cuda")
     history = {key:JointReadout(512,100,"cuda") for key in transports if key!="split"}
     if transports:
@@ -72,7 +76,11 @@ def train(seq, seed, arm, path, reference=None, factory=controller, transports=(
         old = {k: p[:10*g].clone() for k, p in model.fc.state_dict().items()}
 
         def panel():
-            return capture(model, seq.train, ids)
+            original = capture(model, seq.train, ids)
+            if not paired:
+                return original
+            mirrored = capture(model, aux, ids)
+            return tuple(torch.cat([u,v]) for u,v in zip(original,mirrored))
 
         ctl = factory(arm, model, panel)
         temporal = isinstance(ctl,DualStep) and getattr(ctl,"expose",True)
@@ -123,6 +131,12 @@ def train(seq, seed, arm, path, reference=None, factory=controller, transports=(
         t0 = now()
         if xtrain is None:
             xtrain = panel()[0]
+        if paired:
+            assert temporal and len(active)==len(xtrain)==2*len(ids)
+            xtrain = xtrain[:len(ids)]
+            active = active[:len(ids)]
+            if transports:
+                entry = entry[:len(ids)]
         labels = seq.lut[seq.train.y[ids]]
         width = 10*(g+1)
         current = {}

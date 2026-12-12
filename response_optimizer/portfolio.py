@@ -37,6 +37,12 @@ def build(seq,arm,model,panel):
         return ctl
     if arm=="dual":
         return DualStep(model,panel,loader)
+    if arm in ("coherent","target","paired"):
+        from .orbit import OrbitStep,Mirror
+        def two_views():
+            yield from loader()
+            yield from Mirror(seq.train).batches(ids)
+        return OrbitStep(model,panel,two_views,arm)
     if arm=="profile":
         return Scheduled(model,panel,g)
     if arm in ("label","retract"):
