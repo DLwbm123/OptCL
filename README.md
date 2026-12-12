@@ -1,8 +1,19 @@
 # OptCL · 持续学习优化器
 
-本项目研究任务边界未知的数据流中，优化器如何在接近 Adam 的状态预算下兼顾旧任务保持和新任务学习。当前仓库包含 v0.2–v0.15 的解析机制探针和 v0.16–v0.20 的 PACS 实验；无任务边界的完整网络优化器及端到端效率尚待验证。
+本项目研究持续学习中的一次参数更新如何分配给共享骨干和分类头。当前模型需要任务边界，重点验证预训练 ResNet-18 上的完整类增量序列。早期的无任务边界优化器研究和所有负结果保留在各版本目录中。
 
-## CIFAR-100 类增量
+## 十任务类增量研究
+
+当前方向是在训练中按轮次执行响应分配。先由 Adam 提议参数，从后向前依次替换三个网络段来分解对输出的影响，估计其中哪些变化可被分类行吸收，再解一个带盒约束的三维凸问题。共享参数写回后，在真实表示上拟合候选分数。训练分类头只允许改新增十行。另设独立的全类别岭读出，每个对照共享相同规则。
+
+- [实现与入口](response_optimizer/) · [条件响应上界、证明与反例](response_optimizer/geometry_zh.md) · [和 FOGO 及相关工作的区别](response_optimizer/position_zh.md)
+- [两任务方法扩展到十任务的失效](cifar100_stream_v33/report_zh.md) · [反馈修正的局限](cifar100_feedback_v34/report_zh.md) · [候选分数转移](cifar100_transfer_v35/report_zh.md) · [统一读出](cifar100_joint_v38/report_zh.md)
+- [标量分配](cifar100_innovation_v39/report_zh.md) · [三段响应分配](cifar100_secant_v40/report_zh.md) · [平均保留率对照](cifar100_schedule_v41/report_zh.md) · [历史分布预测](cifar100_support_v42/report_zh.md)
+- [十任务优化器参照](cifar100_reference_v36/report_zh.md) · [修正频率](cifar100_interval_v43/report_zh.md) · [遗忘分解](cifar100_accounting_v45/report_zh.md) · [竞争约束](cifar100_competitive_v46/report_zh.md) · [缩减面板](cifar100_panel_v47/report_zh.md)
+
+在最早的开发种子 316100、类序 42 上，三段历史响应分配的原始头准确率为 51.42%，同设定 FOGO 预训练适配为 30.54%，Adam 为 19.76%。三段分配加联合读出为 58.98%，冻结特征加同一读出为 52.62%。该序列被重复用于方法探索，不能直接作独立统计推断。[独立开发确认协议](cifar100_orders_v44/protocol.md) · [分层日程对照](cifar100_schedule_v52/protocol.md)
+
+## 早期 CIFAR-100 两任务实验
 
 **v32 在前两任务的独立训练种子确认中达到预设目标。** 在每个卷积层按当前批次逐类保留 Adam 候选步的平均响应，同时压低旧类基上的更新。六个新种子、两个顺序，原始分类头下 12 对旧类末轮全部提高，均值从 68.68% 升至 73.82%（+5.13 pp，95% 区间 +3.35 至 +6.92），新类末轮低 0.28 pp，轮均低 0.31 pp。第二阶段训练耗时约为 Adam 的 2.56 倍。方法需要任务边界，结果基于固定划分的开发集。[完整报告、消融及局限](cifar100_classwise_v32/report_zh.md) · [优化问题与闭式解](cifar100_classwise_v32/method_zh.md) · [六种子配对](cifar100_classwise_v32/confirmation/paired.md)
 
