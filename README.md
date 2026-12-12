@@ -4,6 +4,8 @@
 
 **阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
 
+**CIFAR-100 正式组合表**　[Adam、Muon、FOGO、OptCL 四方结果](cifar100_combinations_v103/report_zh.md) · [共同统计读出](cifar100_combinations_v103/results/within.pdf) · [原始训练头](cifar100_combinations_v103/results/raw.pdf)。三个新类序、每序两个种子。EWC 下 OptCL 两种读出的最终准确率都最高。DER++ 使用共同读出时 OptCL 为 58.12%，使用原始训练头时 Adam 为 56.30%、FOGO 为 54.91%、OptCL 为 52.91%、Muon 为 52.85%。低遗忘不能单独证明旧类最终更强。
+
 **后续实验路线**　[与 FOGO 逐项对应的实验问题、消融与效率口径](paper_evidence/README.md)。早期版本的 PACS 组合表在修订版为表 4。原代码与论文附录有几处设置差异，均按各自实际运行协议说明。
 
 正式评价固定使用 CIFAR-100 原始训练集 50,000 张、官方测试集 10,000 张。12 个新排列作为主要配对，固定排列的 6 次重复单列。共同读出和原始头必须同时比较。这里的 FOGO 是同训练流的预训练适配，与原论文从头训练、带回放的实验有明确的[协议差异](response_optimizer/position_zh.md)。
@@ -11,7 +13,7 @@
 ### 对照与跨模型问题
 
 - **是否需要实时计算**　[固定日程举例](response_optimizer/schedule_example_zh.md)说明每轮参数插值、与学习率的区别，以及同时固定长期和临时位移的控制组。
-- **是否能与其他方法搭配**　[三种优化器与 EWC、DER++](cifar100_combinations_v102/protocol.md)使用 3 个新类序和每个类序 2 个训练种子，分开报告共有统计读出与训练头。原表[首个类序的中期查看](cifar100_combinations_v102/execution_zh.md)后，另行锁定[同设置 Adam 补充对照](cifar100_combinations_v103/protocol.md)。四方表保留原有全部训练。
+- **是否能与其他方法搭配**　[最初三种优化器与 EWC、DER++](cifar100_combinations_v102/report_zh.md)使用 3 个新类序和每个类序 2 个训练种子，分开报告共同统计读出与训练头。原表[首个类序的中期查看](cifar100_combinations_v102/execution_zh.md)后，另行锁定[同设置 Adam 补充对照](cifar100_combinations_v103/protocol.md)。四方表保留原有全部训练。
 - **能否适配固定词表**　[统一接口与接入示例](response_control/README.md) · [量化误差、累计响应和上界](response_control/theory_zh.md) · [ResNet-18 与 Qwen2.5-1.5B 的开发协议](transfer_study_v104/protocol.md)。这项检验使用独立候选，不能把图像主线的正式结果直接归给这一版本。
 - **固定秩如何影响写回**　[两个误差的共同折衷与低秩代价](response_control/maps_zh.md) · [同一模型中的配对检验](transfer_study_v106/protocol.md)。比较直接在固定秩下求解、事后截断、等权及移除输入信息。
 
