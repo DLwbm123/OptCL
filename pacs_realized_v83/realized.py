@@ -11,9 +11,10 @@ def point(t,mid):
     return mid+(2*t-1.)*(1.-mid)
 
 
-def search(mid,measure,low,high):
+def search(mid,measure,low,high,reference=None):
     f0,_=low
-    f1,h1=high
+    f1,end=high
+    h1=end if reference is None else reference
     path=[]
     if f0-f1<=1.e-12*max(f0,1.e-20) or h1<=1.e-20:
         return mid,dict(weak=True,a=mid.tolist())
@@ -31,7 +32,7 @@ def search(mid,measure,low,high):
         else:
             right=t
     add(0.,f0,0.)
-    add(1.,f1,h1)
+    add(1.,f1,end)
     best=min(path,key=lambda r:r["value"])
     a=point(best["t"],mid)
     return a,dict(weak=False,path=path,parameter=best["t"],a=a.tolist(),
@@ -50,6 +51,11 @@ class Exact:
     def __init__(self,rule):
         self.rule=rule
 
+    def pricing(self,ctl,full,target):
+        def price(x):
+            return objective(x,target,ctl.w0,ctl.x,ctl.history)
+        return price,None,{}
+
     @torch.no_grad()
     def deploy(self,ctl,previous):
         cache={id(p):v for p,v in zip(ctl.model.parameters(),previous)}
@@ -59,8 +65,7 @@ class Exact:
         def set_body(a):
             for p,p0,j in ctl.body:
                 p.copy_(cache[id(p)]).lerp_(p0,1.-float(a[j]))
-        def price(x):
-            return objective(x,target,ctl.w0,ctl.x,ctl.history)
+        price,reference,diagnostic=self.pricing(ctl,full,target)
         def probe(t,a):
             if t==.5:
                 x=xmid
@@ -68,7 +73,8 @@ class Exact:
                 set_body(a)
                 x,_=capture(ctl.model,ctl.data,ctl.pair)
             return price(x)[:2]
-        a,log=search(mid,probe,price(ctl.x)[:2],price(full)[:2])
+        a,log=search(mid,probe,price(ctl.x)[:2],price(full)[:2],reference)
+        log.update(diagnostic)
         set_body(a)
         x,_=capture(ctl.model,ctl.data,ctl.pair)
         f,h,b=price(x)
