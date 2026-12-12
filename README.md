@@ -4,6 +4,8 @@
 
 **阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
 
+**后续实验路线**　[与 FOGO 逐项对应的实验问题、消融与效率口径](paper_evidence/README.md)。早期版本的 PACS 组合表在修订版为表 4。原代码与论文附录有几处设置差异，均按各自实际运行协议说明。
+
 正式评价固定使用 CIFAR-100 原始训练集 50,000 张、官方测试集 10,000 张。12 个新排列作为主要配对，固定排列的 6 次重复单列。共同读出和原始头必须同时比较。这里的 FOGO 是同训练流的预训练适配，与原论文从头训练、带回放的实验有明确的[协议差异](response_optimizer/position_zh.md)。
 
 ### 对照与跨模型问题
