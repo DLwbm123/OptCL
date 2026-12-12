@@ -4,6 +4,8 @@
 
 [数学问题和适用边界](theory_zh.md) · [图像接入](../transfer_study_v104/vision.py) · [固定词表接入](../transfer_study_v104/language.py) · [完整运行方式](../transfer_study_v104/run.py)
 
+如果需要每一次优化器更新都保持与当前梯度的内积，同时不给额外步长，可查看[全局步长与一阶作用约束](step_budget_zh.md)和[训练接入](../transfer_study_v116/run.py)。该候选从 [v108 的早期学习诊断](../transfer_study_v108/report_zh.md)单独提出。各候选的开发分数和结论分开保留。
+
 接口只需稳定排列的可写参数和一个可微的当前训练损失。基础优化器可以在每个任务开始时重建。一个窗口可以包含一个或多个小批次。观察面板由当前训练样本组成，前后使用同一批输入、关闭随机增强与 dropout，不更新 BN 运行统计。
 
 ```python
