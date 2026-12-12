@@ -41,8 +41,9 @@ def model_init(seed):
     return model
 
 
-def trajectory(data,stage,seed,oi,mult):
-    name = f"{stage}-{seed}-{oi}-{mult}.json"
+def trajectory(data,stage,seed,oi,mult,anchor="task"):
+    assert anchor in ("task","local","body")
+    name = ("" if anchor=="task" else anchor+"-")+f"{stage}-{seed}-{oi}-{mult}.json"
     if (OUT/name).exists():
         return json.loads((OUT/name).read_text())
     order = ORDERS[oi]
@@ -61,6 +62,13 @@ def trajectory(data,stage,seed,oi,mult):
         elapsed += now()-t0
         for ep in range(1 if stage=="smoke" else 15):
             t0 = now()
+            if j and ep and anchor!="task":
+                previous = ctl.w0
+                del ctl
+                ctl = DomainStep(model,data,train,history)
+                if anchor=="body":
+                    ctl.w0 = previous
+                del previous
             model.train()
             for layer in model.modules():
                 if isinstance(layer,nn.modules.batchnorm._BatchNorm):
@@ -104,6 +112,8 @@ def trajectory(data,stage,seed,oi,mult):
     result = dict(stage=stage,seed=seed,order=order,mult=mult,arm="response",cl="none",
                   ap=ap,af=af,old=old,new=final[1],auc=auc,train_s=elapsed,state_bytes=state,
                   peak_bytes=peak,curve=curve,checks=checks)
+    if anchor!="task":
+        result.update(arm=anchor)
     record(name,result)
     return result
 
