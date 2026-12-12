@@ -61,6 +61,18 @@ class Directions:
                         relative=norm/orig.norm().clamp_min(1.e-12),
                         constraint=(effective@rows.T).norm()/(norm*rows.norm()).clamp_min(1.e-12),
                         cosine=(effective*r).sum()/(norm*r.norm()).clamp_min(1.e-12))
-            self.log.append(dict(zip(diag,torch.stack(list(diag.values())).tolist())))
+            bad = [k for k,v in diag.items() if not torch.isfinite(v)]
+            if bad:
+                print("diagnostic precision",self.steps,bad,flush=True)
+                a, b, z, w = effective.double(), orig.double(), r.double(), rows.double()
+                t = a.norm().clamp_min(1.e-12)
+                safe = dict(orth=(a*b).sum().abs()/(t*b.norm()).clamp_min(1.e-12),
+                            bias=a.sum(0).norm()/(t*len(b)**.5),
+                            relative=t/b.norm().clamp_min(1.e-12),
+                            constraint=(a@w.T).norm()/(t*w.norm()).clamp_min(1.e-12),
+                            cosine=(a*z).sum()/(t*z.norm()).clamp_min(1.e-12))
+                for key in bad:
+                    diag[key] = safe[key]
+            self.log.append(dict({k:float(v) for k,v in diag.items()},recomputed=bad))
             self.log = None
         return out

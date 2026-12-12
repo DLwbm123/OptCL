@@ -69,6 +69,11 @@ def train(seq,arm):
         del opt,ctl
         head.observe(x,seq.lut[seq.train.y[ids]],10*(g+1))
         stages.append(dict(train=now()-t, checks=diagnostics, a=allocation))
+        import math
+        for item in diagnostics:
+            for k,value in item.items():
+                if isinstance(value,float):
+                    assert math.isfinite(value), (g,k,value)
         f,raw,y = seq.evaluate(model,g)
         z = head(f)
         for key,out in dict(raw=raw,unit=z).items():
@@ -78,6 +83,8 @@ def train(seq,arm):
             archive.append((head.features(f[select]),raw[select],z[select],
                             head.coef.clone(),head.intercept.clone(),y[select]))
         print("progress",arm,g+1,round(stages[-1]["train"],2),flush=True)
+        if arm=="unlocked":
+            record("recovery.json",dict(stages=stages,matrices=matrices))
     with strict():
         shifts = finish(archive,head,f,raw,y,arm)
     endpoints = {k:metrics(mat) for k,mat in matrices.items()}
