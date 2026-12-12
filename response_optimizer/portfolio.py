@@ -58,6 +58,9 @@ def build(seq,arm,model,panel):
         return ctl
     if arm=="dual":
         return DualStep(model,panel,loader)
+    if arm in ("history","free"):
+        from .history import HistoryStep
+        return HistoryStep(model,panel,loader,arm=="free")
     if arm in ("static","hybrid","offline"):
         return Matched(model,panel,loader,g,arm)
     if arm in ("coherent","target","paired"):
