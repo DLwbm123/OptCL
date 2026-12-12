@@ -66,7 +66,7 @@ class DomainStep:
         self.tri = factor(self.x,history)
 
     @torch.no_grad()
-    def commit(self,carry=None,extra=False):
+    def commit(self,carry=None,extra=False,allocator=None):
         model = self.model
         proposal, z = capture(model,self.data,self.pair)
         if carry is not None:
@@ -80,7 +80,10 @@ class DomainStep:
         points = [self.x,affine(torch.cat(one)),affine(torch.cat(two)),proposal]
         rows = contrast(torch.stack([r-l for l,r in zip(points,points[1:])])@self.w0)
         target = z-contrast(self.x@self.w0)
-        a,log = coefficients(rows,target,self.x,self.tri)
+        if allocator is None:
+            a,log = coefficients(rows,target,self.x,self.tri)
+        else:
+            a,log = allocator(rows,target,self.x,self.tri,self.history)
         for p,p0,j in self.body:
             p.lerp_(p0,1.-float(a[j]))
         x,_ = capture(model,self.data,self.pair)

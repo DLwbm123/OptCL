@@ -41,8 +41,11 @@ def model_init(seed):
     return model
 
 
-def trajectory(data,stage,seed,oi,mult,anchor="task"):
-    assert anchor in ("task","local","body","carry","project")
+def trajectory(data,stage,seed,oi,mult,anchor="task",allocator=None):
+    if allocator is None:
+        assert anchor in ("task","local","body","carry","project")
+    else:
+        assert anchor not in ("task","local","body","carry","project")
     name = ("" if anchor=="task" else anchor+"-")+f"{stage}-{seed}-{oi}-{mult}.json"
     if (OUT/name).exists():
         return json.loads((OUT/name).read_text())
@@ -91,6 +94,8 @@ def trajectory(data,stage,seed,oi,mult,anchor="task"):
                 if anchor in ("carry","project"):
                     from feedback import correct
                     features,log,debt = correct(ctl,debt,anchor)
+                elif allocator is not None:
+                    features,log = ctl.commit(allocator=allocator)
                 else:
                     features,log = ctl.commit()
                 checks.append(log)
