@@ -57,16 +57,19 @@ def trajectory(data,stage,seed,oi,mult,arm,allocator=None):
             assert steps==(len(train[1])+31)//32
             previous=None
             if j:
-                if arm!="feedback" and ep<14:
+                if arm!="feedback" and (ep<14 or hasattr(allocator,"deploy")):
                     previous=[p.detach().clone() for p in model.parameters()]
-                _,log=ctl.commit(allocator=allocator)
+                if hasattr(allocator,"deploy"):
+                    log=allocator.deploy(ctl,previous)
+                else:
+                    _,log=ctl.commit(allocator=allocator)
                 logs.append(log)
             elapsed+=now()-t
             values=[v.acc(model,data,t) for t in seen]
             curve.append(dict(domain=j,epoch=ep+1,acc=values,steps=steps))
             state=max(state,numerical_bytes([opt,history,previous,
                         {k:value for k,value in vars(ctl).items() if k not in ("data","pair","model")} if j else None],model))
-            if previous is not None:
+            if previous is not None and ep<14:
                 t=now()
                 with torch.no_grad():
                     for p,w in zip(model.parameters(),previous):
