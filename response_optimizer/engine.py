@@ -7,6 +7,7 @@ from .blocks import BlockStep
 from .step import ResponseStep
 from .readout import JointReadout
 from .evaluation import final_audit
+from .temporal import DualStep
 
 MEAN_BLOCKS = (0.08730294862339552, 0.3044898514940063, 0.32184393525462435)
 MEAN_SCALAR = 0.3694532383472072
@@ -34,6 +35,7 @@ def numerical_bytes(obj, model):
         if isinstance(x, (tuple, list)):
             return sum(visit(v) for v in x)
         if isinstance(x, (torch.optim.Optimizer, torch.nn.Module, ResponseStep, BlockStep)) or \
+                type(x).__module__ == "response_optimizer.frame" or \
                 type(x).__module__.startswith("interventions"):
             return visit(vars(x))
         return 0
@@ -52,9 +54,14 @@ def controller(arm, model, panel):
     raise ValueError(arm)
 
 
-def train(seq, seed, arm, path, reference=None, factory=controller):
+def train(seq, seed, arm, path, reference=None, factory=controller, transports=()):
     model = initialize(seed)
     readout = JointReadout(512, 100, "cuda")
+    history = {key:JointReadout(512,100,"cuda") for key in transports if key!="split"}
+    if transports:
+        from .frame import carry
+    if "split" in transports:
+        assert "whole" in history
     books = None
     matrices, stages = {}, []
     for g, ids in enumerate(seq.fit):
@@ -67,6 +74,9 @@ def train(seq, seed, arm, path, reference=None, factory=controller):
             return capture(model, seq.train, ids)
 
         ctl = factory(arm, model, panel)
+        temporal = isinstance(ctl,DualStep) and getattr(ctl,"expose",True)
+        if transports:
+            entry = ctl.x.float() if isinstance(ctl,BlockStep) and ctl.fixed is None else panel()[0]
         ref = arm in ("fogo", "muon", "lifted")
         opt = None
         if ref:
@@ -91,20 +101,60 @@ def train(seq, seed, arm, path, reference=None, factory=controller):
         if ref:
             books = opt.end(expected_steps=15*seq.steps)
         assert all(torch.equal(p[:g*10], old[k]) for k,p in model.fc.state_dict().items())
+        if temporal:
+            with strict():
+                active = ctl.activate(checks[-1]["s"],xtrain,lambda:panel()[0])
+            assert all(torch.equal(p[:g*10],old[k]) for k,p in model.fc.state_dict().items())
         backbone_seconds = now()-start
         state = numerical_bytes([opt.opt if ref else opt, books, ctl], model)
         persistent = numerical_bytes(books, model)
-        del opt, ctl
+        del opt
+        if not temporal:
+            del ctl
         t0 = now()
         if xtrain is None:
             xtrain = panel()[0]
-        readout.observe(xtrain, seq.lut[seq.train.y[ids]], 10*(g+1))
+        labels = seq.lut[seq.train.y[ids]]
+        width = 10*(g+1)
+        from copy import deepcopy
+        current = {}
+        if temporal:
+            branch = deepcopy(readout)
+            branch.observe(active,labels,width)
+            current["unit"] = branch
+        else:
+            current["unit"] = readout
+        readout.observe(xtrain,labels,width)
+        if transports:
+            with strict():
+                for key,base in history.items():
+                    assert key in ("whole","within")
+                    center = key=="within"
+                    slow = carry(base,entry,xtrain,labels,center)[0] if g else deepcopy(base)
+                    if temporal:
+                        live = carry(base,entry,active,labels,center)[0] if g else deepcopy(base)
+                        live.observe(active,labels,width)
+                        current[key] = live
+                    else:
+                        current[key] = slow
+                    if key=="whole" and "split" in transports:
+                        if temporal:
+                            split = carry(slow,xtrain,active,labels,True)[0] if g else deepcopy(slow)
+                            split.observe(active,labels,width)
+                            current["split"] = split
+                        else:
+                            current["split"] = slow
+                    slow.observe(xtrain,labels,width)
+                    history[key] = slow
+                del entry
         read_seconds = now()-t0
         del xtrain
+        if temporal:
+            del active
         peak = torch.cuda.max_memory_allocated()
         t0 = now()
         features, raw, y = seq.evaluate(model, g)
-        outputs = dict(unit=readout(features))
+        outputs = {k:h(features) for k,h in current.items()}
         if arm!="frozen":
             outputs["raw"] = raw
         audit = {}
@@ -113,10 +163,15 @@ def train(seq, seed, arm, path, reference=None, factory=controller):
             if seq.split=="official" and g==9:
                 audit[name] = final_audit(z,y,seq.classes)
         del outputs, z, features, raw, y
+        if temporal:
+            ctl.settle()
+            del ctl
         eval_seconds = now()-t0
         stages.append(dict(train=backbone_seconds+read_seconds, update=backbone_seconds, readout=read_seconds,
                            evaluate=eval_seconds, state=state, retained=persistent,
                            readout_bytes=numerical_bytes(readout, model), peak=peak, checks=checks))
+        if transports:
+            stages[-1].update(readout_all=numerical_bytes([history,readout,current],model))
         endpoints = {h:metrics(m) for h,m in matrices.items()}
         record(path.name, dict(arm=arm, seed=seed, order=seq.order, classes=seq.classes.tolist(),
                                split=seq.split, train_per_task=len(ids), eval_per_task=len(seq.valid[g]),

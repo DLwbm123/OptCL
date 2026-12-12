@@ -43,10 +43,14 @@ class BlockStep:
         return [self.x, torch.cat(last), torch.cat(middle), candidate]
 
     @torch.no_grad()
+    def allocation(self, points):
+        return allocate(points, self.model.fc.weight, self, "memory" if self.risk else "coupled")
+
+    @torch.no_grad()
     def commit(self, candidate, logits, measure, points):
         m = self.model
         if self.fixed is None:
-            a, expectation, log = allocate(points, m.fc.weight, self, "memory" if self.risk else "coupled")
+            a, expectation, log = self.allocation(points)
         else:
             a, expectation, log = self.fixed, None, {"a": list(self.fixed)}
         for p, p0, j in self.anchor:

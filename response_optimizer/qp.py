@@ -41,7 +41,7 @@ def gram(x, y):
     return x.flatten(1) @ y.flatten(1).T
 
 
-def allocate(features, fc, budget, arm):
+def allocate(features, fc, budget, arm, historic_rows=None):
     # Column order: last, middle, first residual groups.
     rows = torch.stack([f-g for f, g in zip(features[1:], features[:-1])])
     current = rows @ fc[-10:].T
@@ -54,7 +54,8 @@ def allocate(features, fc, budget, arm):
     k = (k + k.T)/2
     g = gram(centered, centered)
     if arm == "memory" and len(fc) > 10:
-        old = (rows @ fc[:-10].T).reshape(3, len(budget.x), -1, 10)
+        prior = rows if historic_rows is None else historic_rows
+        old = (prior @ fc[:-10].T).reshape(3, len(budget.x), -1, 10)
         old = (old-old.mean(-1, keepdim=True)).double()
         g += gram(old, old)/old.size(2)
     if arm == "diagonal":

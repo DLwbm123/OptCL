@@ -6,14 +6,15 @@ from .step import contrast, transfer
 from .stream import RecomputeStep
 
 
-def balance(rows, a, weights, ctl):
+def balance(rows, a, weights, ctl, historic_rows=None):
     delta = sum((1.-c)*x for c,x in zip(a,rows))
     z = contrast(delta @ weights[-10:].T).double()
     y = z-z.mean(0)
     design = ctl.design
     w = torch.cholesky_solve(design.T@y,ctl.factor)
     first = float((y-design@w).square().sum()+ctl.reg*w.square().sum())
-    zold = contrast((delta@weights[:-10].T).reshape(len(delta),-1,10)).double()
+    prior = delta if historic_rows is None else sum((1.-c)*x for c,x in zip(a,historic_rows))
+    zold = contrast((prior@weights[:-10].T).reshape(len(delta),-1,10)).double()
     second = float(zold.square().sum()/zold.size(1))
     l,r = math.sqrt(first),math.sqrt(second)
     s = l/(l+r) if l+r>0 else 0.
@@ -33,7 +34,7 @@ class DualStep(RecomputeStep):
             v = [y-x for x,y in zip(points,points[1:])]
             # The solve above overwrites the new rows. Recover the pre-transfer
             # rows from the caller's snapshot of the proposal for the risk.
-            log.update(balance(v,log["a"],self.proposal_head,self))
+            log.update(balance(v,log["a"],self.proposal_head,self,getattr(self,"historic_rows",None)))
             self.accepted = [p.clone() for p,_,_ in self.anchor]
             self.accepted_head = [p[-10:].clone() for p in self.model.fc.parameters()]
             self.a = log["a"]
@@ -51,9 +52,7 @@ class DualStep(RecomputeStep):
         return self.finish(candidate,logits,measure,points)
 
     @torch.no_grad()
-    def deploy(self,s,history,labels,slow,measure):
-        """A single deployed model. The history readout is never modified here."""
-        out = deepcopy(history)
+    def activate(self,s,slow,measure):
         if s:
             for q,(p,p0,j) in zip(self.q,self.anchor):
                 p.copy_(q).lerp_(p0,(1.-s)*(1.-self.a[j]))
@@ -64,6 +63,13 @@ class DualStep(RecomputeStep):
         else:
             self.settle()
             x = slow
+        return x
+
+    @torch.no_grad()
+    def deploy(self,s,history,labels,slow,measure):
+        """A single deployed model. The history readout is never modified here."""
+        x = self.activate(s,slow,measure)
+        out = deepcopy(history)
         out.observe(x,labels,self.model.fc.out_features)
         return out
 
