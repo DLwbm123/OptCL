@@ -100,7 +100,8 @@ def trajectory(data,stage,seed,oi,mult,anchor="task",allocator=None):
                     features,log = ctl.commit()
                 checks.append(log)
             elapsed += now()-t0
-            state = max(state,numerical_bytes([opt,history,debt,{k:val for k,val in vars(ctl).items() if k not in ("data","pair","model")} if ctl else None],model))
+            state = max(state,numerical_bytes([opt,history,debt,vars(allocator) if hasattr(allocator,"prepare") else None,
+                        {k:val for k,val in vars(ctl).items() if k not in ("data","pair","model")} if ctl else None],model))
             row = [v.acc(model,data,p) for p in test]
             curve.append(dict(domain=j,epoch=ep+1,acc=row,steps=steps))
         if j+1<len(order):

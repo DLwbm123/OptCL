@@ -83,12 +83,17 @@ class DomainStep:
         if allocator is None:
             a,log = coefficients(rows,target,self.x,self.tri)
         else:
+            if hasattr(allocator,"prepare"):
+                allocator.prepare(self.x,self.w0)
             a,log = allocator(rows,target,self.x,self.tri,self.history)
         for p,p0,j in self.body:
             p.lerp_(p0,1.-float(a[j]))
         x,_ = capture(model,self.data,self.pair)
         before = contrast(x@self.w0)
-        b = regress(x,factor(x,self.history),z-before)
+        if hasattr(allocator,"amend"):
+            b = allocator.amend(x,z-before,self.history,log)
+        else:
+            b = regress(x,factor(x,self.history),z-before)
         w = self.w0+b
         fc = model.head.fc[0]
         fc.weight.copy_(w[:-1].T)
