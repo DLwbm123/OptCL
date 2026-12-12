@@ -58,6 +58,9 @@ def build(seq,arm,model,panel):
         return ctl
     if arm=="dual":
         return DualStep(model,panel,loader)
+    if arm in ("frontier","axes"):
+        from .frontier import FrontierStep
+        return FrontierStep(model,panel,loader,arm=="axes")
     if arm in ("history","free"):
         from .history import HistoryStep
         return HistoryStep(model,panel,loader,arm=="free")
