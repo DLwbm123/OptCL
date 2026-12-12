@@ -2,6 +2,10 @@
 
 本项目研究持续学习中的一次参数更新如何分配给共享骨干和分类头。当前模型需要任务边界，重点验证预训练 ResNet-18 上的完整类增量序列。早期的无任务边界优化器研究和所有负结果保留在各版本目录中。
 
+**阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
+
+正式评价固定使用 CIFAR-100 原始训练集 50,000 张、官方测试集 10,000 张。12 个新排列作为主要配对，固定排列的 6 次重复单列。共同读出和原始头必须同时比较。这里的 FOGO 是同训练流的预训练适配，与原论文从头训练、带回放的实验有明确的[协议差异](response_optimizer/position_zh.md)。
+
 ## 十任务类增量研究
 
 当前方向是在训练中按轮次执行响应分配。先由 Adam 提议参数，从后向前依次替换三个网络段来分解对输出的影响，估计其中哪些变化可被分类行吸收，再解一个带盒约束的三维凸问题。共享参数写回后，在真实表示上拟合候选分数。训练分类头只允许改新增十行。另设独立的全类别岭读出，每个对照共享相同规则。
@@ -23,7 +27,11 @@
 2. [历史矩正交运输](cifar100_transport_v62/report_zh.md)在相同权重上改变了旧新折衷。需要在同读出下区分校正和优化收益。参见[转动导数和误差界](cifar100_frame_v64/theory_zh.md)与[独立配对协议](cifar100_replication_v65/protocol.md)。
 3. [逐批重算](cifar100_recompute_v51/report_zh.md)能否节省状态，训练辅助梯度和历史项能否改善共同预测。另见[二元竞争](cifar100_contrast_v48/report_zh.md)、[去均值干预](cifar100_residual_v53/report_zh.md)和[旧特征能量惩罚](cifar100_exclusion_v55/report_zh.md)。
 
-PACS 使用共享七类头和项目划分，不与 CIFAR-100 的类增量数字混合。[固定入口](pacs_response_v50/report_zh.md)、[滚动入口](pacs_motion_v59/report_zh.md)、[跨轮误差回送](pacs_carry_v63/report_zh.md)都未能同时满足新域学习和旧域保持的校准条件。
+在[新的六序列开发确认](cifar100_replication_v65/report_zh.md)中，双时间尺度与类内运输组合的最终 ACC 为 59.45%，同读出高于冻结特征 6.83 pp。临时位移使第十组提高 4.60 pp，但仍比原始 Adam 低 2.33 pp，未通过预设最低要求。预置长期日程在这批序列的 ACC 高出 0.82 pp。为区分不同收益，另有[同时固定两部分](cifar100_controls_v69/report_zh.md)的对照与[日程可替代性的数学下界](cifar100_official_v56/schedule_zh.md)。
+
+补充诊断包括[旧输入漂移预测](cifar100_drift_v67/report_zh.md)、[翻转一致性](cifar100_orbit_v68/report_zh.md)、[上轮与本轮更新分开分配](cifar100_history_v71/report_zh.md)、[分段临时位移](cifar100_deployment_v72/report_zh.md)、[以候选分类行作为拟合中心](cifar100_transfer_v73/report_zh.md)和[运输时保护新增类函数](cifar100_invariance_v76/report_zh.md)。这些记录同时保留代价下降但准确率未提高的情形。
+
+PACS 使用共享七类头和项目划分，不与 CIFAR-100 的类增量数字混合。[固定入口](pacs_response_v50/report_zh.md)、[滚动入口](pacs_motion_v59/report_zh.md)、[跨轮误差回送](pacs_carry_v63/report_zh.md)、[历史支持估计](pacs_overlap_v66/report_zh.md)和[联合补偿](pacs_joint_v70/report_zh.md)都未能同时满足新域学习和旧域保持的校准条件。
 
 ## 早期 CIFAR-100 两任务实验
 
