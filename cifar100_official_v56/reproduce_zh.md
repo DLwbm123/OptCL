@@ -4,6 +4,14 @@
 
 在包含完整 results 的发布版本中，先运行本目录下的 check.py 和 check_geometry.py。它们用随机分数或人工特征检查评价路径、响应矩阵和日程求解。再运行 audit.py、decision.py、decomposition.py、geometry.py 和 figures.py 生成配对表、分层检验、分解、目标差与图形。需要 NumPy、SciPy、Matplotlib 和 PyTorch。人工分数检查另需 torchvision。计算只读取已发布的任务矩阵、训练汇总及末轮计数，不需要测试图片。没有结果文件时不要把人工检查当作真实评估。
 
+完整数据发布后，建立上述两组表格，再回到仓库根目录执行以下命令。合表依赖已发布的 v102、v103 结果，另需 ReportLab 和 Poppler。
+
+```bash
+python -B response_attribution/analyze.py complete
+python -B paper_evidence/analyze.py
+python -B paper_evidence/combined.py
+```
+
 ## 完整复现
 
 从同一 Git 提交保留以下相对关系。在独立工作目录运行，避免混入其他阶段输出。

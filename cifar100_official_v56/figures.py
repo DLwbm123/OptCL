@@ -12,12 +12,12 @@ from matplotlib.lines import Line2D
 
 ROOT = Path(__file__).resolve().parent
 COLORS = {"block":"#0063B2","fogo":"#BD5018","adam":"#5B6371","frozen":"#247764",
-          "profile":"#9064AD","vector":"#786452","muon":"#436278","scalar":"#BE6864",
+          "profile":"#9B4EAD","vector":"#786452","muon":"#9A7513","scalar":"#BE6864",
           "lifted":"#227D90","noold":"#6F7559"}
 NAMES = {"block":"Response allocation","vector":"Fixed by block","profile":"Fixed schedule",
          "adam":"Adam","fogo":"FOGO","frozen":"Frozen features","muon":"Muon",
          "scalar":"Adaptive scalar","lifted":"FOGO + allocation","noold":"Without old responses"}
-NAMES.update(dual="Two timescales",frame="Rotation-adjusted",total="Full rotation",
+NAMES.update(dual="OptCL",frame="Rotation-adjusted",total="Full rotation",
              still="Rotation, long-term",label="Label transfer",retract="Retraction only",
              coherent="View-consistent",paired="Paired views",offline="Both fixed",
              hybrid="Fixed long-term",static="Fixed residual",history="Separated history",
@@ -46,11 +46,11 @@ def figure(folder,spec):
     shared = spec["head"]
     samples = len(spec["pairs"])
     stats = values(folder)
-    arms = [p,"fogo","adam","frozen","profile"]
+    arms = [p,"fogo","muon","adam","frozen","profile"]
     arms = [arm for arm in arms if arm in spec["arms"]]
     colors = {arm:COLORS.get(arm,"#0063B2") for arm in arms}
-    fig, ax = plt.subplots(2,2,figsize=(12.7,8.1))
-    fig.subplots_adjust(left=.075,right=.974,top=.835,bottom=.128,wspace=.24,hspace=.44)
+    fig, ax = plt.subplots(2,2,figsize=(13.7,8.8))
+    fig.subplots_adjust(left=.131,right=.976,top=.835,bottom=.128,wspace=.29,hspace=.44)
     handles = [Line2D([0],[0],color=colors[a],lw=2.4,ls="--" if a in ("profile","frozen") else "-",
                       label=NAMES.get(a,a)) for a in arms]
     fig.legend(handles=handles,frameon=False,ncol=len(arms),loc="upper left",bbox_to_anchor=(.067,.934))
@@ -72,21 +72,26 @@ def figure(folder,spec):
                 err = ci(array)
                 a.fill_between(steps,m-err,m+err,color=colors[arm],alpha=.11,lw=0)
             a.plot(steps,m,"--" if arm in ("frozen","profile") else "-",color=colors[arm],
-                   lw=2.5 if arm==p else 1.8,marker="o" if arm==p else None,ms=3.4)
+                   lw=2.6 if arm==p else 1.6,marker="o" if arm==p else None,ms=3.4,
+                   zorder=3 if arm=="profile" else 2)
         a.set(title=title,xlabel="Classes seen",ylabel="Accuracy on all seen classes",
               ylim=(0,100),xlim=(8,102),xticks=steps)
         a.yaxis.set_major_formatter(PercentFormatter(100))
         a.grid(axis="y",color="#E4E9EF")
     a = ax[1,0]
     a.axvline(0,color="#95A3B2",ls="--",lw=1)
-    comparison = [arm for arm in ("fogo","frozen","vector","profile","offline","block")
+    comparison = [arm for arm in ("adam","muon","fogo","frozen","vector","profile","offline","block")
                   if arm in spec["arms"] and arm!=p]
     for j,name in enumerate(comparison):
         diff = stats(p,shared,"acc")-stats(name,shared,"acc")
         a.scatter(diff,j+np.linspace(-.15,.15,samples),s=13,color="#5597CF",alpha=.62,edgecolor="none")
         a.errorbar(diff.mean(),j,xerr=ci(diff),marker="D",ms=5,capsize=3,lw=1.6,color="#003F78")
+        a.text(.992,j,f"{diff.mean():+.2f}",ha="right",va="center",color="#123254",
+               transform=a.get_yaxis_transform(),fontsize=9)
+    lo,hi=a.get_xlim()
+    a.set_xlim(lo,hi+.12*(hi-lo))
     a.set(yticks=range(len(comparison)),yticklabels=[NAMES.get(a,a) for a in comparison],
-          title="C    Paired final accuracy gain",xlabel="Candidate minus reference with shared readout (pp)")
+          title="C    Paired final accuracy gain",xlabel="OptCL minus reference with shared readout (pp)")
     a.invert_yaxis()
     a.grid(axis="x",color="#E4E9EF")
     a = ax[1,1]
@@ -102,7 +107,7 @@ def figure(folder,spec):
         a.title.set_fontsize(11)
     fig.text(.07,.043,f"CIFAR-100 official test  /  {samples} paired runs  /  no replay  /  no task ID at inference",
              fontsize=9.5,weight="bold")
-    fig.text(.07,.019,"Shaded bands for allocation and FOGO, and error bars, show pointwise 95% t intervals. "
+    fig.text(.07,.019,"Shaded bands for OptCL and FOGO, and error bars, show pointwise 95% t intervals. "
              "Points in C mark individual pair differences. Panels C and D use the shared readout.",fontsize=8.5)
     fig.savefig(folder/"outcomes.png",dpi=160)
     fig.savefig(folder/"outcomes.pdf",metadata={"CreationDate":None})
@@ -112,10 +117,10 @@ def figure(folder,spec):
 def confusions(folder,spec):
     with (folder/"competition.csv").open() as f:
         lines = list(csv.DictReader(f))
-    fig,axs = plt.subplots(2,2,figsize=(10,8.6))
-    fig.subplots_adjust(left=.08,right=.88,bottom=.09,top=.87,wspace=.16,hspace=.25)
-    for a,(arm,h) in zip(axs.flat,[("fogo","raw"),(spec["primary"],"raw"),
-                                     ("fogo",spec["head"]),(spec["primary"],spec["head"])]):
+    fig,axs = plt.subplots(2,4,figsize=(16.8,8.7))
+    fig.subplots_adjust(left=.057,right=.925,bottom=.086,top=.858,wspace=.14,hspace=.27)
+    cols = ("adam","muon","fogo",spec["primary"])
+    for a,(arm,h) in zip(axs.flat,[(name,kind) for kind in ("raw",spec["head"]) for name in cols]):
         rows = [r for r in lines if r["arm"]==arm and r["head"]==h]
         assert len(rows)==100
         matrix = np.zeros((10,10))
@@ -129,12 +134,12 @@ def confusions(folder,spec):
                 if i==j or matrix[i,j]>=9.5:
                     a.text(j,i,f"{matrix[i,j]:.0f}",ha="center",va="center",fontsize=8.2,
                            color="white" if matrix[i,j]>=57 else "#123254")
-    fig.colorbar(im,cax=fig.add_axes([.91,.18,.017,.58]),label="Predicted group frequency (%)")
-    fig.text(.07,.95,"Which class groups take the predictions?",fontsize=16,weight="bold")
-    fig.text(.07,.92,"Rows show the true group. Columns show the predicted group after all ten tasks. "
-             "Diagonal entries include within-group errors.",fontsize=9)
+    fig.colorbar(im,cax=fig.add_axes([.94,.18,.009,.58]),label="Predicted group frequency (%)")
+    fig.text(.057,.945,"Which class groups take the predictions?",fontsize=16,weight="bold")
+    fig.text(.057,.905,"Rows show the true group. Columns show the predicted group after all ten tasks. "
+             "Diagonal entries include within-group errors. Labels show the diagonal and entries rounding to at least 10%.",fontsize=9.5)
     fig.supxlabel("Predicted group",y=.03,fontsize=10)
-    fig.supylabel("True group",x=.036,fontsize=10)
+    fig.supylabel("True group",x=.018,fontsize=10)
     fig.savefig(folder/"competition.png",dpi=160)
     fig.savefig(folder/"competition.pdf",metadata={"CreationDate":None})
     plt.close(fig)

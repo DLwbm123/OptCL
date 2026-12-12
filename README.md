@@ -4,6 +4,12 @@
 
 **阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
 
+**CIFAR-100 官方测试集**　[一页四方对照 PDF](paper_evidence/shuffled/comparison.pdf) · [CSV 和标准差](paper_evidence/shuffled/comparison.csv) · [无回放正式报告](cifar100_official_v56/report_zh.md) · [预定检验](cifar100_official_v56/results/shuffled/decisions.md) · [时间、状态和消融](paper_evidence/shuffled/tables.md)
+
+![四种优化器在不同训练设置和分类头下的结果](paper_evidence/shuffled/comparison.png)
+
+无回放的 12 个新类序中，OptCL 的最终准确率在原始训练头和共同读出下分别达到 **43.43% 和 58.91%**，比同设置 FOGO 高 16.94 和 29.18 个百分点，两个比较均为 12/12 次胜出。但同头比较时，OptCL 学习新组的准确率较低。两部分都提前固定的日程在共同读出下达到 59.13%，未能证明在线求解对分类有独立收益。参见[预测流向](cifar100_official_v56/results/shuffled/competition.pdf)、[保持与首次学习分解](cifar100_official_v56/results/shuffled/decomposition.md)和[代理代价的精确检验](cifar100_official_v56/results/shuffled/geometry.md)。组合表和无回放测试用不同类序，只在各自设置内比较。
+
 **CIFAR-100 正式组合表**　[Adam、Muon、FOGO、OptCL 四方结果](cifar100_combinations_v103/report_zh.md) · [共同统计读出](cifar100_combinations_v103/results/within.pdf) · [原始训练头](cifar100_combinations_v103/results/raw.pdf)。三个新类序、每序两个种子。EWC 下 OptCL 两种读出的最终准确率都最高。DER++ 使用共同读出时 OptCL 为 58.12%，使用原始训练头时 Adam 为 56.30%、FOGO 为 54.91%、OptCL 为 52.91%、Muon 为 52.85%。低遗忘不能单独证明旧类最终更强。
 
 **后续实验路线**　[与 FOGO 逐项对应的实验问题、消融与效率口径](paper_evidence/README.md)。早期版本的 PACS 组合表在修订版为表 4。原代码与论文附录有几处设置差异，均按各自实际运行协议说明。
@@ -16,6 +22,8 @@
 - **是否能与其他方法搭配**　[最初三种优化器与 EWC、DER++](cifar100_combinations_v102/report_zh.md)使用 3 个新类序和每个类序 2 个训练种子，分开报告共同统计读出与训练头。原表[首个类序的中期查看](cifar100_combinations_v102/execution_zh.md)后，另行锁定[同设置 Adam 补充对照](cifar100_combinations_v103/protocol.md)。四方表保留原有全部训练。
 - **能否适配固定词表**　[统一接口与接入示例](response_control/README.md) · [量化误差、累计响应和上界](response_control/theory_zh.md) · [ResNet-18 与 Qwen2.5-1.5B 的开发协议](transfer_study_v104/protocol.md)。这项检验使用独立候选，不能把图像主线的正式结果直接归给这一版本。
 - **固定秩如何影响写回**　[两个误差的共同折衷与低秩代价](response_control/maps_zh.md) · [同一模型中的配对检验](transfer_study_v106/protocol.md)。比较直接在固定秩下求解、事后截断、等权及移除输入信息。
+- **逐步保护是否足够**　[历史梯度](transfer_study_v104/report_zh.md)、[固定秩代价](transfer_study_v106/report_zh.md)和[双侧投影](transfer_study_v108/report_zh.md)均未通过两个模型的联合开发要求。仅在 Qwen2.5-1.5B 上预测意图代号，不代表开放生成能力。
+- **存储与准确率**　[临时权重可逆写入的开发筛查](cifar100_storage_v110/report_zh.md)把恢复备份从 42.65 MiB 降到 1.93 MiB，训练峰值显存上升。正式表仍按原始实现的实测成本。
 
 ## 十任务类增量研究
 
