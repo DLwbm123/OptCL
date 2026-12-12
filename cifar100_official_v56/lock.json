@@ -1,0 +1,132 @@
+{
+  "frozen": true,
+  "train_per_class": 500,
+  "test_per_class": 100,
+  "epochs": 15,
+  "tasks": 10,
+  "cohorts": {
+    "shuffled": {
+      "title": "12 个未见类序的正式评估",
+      "primary": "dual",
+      "head": "within",
+      "transports": [
+        "within",
+        "whole"
+      ],
+      "arms": [
+        "frozen",
+        "adam",
+        "muon",
+        "fogo",
+        "block",
+        "dual",
+        "profile",
+        "vector",
+        "offline",
+        "lifted"
+      ],
+      "pairs": [
+        [
+          4401,
+          331101
+        ],
+        [
+          4402,
+          331102
+        ],
+        [
+          4403,
+          331103
+        ],
+        [
+          4404,
+          331104
+        ],
+        [
+          4405,
+          331105
+        ],
+        [
+          4406,
+          331106
+        ],
+        [
+          4407,
+          331107
+        ],
+        [
+          4408,
+          331108
+        ],
+        [
+          4409,
+          331109
+        ],
+        [
+          4410,
+          331110
+        ],
+        [
+          4411,
+          331111
+        ],
+        [
+          4412,
+          331112
+        ]
+      ]
+    },
+    "project42": {
+      "title": "项目固定排列的六次复测",
+      "primary": "dual",
+      "head": "within",
+      "transports": [
+        "within",
+        "whole"
+      ],
+      "arms": [
+        "frozen",
+        "adam",
+        "muon",
+        "fogo",
+        "block",
+        "dual",
+        "profile",
+        "vector",
+        "offline",
+        "static",
+        "hybrid",
+        "scalar",
+        "noold",
+        "label",
+        "retract"
+      ],
+      "pairs": [
+        [
+          42,
+          332101
+        ],
+        [
+          42,
+          332102
+        ],
+        [
+          42,
+          332103
+        ],
+        [
+          42,
+          332104
+        ],
+        [
+          42,
+          332105
+        ],
+        [
+          42,
+          332106
+        ]
+      ]
+    }
+  }
+}
