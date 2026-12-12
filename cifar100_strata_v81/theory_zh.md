@@ -12,7 +12,7 @@ f(a)=R(D-D(a))+\langle D(a),P D(a)\rangle
 G_{il}=\langle D_i,D_l\rangle,\quad q_i=\langle D_i,(I-P)D\rangle.
 $$
 
-令 $b\in\arg\min_{[0,1]^3}f$。若 $G$ 奇异，使用[原盒求解器](../response_optimizer/qp.py)确定一个可复现的最优系数。后续上界相对于这个确定的系数而非任意最优参数。定义
+先用[原盒求解器](../response_optimizer/qp.py)取 $b_0\in\arg\min_{[0,1]^3}f$。若 $G$ 奇异，固定 $b$ 为盒内所有满足 $Gb=Gb_0$ 的系数中欧氏范数最小的解。这个可行集为非空闭凸集，故解唯一。由投影定理，等式刻画相同的最优当前响应。实现枚举盒面，用非零特征空间的等式解最小范数问题。历史头可区分当前响应相同的两种位移，因此必须固定这一选择。后续上界相对于这个确定的系数而非任意最优参数。定义
 
 $$
 L=f(0)-f(b),\qquad

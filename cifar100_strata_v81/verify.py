@@ -3,8 +3,9 @@ from pathlib import Path
 import sys
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from strata import allocate
+from strata import allocate,canonical
 from pacs_relative_v79.budget import select
+from pacs_shadow_v77.allocation import solve
 
 
 def test():
@@ -28,7 +29,20 @@ def test():
         q=k.sum(1)
         mat=np.block([[np.array([[k.sum()]]),q[None]],[q[:,None],g]])
         _,ref=select(mat,h.sum(0),"relative")
-        assert abs(pooled["value"]-ref["optimum"])<1.e-6
+        ideal=np.array(pooled["ideal"])
+        other=canonical(g,np.array(ref["ideal"]))
+        assert np.linalg.norm(ideal-other)<1.e-8
+        if i%4==0:
+            assert abs(ideal[0]-ideal[1])<1.e-8
+        else:
+            assert abs(pooled["value"]-ref["optimum"])<1.e-6
+        # In singular cases both formulations must price the very same
+        # coefficient vector, since equal new responses may move old heads differently.
+        normalized=mat/(ideal@(2*q-g@ideal))
+        normalized[0,0]=1.
+        o=h.sum(0)
+        _,direct=solve(normalized,o/(ideal@o@ideal))
+        assert abs(pooled["value"]-direct["loss"])<1.e-6
         if len(h)==1:
             assert abs(pooled["value"]-logs["worst"])<1.e-6
         gaps.append(logs["gap"])

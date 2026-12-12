@@ -1,4 +1,5 @@
 """Equalize relative response loss across every previous group."""
+from itertools import product
 import numpy as np
 import torch
 from scipy.optimize import linprog,minimize
@@ -54,8 +55,30 @@ def solve(evaluate,ray):
     return best,dict(value=upper,lower=lower,gap=upper-lower)
 
 
+def canonical(g,b):
+    """Smallest Euclidean coefficient vector giving the same ideal response."""
+    values,u=np.linalg.eigh(g)
+    rows=u[:,values>max(1.e-30,values[-1])*1.e-12].T
+    if len(rows)==len(b):
+        return b
+    best=b
+    for face in product((-1.,0.,1.),repeat=len(b)):
+        p=np.array(face)
+        free=p<0.
+        p[free]=0.
+        if free.any():
+            p[free]=np.linalg.lstsq(rows[:,free],rows@(b-p),rcond=1.e-12)[0]
+        if min(p)<-1.e-10 or max(p)>1.+1.e-10:
+            continue
+        p=p.clip(0.,1.)
+        if np.linalg.norm(rows@(p-b))<1.e-10 and p@p<best@best:
+            best=p
+    assert np.linalg.norm(g@(best-b))<1.e-8*max(np.linalg.norm(g),1.e-30)
+    return best
+
+
 def allocate(k,g,old,mode):
-    b,_ = box_minimum(k,g)
+    b=canonical(g,box_minimum(k,g)[0])
     q = k.sum(1)
     loss = float(b@(2*q-g@b))
     refs = (old@b)@b
