@@ -1,5 +1,6 @@
 """Shared ten-task training loop. Evaluation has no return path into updates."""
 import json
+from copy import deepcopy
 from pathlib import Path
 import torch
 from .cifar import OUT, Images, Sequence, initialize, expand, capture, strict, epoch, now, metrics, score, record
@@ -75,8 +76,14 @@ def train(seq, seed, arm, path, reference=None, factory=controller, transports=(
 
         ctl = factory(arm, model, panel)
         temporal = isinstance(ctl,DualStep) and getattr(ctl,"expose",True)
+        entry_seconds = 0.
         if transports:
-            entry = ctl.x.float() if isinstance(ctl,BlockStep) and ctl.fixed is None else panel()[0]
+            if isinstance(ctl,BlockStep) and ctl.fixed is None:
+                entry = ctl.x.float()
+            else:
+                begin_read = now()
+                entry = panel()[0]
+                entry_seconds = now()-begin_read
         ref = arm in ("fogo", "muon", "lifted")
         opt = None
         if ref:
@@ -105,9 +112,11 @@ def train(seq, seed, arm, path, reference=None, factory=controller, transports=(
             with strict():
                 active = ctl.activate(checks[-1]["s"],xtrain,lambda:panel()[0])
             assert all(torch.equal(p[:g*10],old[k]) for k,p in model.fc.state_dict().items())
-        backbone_seconds = now()-start
+        backbone_seconds = now()-start-entry_seconds
         state = numerical_bytes([opt.opt if ref else opt, books, ctl], model)
         persistent = numerical_bytes(books, model)
+        standby = (numerical_bytes([ctl.accepted,ctl.accepted_head],model)
+                   if temporal and hasattr(ctl,"accepted") else 0)
         del opt
         if not temporal:
             del ctl
@@ -116,7 +125,6 @@ def train(seq, seed, arm, path, reference=None, factory=controller, transports=(
             xtrain = panel()[0]
         labels = seq.lut[seq.train.y[ids]]
         width = 10*(g+1)
-        from copy import deepcopy
         current = {}
         if temporal:
             branch = deepcopy(readout)
@@ -147,7 +155,7 @@ def train(seq, seed, arm, path, reference=None, factory=controller, transports=(
                     slow.observe(xtrain,labels,width)
                     history[key] = slow
                 del entry
-        read_seconds = now()-t0
+        read_seconds = now()-t0+entry_seconds
         del xtrain
         if temporal:
             del active
@@ -171,7 +179,10 @@ def train(seq, seed, arm, path, reference=None, factory=controller, transports=(
                            evaluate=eval_seconds, state=state, retained=persistent,
                            readout_bytes=numerical_bytes(readout, model), peak=peak, checks=checks))
         if transports:
-            stages[-1].update(readout_all=numerical_bytes([history,readout,current],model))
+            stages[-1].update(readout_all=numerical_bytes([history,readout,current],model),
+                              standby=standby,readout_entry=entry_seconds,
+                              readout_one=numerical_bytes([readout,current["unit"]],model))
+        del current
         endpoints = {h:metrics(m) for h,m in matrices.items()}
         record(path.name, dict(arm=arm, seed=seed, order=seq.order, classes=seq.classes.tolist(),
                                split=seq.split, train_per_task=len(ids), eval_per_task=len(seq.valid[g]),

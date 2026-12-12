@@ -49,6 +49,9 @@ def collect(folder, pairs, arms, official=False, transports=()):
             report = {key:sum(s[key] for s in stages) for key in ("train","update","readout","evaluate")}
             report.update({key:max(s[key] for s in stages)*1.e-6
                            for key in ("peak","state","readout_bytes","retained")})
+            if transports:
+                report.update({key:max(s[key] for s in stages)*1.e-6
+                               for key in ("standby","readout_one","readout_all")})
             budget.setdefault(arm,[]).append(report)
             assert set(data["matrices"])==set(transports)|({"unit"} if arm=="frozen" else {"unit","raw"})
             for head, matrix in data["matrices"].items():
@@ -117,5 +120,14 @@ def write_tables(folder, pairs, tracks, budget, comparisons, tag, stem=""):
         cost = [median(r[k] for r in reps) for k in ("update","readout","train","evaluate")]
         cost += [max(r[k] for r in reps) for k in ("state","retained","readout_bytes","peak")]
         rows.append(f"|{arm}|"+"|".join(f"{v:.2f}" for v in cost)+"|")
+    if all("standby" in b for reps in budget.values() for b in reps):
+        rows.extend(["","### 部署时的额外存储","",
+                     "上表的跨任务列只计优化器码本，读出列只计一个已拟合读出。下表另外列出临时模型部署时为下次训练保存的长期参数、"
+                     "单一读出策略需要同时保留的读出总量，以及所有并行统计的读出总量。单一策略和并行统计是两种运行口径，不能相加。"
+                     "上述状态按数值存储计算，未计 Python 容器和工作区开销。","",
+                     "|方案|长期参数备份 MB|单一策略读出 MB|并行读出合计 MB|","|---|---:|---:|---:|"])
+        for arm,reps in budget.items():
+            amounts = [max(r[k] for r in reps) for k in ("standby","readout_one","readout_all")]
+            rows.append(f"|{arm}|"+"|".join(f"{v:.2f}" for v in amounts)+"|")
     (prefix/"tables.md").write_text("\n".join(rows)+"\n")
     print("\n".join(rows[6:6+len(tracks)]))
