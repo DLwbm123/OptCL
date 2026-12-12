@@ -6,6 +6,7 @@ from .cifar import OUT, Images, Sequence, initialize, expand, capture, strict, e
 from .blocks import BlockStep
 from .step import ResponseStep
 from .readout import JointReadout
+from .evaluation import final_audit
 
 MEAN_BLOCKS = (0.08730294862339552, 0.3044898514940063, 0.32184393525462435)
 MEAN_SCALAR = 0.3694532383472072
@@ -43,7 +44,7 @@ def numerical_bytes(obj, model):
 def controller(arm, model, panel):
     if arm in ("adam", "frozen", "fogo", "muon"):
         return None
-    if arm in ("block", "vector", "noold"):
+    if arm in ("block", "vector", "noold", "lifted"):
         return BlockStep(model, panel, MEAN_BLOCKS if arm=="vector" else None, risk=arm!="noold")
     if arm in ("scalar", "constant", "local", "isotropic", "scaled"):
         return ResponseStep(model, panel()[0], 10, risk=arm if arm in ("local", "isotropic") else "none",
@@ -66,10 +67,10 @@ def train(seq, seed, arm, path, reference=None, factory=controller):
             return capture(model, seq.train, ids)
 
         ctl = factory(arm, model, panel)
-        ref = arm in ("fogo", "muon")
+        ref = arm in ("fogo", "muon", "lifted")
         opt = None
         if ref:
-            opt = reference(model, g, arm, books)
+            opt = reference(model, g, "fogo" if arm=="lifted" else arm, books)
             books = None
         elif arm!="frozen":
             opt = torch.optim.Adam(model.parameters(), lr=2.5e-5)
@@ -106,8 +107,11 @@ def train(seq, seed, arm, path, reference=None, factory=controller):
         outputs = dict(unit=readout(features))
         if arm!="frozen":
             outputs["raw"] = raw
+        audit = {}
         for name, z in outputs.items():
             matrices.setdefault(name, []).append(score(z, y))
+            if seq.split=="official" and g==9:
+                audit[name] = final_audit(z,y,seq.classes)
         del outputs, z, features, raw, y
         eval_seconds = now()-t0
         stages.append(dict(train=backbone_seconds+read_seconds, update=backbone_seconds, readout=read_seconds,
@@ -117,7 +121,7 @@ def train(seq, seed, arm, path, reference=None, factory=controller):
         record(path.name, dict(arm=arm, seed=seed, order=seq.order, classes=seq.classes.tolist(),
                                split=seq.split, train_per_task=len(ids), eval_per_task=len(seq.valid[g]),
                                steps=seq.steps*15 if arm!="frozen" else 0,
-                               matrices=matrices, stages=stages, endpoints=endpoints))
+                               matrices=matrices, stages=stages, endpoints=endpoints, audit=audit))
         print("progress", seed, arm, g+1, round(stages[-1]["train"],2), flush=True)
 
 

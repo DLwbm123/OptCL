@@ -73,8 +73,8 @@ class Reference:
         self.opt.step()
         self.steps += 1
 
-    def end(self):
-        assert self.steps == 540
+    def end(self, expected_steps=540):
+        assert self.steps == expected_steps
         if self.memory:
             self.opt.freeze_current_codebooks()
             books = self.opt.codebook_state_dict()
