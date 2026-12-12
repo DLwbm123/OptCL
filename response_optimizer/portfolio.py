@@ -84,9 +84,12 @@ def build(seq,arm,model,panel):
     return controller(arm,model,panel)
 
 
-def execute(seq,seed,arms,offset,reference,transports):
+def execute(seq,seed,arms,offset,reference,transports,trace_objective=False):
     def factory(arm,model,panel):
-        return build(seq,arm,model,panel)
+        step = build(seq,arm,model,panel)
+        if trace_objective and arm in ("dual","block","lifted","prior","frontier"):
+            step.trace_objective = True
+        return step
     i = offset%len(arms)
     for arm in arms[i:]+arms[:i]:
         path = OUT/f"{seed}-{arm}.json"

@@ -53,6 +53,11 @@ def allocate(features, fc, budget, arm, historic_rows=None):
     k = gram(centered, residual)
     k = (k + k.T)/2
     g = gram(centered, centered)
+    trace = getattr(budget,"trace_objective",False)
+    if trace:
+        # Retain only three small Gram matrices and a scalar. The future
+        # counterfactual analysis has no control path back to the allocator.
+        target_gram = g.clone()
     if arm == "memory" and len(fc) > 10:
         prior = rows if historic_rows is None else historic_rows
         old = (prior @ fc[:-10].T).reshape(3, len(budget.x), -1, 10)
@@ -62,5 +67,8 @@ def allocate(features, fc, budget, arm, historic_rows=None):
         k = torch.diag(k.diagonal())
         g = torch.diag(g.diagonal())
     a, report = box_minimum(k.cpu().numpy(), g.cpu().numpy())
+    if trace:
+        report["geometry"] = dict(k=k.tolist(),g=g.tolist(),target=target_gram.tolist(),
+                                  radius_sq=float(residual.sum(0).square().sum()))
     expected = features[0] + sum(float(c)*r for c, r in zip(a, rows.unbind()))
     return a, expected, report
