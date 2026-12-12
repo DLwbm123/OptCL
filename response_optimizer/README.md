@@ -20,3 +20,11 @@ The ResNet-18 block variant also evaluates two partial networks made from entry 
 [readout.py](readout.py) implements the **separate** task-end analytic classifier. It accumulates normalized training-feature moments. Its predictions never enter optimization. The code reports both the actual growing head and this shared readout for each trained method. There is no inference-time task index.
 
 Run `python -m response_optimizer.check` from the repository root to check transfer, interpolation, old-row invariance, readout state restoration and agreement with a batch ridge solution. The ten-task [data and evaluation code](cifar.py) uses the original project layout and a cached ResNet-18 ImageNet initialization. See the experiment protocols for preprocessing and access to evaluation data.
+
+## Paired experiments
+
+The [trajectory factory](portfolio.py) builds an update rule at each task boundary. [Recomputation](stream.py) reuses the task entrance model to produce ordered hybrid features in batches. [The temporal variant](temporal.py) retains a committed model for training the next task and a temporary residual for the deployed weights. One deployed network predicts every seen class. A new task resumes the committed parameters and the associated training statistics, independent of all evaluation values. This needs an additional parameter copy during deployment.
+
+[Coordinate transport](frame.py) estimates an orthogonal map on the current training panel only. It updates the historical Gram matrix and feature-label cross moment before adding the new observations. The exact finite transport acts on the readout. The optional infinitesimal rotation correction acts on the objective for choosing a parameter update. They have separate controls.
+
+The upstream optimizer adapter in [v36](../cifar100_reference_v36/adapter.py) uses a view of the ten trainable rows. See [v60](../cifar100_repeat_v60/report_zh.md) for the local deterministic update used in subsequent paired runs. No third-party optimizer sources or model files are redistributed here.

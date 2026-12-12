@@ -11,7 +11,19 @@
 - [标量分配](cifar100_innovation_v39/report_zh.md) · [三段响应分配](cifar100_secant_v40/report_zh.md) · [平均保留率对照](cifar100_schedule_v41/report_zh.md) · [历史分布预测](cifar100_support_v42/report_zh.md)
 - [十任务优化器参照](cifar100_reference_v36/report_zh.md) · [修正频率](cifar100_interval_v43/report_zh.md) · [遗忘分解](cifar100_accounting_v45/report_zh.md) · [竞争约束](cifar100_competitive_v46/report_zh.md) · [缩减面板](cifar100_panel_v47/report_zh.md)
 
-在最早的开发种子 316100、类序 42 上，三段历史响应分配的原始头准确率为 51.42%，同设定 FOGO 预训练适配为 30.54%，Adam 为 19.76%。三段分配加联合读出为 58.98%，冻结特征加同一读出为 52.62%。该序列被重复用于方法探索，不能直接作独立统计推断。[独立开发确认协议](cifar100_orders_v44/protocol.md) · [分层日程对照](cifar100_schedule_v52/protocol.md)
+### 主要开发证据
+
+在开发种子 316100、类序 42 上，三段历史响应分配的原始头准确率为 51.42%，同设定 FOGO 预训练适配在两次运行中为 30.54% 和 30.30%，Adam 为 19.76%。三段分配加联合读出为 58.98%，冻结特征加同一读出为 52.62%。这一序列用于方法探索，不能作独立统计推断。参照的复算差异和必须同时报告两种头的原因见[原样复算](cifar100_readouts_v49/report_zh.md)和[确定性更新核对](cifar100_repeat_v60/report_zh.md)。
+
+在[另外六条开发序列](cifar100_orders_v44/report_zh.md)上，实时分配的平均 ACC 达到 58.62%，较冻结特征提高 6.00 pp。但第十组比原始 Adam 低 8.43 pp，未通过可塑性要求。[提前固定的逐轮日程](cifar100_schedule_v52/report_zh.md)达到 58.98%，不能把所有收益归到自适应系数。
+
+从训练时的响应到统一预测，后续依次检验了三个问题。
+
+1. [当前组留一约束](cifar100_floor_v57/report_zh.md)能提高新组准确率，旧组损失很大。共享位移是否一定要累积到下次训练，见[两种时间尺度](cifar100_dual_v58/report_zh.md)。
+2. [历史矩正交运输](cifar100_transport_v62/report_zh.md)在相同权重上改变了旧新折衷。需要在同读出下区分校正和优化收益。参见[转动导数和误差界](cifar100_frame_v64/theory_zh.md)与[独立配对协议](cifar100_replication_v65/protocol.md)。
+3. [逐批重算](cifar100_recompute_v51/report_zh.md)能否节省状态，训练辅助梯度和历史项能否改善共同预测。另见[二元竞争](cifar100_contrast_v48/report_zh.md)、[去均值干预](cifar100_residual_v53/report_zh.md)和[旧特征能量惩罚](cifar100_exclusion_v55/report_zh.md)。
+
+PACS 使用共享七类头和项目划分，不与 CIFAR-100 的类增量数字混合。[固定入口](pacs_response_v50/report_zh.md)、[滚动入口](pacs_motion_v59/report_zh.md)、[跨轮误差回送](pacs_carry_v63/report_zh.md)都未能同时满足新域学习和旧域保持的校准条件。
 
 ## 早期 CIFAR-100 两任务实验
 
