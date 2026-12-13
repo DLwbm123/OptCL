@@ -2,13 +2,13 @@
 import torch
 
 
-def choose(a,b,tie):
+def choose(a,b,tie,budget=0.):
     # Both slopes are derivatives at zero in exactly the same plane order.
     assert torch.isfinite(a).all() and torch.isfinite(b).all()
     def sign(x):
         return torch.where(x==0,tie,-x.sign())
     raw=sign(a)
-    if b@raw<=0:
+    if b@raw<=-budget:
         return raw,0.
     # As lambda increases, b @ sign(a+lambda*b) is nonincreasing
     # for the negative-sign convention above. Return the feasible side.
@@ -16,19 +16,19 @@ def choose(a,b,tie):
     # Start near the norm ratio, then bracket to avoid a large dynamic range.
     hi=min(hi,float(a.norm()/b.norm())+1.e-30)
     for _ in range(256):
-        if b@sign(a+hi*b)<=0:
+        if b@sign(a+hi*b)<=-budget:
             break
         lo,hi=hi,hi*2
     else:
         raise ArithmeticError("bracket")
     for _ in range(40):
         mid=(lo+hi)*.5
-        if b@sign(a+mid*b)>0:
+        if b@sign(a+mid*b)>-budget:
             lo=mid
         else:
             hi=mid
     selected=sign(a+hi*b)
-    assert b@selected<=0
+    assert b@selected<=-budget
     return selected,hi
 
 

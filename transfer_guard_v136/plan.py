@@ -39,7 +39,7 @@ def logits(task,text,data,sl,check=False):
         return task.model(x).float()
 
 
-def gradients(task,text,leaves,snapshot,data,classes):
+def gradients(task,text,leaves,snapshot,data,classes,protect=F.cross_entropy):
     restore(task,text,leaves,snapshot["states"][0],0)
     batch=2*classes
     blocks=[slice(j,j+batch) for j in range(0,cfg["design"]*classes,batch)]
@@ -52,7 +52,7 @@ def gradients(task,text,leaves,snapshot,data,classes):
         z=logits(task,text,data,sl)
         logp=z.log_softmax(-1)
         objectives=(-(logp[:,:target.size(1)]*target).sum(-1).mean(),
-                    F.cross_entropy(z,data["y"][sl]),-logp[:,cols].mean())
+                    protect(z,data["y"][sl]),-logp[:,cols].mean())
         for k,loss in enumerate(objectives):
             for g,v in zip(store[k],torch.autograd.grad(loss,leaves,retain_graph=k<2)):
                 g.add_(v,alpha=1/len(blocks))
@@ -70,7 +70,7 @@ def panel(task,text,data,classes):
     return dict(n=len(y),correct=int((z.argmax(-1)==y).sum()),ce=float(F.cross_entropy(z,y)))
 
 
-def plan(meta):
+def plan(meta,protect=F.cross_entropy,solver=signals):
     torch.manual_seed(meta["seed"])
     text=meta["setting"]=="language"
     classes=15 if text else 10
@@ -81,13 +81,13 @@ def plan(meta):
     task,leaves=construct(meta,text)
     snapshot=load(base/"private"/("%02d.pt"%meta["i"]))
     assert snapshot["verified"] and snapshot["i"]==meta["i"]
-    mats,end,grads=gradients(task,text,leaves,snapshot,data,classes)
+    mats,end,grads=gradients(task,text,leaves,snapshot,data,classes,protect)
     original=panel(task,text,data,classes)
     plans=[]
     for seed in cfg["planes"]:
         pairs=planes(mats,seed)
         rand=torch.cat([r for pair in pairs for _,_,r in pair])
-        recipes=signals(*(slopes(mats,pairs,g) for g in grads),rand)
+        recipes=solver(*(slopes(mats,pairs,g) for g in grads),rand)
         assert list(recipes)==cfg["signals"]
         for name,row in recipes.items():
             axes=axes_for(pairs,row["s"])
