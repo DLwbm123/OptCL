@@ -1,0 +1,75 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4911,
+      377101
+    ],
+    [
+      4912,
+      377102
+    ],
+    [
+      4913,
+      377103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 165,
+    "language": 30
+  },
+  "angle": 10,
+  "lags": [],
+  "arms": [
+    "base",
+    "radial",
+    "history",
+    "current",
+    "instant",
+    "scrambled"
+  ],
+  "horizon": 5,
+  "sign_seed_offset": 825,
+  "gate": {
+    "min_old": 1,
+    "min_win": 6,
+    "min_new": -1,
+    "avg_new": -0.5,
+    "min_erosion_wins": 6,
+    "contrast_old": 0.25,
+    "contrast_new": -0.5
+  }
+}
