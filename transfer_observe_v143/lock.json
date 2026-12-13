@@ -1,0 +1,73 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4871,
+      373101
+    ],
+    [
+      4872,
+      373102
+    ],
+    [
+      4873,
+      373103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 165,
+    "language": 30
+  },
+  "angle": 10,
+  "lags": [],
+  "window": 5,
+  "probe_stride": 5,
+  "models": [
+    "C",
+    "sparseD",
+    "sparse",
+    "D",
+    "exact"
+  ],
+  "local_only": [
+    "ramp"
+  ],
+  "gate": {
+    "error": 0.5,
+    "gain": 0.1,
+    "majority": 6
+  }
+}
