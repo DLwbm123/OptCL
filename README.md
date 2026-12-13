@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v153 消去共享偏移**　[两批共 18 条 v151 配对](transfer_profile_v153/replication_zh.md) · [新目标的九条独立种子](transfer_profile_v153/report_zh.md)。v151 旧分 +3.22，旧组内 +1.13，新分 −1.11。额外保护没有超过平均交叉熵对照。仅在辅助目标中消去共同偏移后，新分 +1.09，旧分只剩 +0.20，三类模型未同时达标。
+
 **v152 分离排序与组间偏移**　[同批重演](transfer_ranking_v152/report_zh.md)。v151 的九条流上，组间排序 AUC 都提高，平均 +0.53 点。普通模型仅加新训练样本估计的偏移，旧分就提高 3.10 点。旋转后去除该偏移，旧分 −0.47、新分 +0.61。
 
 **v151 新任务逐样本边界**　[配对结果](transfer_boundary_v151/report_zh.md) · [弦坐标约束](transfer_boundary_v151/method_zh.md)。九条新种子在普通训练终点干预一次，旧分 +3.07、旧组内 +1.16、新分 −1.13 个百分点。独立面板翻错率从原旋转的 2.30% 降到 0.74%，仍有四条新分跌超 1 点。旧条件教师没有可见的额外收益。
