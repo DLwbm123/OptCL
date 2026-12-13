@@ -1,0 +1,84 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4941,
+      380101
+    ],
+    [
+      4942,
+      380102
+    ],
+    [
+      4943,
+      380103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 495,
+    "language": 90
+  },
+  "lags": [],
+  "arms": [
+    "base",
+    "raw",
+    "linear",
+    "guard",
+    "matched",
+    "mean",
+    "margin",
+    "joint"
+  ],
+  "angle": 10,
+  "keep": 0.5,
+  "cuts": 6,
+  "feasibility": 0.000005,
+  "gate": {
+    "eps": 1e-8,
+    "old": 1,
+    "old_wins": 6,
+    "old_within_wins": 6,
+    "mean_new": -0.5,
+    "worst_new": -1,
+    "retain": -0.25,
+    "improve": 0.25,
+    "transfer_wins": 6
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 10800
+  }
+}
