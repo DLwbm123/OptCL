@@ -1,0 +1,91 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4851,
+      371101
+    ],
+    [
+      4852,
+      371102
+    ],
+    [
+      4853,
+      371103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 165,
+    "language": 30
+  },
+  "angle": 10,
+  "prefix": [
+    "base",
+    "history"
+  ],
+  "arms": [
+    "000",
+    "100",
+    "010",
+    "001",
+    "110",
+    "101",
+    "011",
+    "111",
+    "impulse",
+    "continue"
+  ],
+  "lags": [
+    0,
+    1,
+    5,
+    15,
+    30
+  ],
+  "features": [
+    "D",
+    "C",
+    "M",
+    "V"
+  ],
+  "ridge": 0.0001,
+  "gate": {
+    "gain": 0.05,
+    "share": 6,
+    "drift": 0.1,
+    "interaction": 0.1
+  }
+}
