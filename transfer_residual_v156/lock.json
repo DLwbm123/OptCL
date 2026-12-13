@@ -1,0 +1,129 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4981,
+      384101
+    ],
+    [
+      4982,
+      384102
+    ],
+    [
+      4983,
+      384103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 495,
+    "language": 90
+  },
+  "lags": [],
+  "arms": [
+    "base",
+    "fixed",
+    "maximin",
+    "protect",
+    "retain",
+    "proxy",
+    "shuffled",
+    "aggregate",
+    "equal",
+    "residual"
+  ],
+  "channels": {
+    "protect": [
+      "safe_in",
+      "safe_out"
+    ],
+    "retain": [
+      "memory"
+    ],
+    "proxy": [
+      "proxy",
+      "safe_in",
+      "safe_out"
+    ],
+    "shuffled": [
+      "shuffled",
+      "safe_in",
+      "safe_out"
+    ],
+    "aggregate": [
+      "memory",
+      "within",
+      "outside"
+    ],
+    "equal": [
+      "memory",
+      "safe_in",
+      "safe_out"
+    ],
+    "residual": [
+      "memory",
+      "safe_in",
+      "safe_out"
+    ]
+  },
+  "angle": 10,
+  "rank": 1,
+  "power": 6,
+  "seed_offset": 198765,
+  "rounds": 48,
+  "dual_tolerance": 1e-7,
+  "gate": {
+    "primary": "residual",
+    "eps": 1e-8,
+    "positive_models": 2,
+    "positive_orders": 2,
+    "component_controls": [
+      "protect",
+      "shuffled"
+    ],
+    "references": [
+      "fixed",
+      "maximin",
+      "equal",
+      "proxy",
+      "aggregate"
+    ],
+    "negative_tail_report_only": true
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 10800
+  }
+}

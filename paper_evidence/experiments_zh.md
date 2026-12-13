@@ -4,7 +4,7 @@
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 13 日 22:19，清单共 128 条版本记录，含仅列独立协议的 v54。[v151 至 v154 的累计旋转研究](boundary_zh.md)与 [v155 的旧判别方向实验](../transfer_memory_v155/report_zh.md)共覆盖十二组类序与种子。v155 九条流的新旧均分都提高，尚未证明新边界得到稳定保护。以上均为开发实验。
+截至北京时间 2026 年 12 月 13 日 22:29，清单共 129 条版本记录，含仅列独立协议的 v54。[v151 至 v154 的累计旋转研究](boundary_zh.md)、[v155 的旧判别方向实验](../transfer_memory_v155/report_zh.md)与 [v156 的按需纠偏](../transfer_residual_v156/report_zh.md)共覆盖十五组类序与种子。v156 通过探索价值判据，未达到替代主方案的证据要求。以上均为开发实验。
 
 |研究问题|版本记录数|主要结果|
 |---|---:|---|
@@ -14,7 +14,7 @@
 |十任务漂移与竞争|16|[逐层改善](../cifar100_fidelity_v96/report_zh.md)和[整网目标改善](../cifar100_tangent_v100/report_zh.md)都可能伴随实际分类退步|
 |图像方法近期机制与效率|9|[压缩与分块](../cifar100_workspace_v118/report_zh.md)通过，漂移、动量及[完整入口特征](../cifar100_information_v128/report_zh.md)未通过性能或诊断要求|
 |PACS 两域|14|[Photo 与 Sketch 双向开发](../pacs_directed_v88/report_zh.md)未达到进入四域主表的要求|
-|跨模型与低秩微调|32|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩。[累计响应](dynamics_zh.md)分开了历史矩的延续和重算梯度的反馈|
+|跨模型与低秩微调|33|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩。[累计响应](dynamics_zh.md)分开了历史矩的延续和重算梯度的反馈|
 |最初的受控研究|13|[二维联合回归](../validation_v12/results/summary.md)提高验证通过率，[完整矩阵](../rco_operator_v15/README.md)未超过同信息的曲率对照|
 
 ## 正式测试
@@ -81,6 +81,7 @@
 |[v153](../transfer_profile_v153/report_zh.md)|在新种子上消去辅助损失的共同偏移，旧分 +0.20、新分 +1.09。另复核 v151，两个批次均有四条新任务超限|
 |[v154](../transfer_cone_v154/report_zh.md)|按可达到的下降量联合选向，旧分 +3.57、新分 +0.63。两条 DeiT 分别在组内和组间失分，单列旧开发输入的离线诊断|
 |[v155](../transfer_memory_v155/report_zh.md)|用类别梯度低秩汇总和累计位移估计旧方向，旧组内 +1.16、旧完整 +2.10、新完整 +0.42。均分九条都升，组内和跨组保护仍有失败|
+|[v156](../transfer_residual_v156/report_zh.md)|只纠正预测受损的分量，旧分 +3.84、新分 −0.06、均分 +1.89。宽松探索判据通过，记忆和双边界保护的独立作用仍不明确|
 
 ## PACS 两域开发和确认
 
