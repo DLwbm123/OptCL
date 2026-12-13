@@ -6,7 +6,7 @@ from pathlib import Path
 import runpy
 from statistics import mean
 
-root=Path(__file__).resolve().parent
+root=Path(globals().get("experiment_root",Path(__file__).resolve().parent))
 out=root/"results"
 cfg=json.loads((root/"lock.json").read_text())
 prior=runpy.run_path(str(root.parent/"transfer_consensus_v157/analyze.py"))
@@ -51,7 +51,16 @@ def individual():
         a,b=p["missed"]["L"],p["missed"]["R"]
         resources.append(dict(**tag,**p["memory"],pricing_s=p["pricing_s"],allocation_s=p["allocation_s"],
             missed_L=a,missed_R=b,**{k:v for k,v in d.items() if k.endswith("seconds") or k=="peak_mib"}))
-        assert base["risk"]["n"]-base["risk"]["cross"]==a+b
+        missed_full=base["risk"]["n"]-base["risk"]["cross"]
+        if missed_full!=a+b:
+            # Preserve both observed counts. Only accept a separately replayed batch-layout difference.
+            audit=json.loads((out/f"audit-{i}.json").read_text())
+            assert d["kind"]=="language" and audit["i"]==i
+            assert audit["risk"]["misses"]==missed_full
+            assert audit["risk"]["halves"]["misses"]==a+b
+            assert audit["risk"]["halves"]["flips"]>=abs(missed_full-a-b)
+            for key in ("risk","check","new"):
+                assert audit[key]["ce_error"]<1.e-6 and audit[key]["same_groups"]["flips"]==0
         for key in ("check","new"):
             assert base[key]["n"]-base[key]["cross"]==diag["supplement"][key]["missed"]
         for arm in arms:
@@ -78,10 +87,10 @@ def individual():
                 if rec["changed"]==0:
                     assert obs==d["arms"][reference]
                 if rec["changed_parent"]==0:
-                    assert obs==d["arms"][parent]
+                    assert obs==d["arms"]["exchange"]
                 if arm in arms[7:] and arm!="free":
                     assert w["teacher"]>=ref["teacher"]
-                if arm in ("repair","split_repair"):
+                if arm in ("repair","split_repair","integer_repair"):
                     assert w["repair"]>=ref["repair"]
                 if arm=="split_repair":
                     assert all(w[k]>=ref[k] for k in ("repairL","repairR"))
@@ -164,8 +173,8 @@ def run():
             changed_exchange=sum(r["changed_parent"]>0 for r in sl),
             changed_pool=sum(r["changed_pool"]>0 for r in sl),no_mistakes=sum(r["missed"]==0 for r in sl),
             fallbacks=sum(not r["accepted"] for r in sl),
-            corrections_vs_exchange=x["new_cross_won"],reversals_vs_exchange=x["new_cross_lost"],
-            old_vs_exchange=x["old"],new_cross_vs_exchange=x["new_cross"],
+            **{"corrections_vs_"+parent:x["new_cross_won"],"reversals_vs_"+parent:x["new_cross_lost"],
+               "old_vs_"+parent:x["old"],"new_cross_vs_"+parent:x["new_cross"]},
             recovery_transfer=x["new_cross_won"]>eps and x["new_cross"]>eps and x["old"]>=-eps,
             old_vs_pool=p["old"],new_cross_vs_pool=p["new_cross"],
             desired_tradeoff=p["old"]>=-eps and p["new_cross"]>eps)
@@ -175,6 +184,7 @@ def run():
     (out/"decision.json").write_text(json.dumps(verdict,indent=2,allow_nan=False)+"\n")
     for cohort,record in verdict.items():
         print(cohort,record)
+    return rows,solvers
 
 
 if __name__=="__main__":

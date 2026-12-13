@@ -6,7 +6,7 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
-**v158 旧教师收益约束下的旋转重分配**　[两批 18 条配对](transfer_exchange_v158/report_zh.md)。旧完整 +2.87、新完整 +0.05、均分 +1.46 点，17 升 1 平，两批均通过探索标准。每条均保留直接平均方案的教师预测收益，但相对直接平均，新跨组少翻错 0.31 点、少纠正 0.49 点，净少 0.17 点。 [18 条独立纠错补验](transfer_recovery_v158b/report_zh.md)中，新增纠错约束相对复跑的 v158 多纠正 0.11 点、也多翻错 0.18 点。
+**v158 旧教师收益约束下的旋转重分配**　[主实验](transfer_exchange_v158/report_zh.md) · [纠错补验](transfer_recovery_v158b/report_zh.md) · [整数求解与三轮汇总](transfer_integer_v158c/report_zh.md)。原方案 54 条都保持教师预测收益，均分相对普通训练提高 1.15 点，相对逐平面保护仅多 0.006 点。扩大离散求解范围的双约束方案在最后 18 条上相对直接平均旧分 +0.46、新分 +0.20、D 跨组 +0.17 点。相对普通训练新分仍低 0.14 点。
 
 **v157 跨任务竞争方向能否迁移**　[两批 18 条配对](transfer_consensus_v157/report_zh.md) · [九条新流的独立等幅复核](transfer_matched_v157b/report_zh.md)。互评校准主方案旧分 +3.03、新分 −0.10，均分 17/18 条提高。两批均通过放宽后的探索标准，跨组迁移未稳定改善。独立复核中逐平面取低值相对直接平均使新跨组多 0.66 点、旧分少 1.39 点，逐矩阵等幅诊断后跨组多 0.31 点。
 

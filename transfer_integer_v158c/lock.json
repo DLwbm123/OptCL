@@ -1,0 +1,147 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      5061,
+      392101
+    ],
+    [
+      5062,
+      392102
+    ],
+    [
+      5063,
+      392103
+    ],
+    [
+      5071,
+      393101
+    ],
+    [
+      5072,
+      393102
+    ],
+    [
+      5073,
+      393103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1,
+      12,
+      10,
+      14
+    ],
+    [
+      6,
+      4,
+      15,
+      13,
+      17
+    ],
+    [
+      9,
+      7,
+      18,
+      16
+    ],
+    [
+      2,
+      5,
+      8,
+      11
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 495,
+    "language": 90
+  },
+  "lags": [],
+  "arms": [
+    "base",
+    "fixed",
+    "maximin",
+    "residual",
+    "pool",
+    "consensus",
+    "worst",
+    "free",
+    "local",
+    "exchange",
+    "repair",
+    "integer_exchange",
+    "integer_repair"
+  ],
+  "angle": 10,
+  "rank": 1,
+  "power": 6,
+  "seed_offset": 198765,
+  "rounds": 48,
+  "dual_tolerance": 1e-7,
+  "gate": {
+    "primary": "integer_repair",
+    "eps": 1e-8,
+    "positive_models": 2,
+    "positive_orders": 2,
+    "negative_tail_report_only": true,
+    "reference": "pool",
+    "unconstrained": "free",
+    "parent": "integer_exchange",
+    "controls": [
+      "exchange",
+      "repair",
+      "local"
+    ]
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 10800
+  },
+  "cohorts": {
+    "first": [
+      5061,
+      5062,
+      5063
+    ],
+    "repeat": [
+      5071,
+      5072,
+      5073
+    ]
+  },
+  "permutation_offset": 751153,
+  "solver": {
+    "tol": 1e-9,
+    "vertex_tol": 1e-8,
+    "enumerate_at_most": 10,
+    "teacher_retention": 1,
+    "repair_retention": 1,
+    "refine": {
+      "integer_exchange": "exchange",
+      "integer_repair": "repair"
+    },
+    "neighborhoods": [
+      128,
+      512
+    ],
+    "refine_tolerance": 0.0005,
+    "nodes": 256,
+    "solve_limit_s": 1.5
+  }
+}

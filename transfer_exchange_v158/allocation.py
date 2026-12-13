@@ -15,7 +15,7 @@ def utility(y):
     return np.minimum(y[0],y[1])+np.minimum(y[2:5],0.).sum(axis=0)
 
 
-def allocate(scores,allowed,reference,floors,config,warm=()):
+def allocate(scores,allowed,reference,floors,config,warm=(),refine=None):
     """Rows 0..4 are T,N,M,I,R. The rest can be used for auxiliary linear floors."""
     g=np.asarray(scores,dtype=np.float64)
     k,n,m=g.shape
@@ -104,7 +104,11 @@ def allocate(scores,allowed,reference,floors,config,warm=()):
             count=1
             feasible=int((values(g,x)[h]>=limits).all())
             consider(x,"vertex")
+    diagnostics={}
+    if refine is not None:
+        proposal,diagnostics=refine(g,allowed,h,limits,prob,support,best,bound,config)
+        consider(proposal,"integer")
     assert lower<=bound+1.e-7 and allowed[row,best].all()
     return best,dict(lower=lower,upper=max(lower,bound),relaxation=float(-lp.fun),
         partial=len(partial),options=count,feasible=feasible,overflow=overflow,source=source,
-        teacher_price=float(price[list(h).index(0)]),iterations=int(lp.nit))
+        teacher_price=float(price[list(h).index(0)]),iterations=int(lp.nit),**diagnostics)

@@ -38,8 +38,10 @@ def held(t,parts,valid,fixed,new):
     return report
 
 
-def select(t,mem,ids,old,new):
+def select(t,mem,ids,old,new,polish=None):
     cfg=t.cfg
+    refined=cfg["solver"].get("refine",{})
+    assert not refined or polish is not None
     w=flat(t.matrices)
     drift=w-t.anchor[t.mask]
     _,guard=oldrun["signals"](t)
@@ -65,9 +67,10 @@ def select(t,mem,ids,old,new):
         valid=enabled and info["native"]<=0 and (name=="fixed" or min(g["teacher"],g["new"])>=0)
         fallback="base"
         if name not in options:
-            fallback="pool"
-            if name!="free":
-                valid=valid and g["teacher"]>=reference["teacher"] and admissible(name,g,reference)
+            fallback=refined.get(name,"pool")
+            rule=refined.get(name,name)
+            if rule!="free":
+                valid=valid and g["teacher"]>=reference["teacher"] and admissible(rule,g,reference)
         records[name]=dict(**info,accepted=valid,fallback="none" if valid else fallback)
         chosen[name]=ix if valid else chosen[fallback]
         weights[name]=v if valid else weights[fallback]
@@ -94,21 +97,27 @@ def select(t,mem,ids,old,new):
     proof={}
     degenerate=min(cap[k] for k in names[:5])<=0
     for name in cfg["arms"][7:]:
+        rule=refined.get(name,name)
         allow=mask.copy()
-        if name=="local":
+        if rule=="local":
             allow &= score[0]>=baseline[:,None]
         warm=[chosen["worst"]]
-        if name=="free":
+        if rule=="free":
             warm.append(zero)
-        if name=="exchange":
+        if rule=="exchange":
             warm.append(chosen["local"])
-        if name in ("full_new","split_repair","repair"):
+        if rule in ("full_new","split_repair","repair"):
             warm.extend([chosen["local"],chosen["exchange"]])
+        if name in refined:
+            warm.insert(0,chosen[rule])
         tick=now()
         if degenerate:
             ix,cert=ref,{}
         else:
-            ix,cert=allocate(score,allow,ref,limits(name,before),cfg["solver"],warm)
+            ix,cert=allocate(score,allow,ref,limits(rule,before),cfg["solver"],warm,
+                refine=polish if name in refined else None)
+            if name in refined and utility(values(score,ix))<=utility(values(score,chosen[rule]))+1.e-13:
+                ix=chosen[rule]
         proof[name]=dict(**cert,seconds=now()-tick,degenerate=degenerate)
         propose(name,ix,not degenerate)
     done=now()
@@ -127,7 +136,9 @@ def select(t,mem,ids,old,new):
             restore=float(np.maximum(motion,0).sum()),robust=float(gains[4]),
             objective=float(utility(gains)),mean_cross=total(raw["pooled"],ix)/(cap["pooled"] or 1.))
         if name in proof and name!="free":
-            assert realized["teacher"]>=reference["teacher"] and admissible(name,realized,reference)
+            assert realized["teacher"]>=reference["teacher"] and admissible(refined.get(name,name),realized,reference)
+        if name in refined:
+            assert rec["objective"]>=records[refined[name]]["objective"]-1.e-10
         if name=="local":
             assert (motion>=0).all()
     assert list(weights)==cfg["arms"] and torch.equal(w,flat(t.matrices))
