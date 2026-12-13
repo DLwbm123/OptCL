@@ -1,0 +1,72 @@
+{
+  "n": 8,
+  "max_loss_error": 1.163482665766935e-06,
+  "hits": {
+    "unit": 0,
+    "train": 0,
+    "exact_train": 0,
+    "fp32_entry": 1,
+    "entry": 1,
+    "local": 4,
+    "all_classes": 7,
+    "end_slope": 8
+  },
+  "at_least_six": [
+    "all_classes"
+  ],
+  "first": {
+    "all_classes": 3,
+    "local": 3,
+    "fp32_entry": 1,
+    "none": 1
+  },
+  "transitions": {
+    "unit->train": {
+      "up": [],
+      "down": [],
+      "unclear": []
+    },
+    "train->exact_train": {
+      "up": [],
+      "down": [],
+      "unclear": []
+    },
+    "exact_train->fp32_entry": {
+      "up": [
+        3
+      ],
+      "down": [],
+      "unclear": []
+    },
+    "fp32_entry->entry": {
+      "up": [],
+      "down": [],
+      "unclear": []
+    },
+    "entry->local": {
+      "up": [
+        2,
+        5,
+        10
+      ],
+      "down": [],
+      "unclear": []
+    },
+    "local->all_classes": {
+      "up": [
+        1,
+        6,
+        7
+      ],
+      "down": [],
+      "unclear": []
+    },
+    "all_classes->finite": {
+      "up": [
+        8
+      ],
+      "down": [],
+      "unclear": []
+    }
+  }
+}
