@@ -1,10 +1,12 @@
 # OptCL · 持续学习优化器
 
-本项目研究持续学习时如何修正基础优化器已经提出的更新。图像主线把响应分给共享骨干与新增分类行，另一条分支检验同一更新接口能否适配卷积骨干和固定词表的低秩微调。两者都需要训练侧任务边界。早期的无任务边界研究与负结果保留在各版本目录中。
+本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 
 **阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
+
+**已知边界的跨模型风险估计**　[曲率预测实验](transfer_curvature_v133/report_zh.md)在 ResNet-18、DeiT-Tiny 和 Qwen LoRA 的六条开发流上比较 144 个候选更新。动态估计判断旧损失升降的平衡准确率为 73.10%，固定旧梯度为 74.54%。分歧保护额外拦下 2 次损害，同时误拒了另外 24 次有益更新。未进入优化器性能训练。
 
 **跨模型补偿**　[五类模型的单种子初筛](transfer_pilot_v130/report_zh.md)仅 ResNet-18 通过。在[两个新种子的配对实验](transfer_direction_v131/report_zh.md)里，原方案在 ResNet-18 上的补偿收益没有复现。新方案把旧损失梯度作为约束，在所有可写层间分配补偿。五类模型均未通过预定条件。实际写入的八次补偿都预测旧任务损失会下降，实测却全部上升。[逐条复核](transfer_attribution_v132/report_zh.md)追踪了这个偏差。以上均为两任务开发实验，未替换下列正式十任务候选。
 
