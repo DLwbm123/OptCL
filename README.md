@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v150 限制新输入上的旧类竞争**　[终点结果与分解](transfer_pressure_v150/report_zh.md) · [目标与离散求解](transfer_pressure_v150/method_zh.md)。九条新种子开发流中，全局线性对照保留约 95.5% 的平均旧分增益，新分损失从 1.40 减至 0.49 点，仍有三条跌超 1 点。主方案一次校正后仅一条写入，旧分 +0.44、新分 −0.31，停止扩跑。
+
 **v149 旋转距离与教师信号**　[重演归因](transfer_scale_v149/report_zh.md)。同一批模型在三个位置即时旋转累计位移，旧分 +3.01、新分 −1.78。把累计旋转缩到与单步相同的权重改动距离，旧分只多 0.04 点。只看组内条件分布有旧新同升的信号，但未达到进入独立验证的判据。
 
 **v148 等距离旋转重分配**　[动机与约束推导](paper_evidence/rotation/README.md) · [五组配对结果](transfer_balance_v148/report_zh.md)。在九条两任务开发流的两个独立切点各校正一次，五步后旧分 +0.03、新分 +0.07，终点为 −0.40、−0.02 个百分点。风险面板的改善没有稳定迁移到独立样本，停止这一候选的全程扩跑。
