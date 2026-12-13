@@ -1,6 +1,11 @@
 #!/bin/bash
 set -eu
-exec 9>active.lock
+case "${AHEAD:-0}" in
+  0) slot=active; result=exit.txt ;;
+  1|2|3|4) slot=ahead-$AHEAD; result=$slot.txt; test -s start_epoch ;;
+  *) exit 2 ;;
+esac
+exec 9>"$slot.lock"
 flock -n 9 || exit 1
 test "$(findmnt -n -o TARGET -T .)" = /data
 root="$(cd ../.. && pwd)"
@@ -25,5 +30,5 @@ remaining=$((limit-$(date +%s)))
 test "$remaining" -gt 20
 test -s external.py && test -r data/train && test -r resources/weights.safetensors && test -s lock.json
 test "$(du -s --block-size=1 .|cut -f1)" -lt 1500000000
-trap 'echo "$?" > exit.txt' EXIT
+trap 'echo "$?" > "$result"' EXIT
 timeout -k 15 "$remaining" python -u run.py

@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**累积谱与遗忘**　[三模型、三优化器的两任务实验](transfer_spectrum_v134/report_zh.md) · [谱和性能轨迹图](transfer_spectrum_v134/results/trajectories.png) · [完整对照](transfer_spectrum_v134/results/tables.md)。保持各矩阵位移的 Frobenius 范数，分散谱能量后，图像的 12 条轨迹旧分全升，新分 10 条下降。匹配学习程度后累计集中度与单步集中度均只命中 5/8。语言 FOGO 迁移设置首任务未学会，不能解释为零遗忘优势。现有证据不足以支持按累计集中度控制通用更新。
+
 **已知边界的跨模型风险估计**　[曲率预测实验](transfer_curvature_v133/report_zh.md)在 ResNet-18、DeiT-Tiny 和 Qwen LoRA 的六条开发流上比较 144 个候选更新。动态估计判断旧损失升降的平衡准确率为 73.10%，固定旧梯度为 74.54%。分歧保护额外拦下 2 次损害，同时误拒了另外 24 次有益更新。未进入优化器性能训练。
 
 **跨模型补偿**　[五类模型的单种子初筛](transfer_pilot_v130/report_zh.md)仅 ResNet-18 通过。在[两个新种子的配对实验](transfer_direction_v131/report_zh.md)里，原方案在 ResNet-18 上的补偿收益没有复现。新方案把旧损失梯度作为约束，在所有可写层间分配补偿。五类模型均未通过预定条件。实际写入的八次补偿都预测旧任务损失会下降，实测却全部上升。[逐条复核](transfer_attribution_v132/report_zh.md)追踪了这个偏差。以上均为两任务开发实验，未替换下列正式十任务候选。

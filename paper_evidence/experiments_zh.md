@@ -4,7 +4,7 @@
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 13 日 16:35，清单共 106 条版本记录，含仅列独立协议的 v54。正式试验和本轮开发诊断均已完成。跨模型补偿在 ResNet-18 上的初筛收益未复现。v133 在已知任务边界时用经验曲率预测旧损失变化，未超过固定梯度。没有在跑或排队的后续试验。
+截至北京时间 2026 年 12 月 13 日 17:07，清单共 107 条版本记录，含仅列独立协议的 v54。正式试验和本轮开发诊断均已完成。v134 的图像终点干预表明分散累积谱有助于保留旧任务，但有新任务代价，尚未支持通用更新规则。没有在跑或排队的后续试验。
 
 |研究问题|版本记录数|主要结果|
 |---|---:|---|
@@ -14,7 +14,7 @@
 |十任务漂移与竞争|16|[逐层改善](../cifar100_fidelity_v96/report_zh.md)和[整网目标改善](../cifar100_tangent_v100/report_zh.md)都可能伴随实际分类退步|
 |图像方法近期机制与效率|9|[压缩与分块](../cifar100_workspace_v118/report_zh.md)通过，漂移、动量及[完整入口特征](../cifar100_information_v128/report_zh.md)未通过性能或诊断要求|
 |PACS 两域|14|[Photo 与 Sketch 双向开发](../pacs_directed_v88/report_zh.md)未达到进入四域主表的要求|
-|跨模型与低秩微调|10|[新意图学习恢复](../transfer_geometry_v126/report_zh.md)，旧意图保持仍弱。[五类模型的配对试验](../transfer_direction_v131/report_zh.md)中，补偿没有稳定改善旧任务表现。[动态曲率估计](../transfer_curvature_v133/report_zh.md)未改善风险判断|
+|跨模型与低秩微调|11|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件|
 |最初的受控研究|13|[二维联合回归](../validation_v12/results/summary.md)提高验证通过率，[完整矩阵](../rco_operator_v15/README.md)未超过同信息的曲率对照|
 
 ## 正式测试
@@ -59,6 +59,7 @@
 |[v131](../transfer_direction_v131/report_zh.md)|两组新配对。旧梯度预测补偿方向命中 19/40，能量代价命中 30/40。五类模型均未通过性能要求|
 |[v132](../transfer_attribution_v132/report_zh.md)|逐条复核八次非零补偿，比较旧训练梯度、开发梯度、求导位置、类别竞争和有限步长的影响|
 |[v133](../transfer_curvature_v133/report_zh.md)|64 组受控问题与六条真实训练流。144 个主探针上动态估计的平衡准确率 73.10%，低于固定梯度的 74.54%|
+|[v134](../transfer_spectrum_v134/report_zh.md)|Adam、Muon、FOGO 的 18 条两任务流和 54 个终点干预。分散累积谱后图像旧分 12/12 上升，新分 10/12 下降。Qwen 上 FOGO 首任务未学会|
 
 ## PACS 两域开发和确认
 

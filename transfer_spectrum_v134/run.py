@@ -3,6 +3,7 @@ from pathlib import Path
 from contextlib import redirect_stdout
 from types import SimpleNamespace
 import gc
+import os
 import io
 import json
 import sys
@@ -217,18 +218,33 @@ if __name__ == "__main__":
     torch.backends.cuda.matmul.allow_tf32=True
     torch.backends.mha.set_fastpath_enabled(False)
     reference=load(deterministic=True)
-    record("environment.json", dict(torch=torch.__version__, cuda=torch.version.cuda,
-          gpu=torch.cuda.get_device_properties(0).name, transformers=transformers.__version__))
+    lane=int(os.environ.get("AHEAD",0))
+    partitions={1:(17,18),2:(14,15,16),3:(10,11,12,13),4:(9,18)}
+    if lane==4:
+        assert Path("pair-07.json").exists() and Path("ahead-1.txt").read_text().strip()=="0"
+    if not lane:
+        record("environment.json", dict(torch=torch.__version__, cuda=torch.version.cuda,
+              gpu=torch.cuda.get_device_properties(0).name, transformers=transformers.__version__))
     jobs=[(kind,arm,seed,order) for order,seed in cfg["pairs"]
           for arm in cfg["arms"] for kind in cfg["settings"]]
     for i,job in enumerate(jobs,1):
+        if lane and i not in partitions[lane]:
+            continue
+        if lane and Path("pair-08.json" if lane==4 else "pair-07.json").exists():
+            break
         f=f"pair-{i:02d}.json"
         if Path(f).exists():
             r=json.loads(Path(f).read_text())
             assert job==(r["setting"],r["arm"],r["seed"],r["order"])
             continue
         r=train_pair(cfg,*job,i,reference)
-        record(f,r)
+        if lane:
+            record(f"ahead-{i}.json",r)
+            if Path("pair-08.json").exists():
+                break
+            os.link(f"ahead-{i}.json",f)
+        else:
+            record(f,r)
         print("stage",i,2,round(r["seconds"],2),flush=True)
         gc.collect()
         torch.cuda.empty_cache()
