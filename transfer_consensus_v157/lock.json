@@ -1,0 +1,128 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4991,
+      385101
+    ],
+    [
+      4992,
+      385102
+    ],
+    [
+      4993,
+      385103
+    ],
+    [
+      5001,
+      386101
+    ],
+    [
+      5002,
+      386102
+    ],
+    [
+      5003,
+      386103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1,
+      12,
+      10,
+      14
+    ],
+    [
+      6,
+      4,
+      15,
+      13,
+      17
+    ],
+    [
+      9,
+      7,
+      18,
+      16
+    ],
+    [
+      2,
+      5,
+      8,
+      11
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 495,
+    "language": 90
+  },
+  "lags": [],
+  "arms": [
+    "base",
+    "fixed",
+    "maximin",
+    "residual",
+    "pool",
+    "length",
+    "permuted",
+    "worst",
+    "no_memory",
+    "consensus"
+  ],
+  "angle": 10,
+  "rank": 1,
+  "power": 6,
+  "seed_offset": 198765,
+  "rounds": 48,
+  "dual_tolerance": 1e-7,
+  "gate": {
+    "primary": "consensus",
+    "eps": 1e-8,
+    "positive_models": 2,
+    "positive_orders": 2,
+    "negative_tail_report_only": true,
+    "transfer_control": "pool",
+    "specific_controls": [
+      "length",
+      "permuted"
+    ],
+    "references": [
+      "fixed",
+      "maximin",
+      "residual"
+    ]
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 10800
+  },
+  "cohorts": {
+    "first": [
+      4991,
+      4992,
+      4993
+    ],
+    "repeat": [
+      5001,
+      5002,
+      5003
+    ]
+  },
+  "permutation_offset": 751153
+}

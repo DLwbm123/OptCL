@@ -1,0 +1,111 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      5011,
+      387101
+    ],
+    [
+      5012,
+      387102
+    ],
+    [
+      5013,
+      387103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 495,
+    "language": 90
+  },
+  "lags": [],
+  "arms": [
+    "base",
+    "fixed",
+    "maximin",
+    "residual",
+    "pool",
+    "consensus",
+    "worst",
+    "length",
+    "permuted",
+    "no_memory",
+    "matched_pool",
+    "matched_worst",
+    "half_pool",
+    "half_worst"
+  ],
+  "angle": 10,
+  "rank": 1,
+  "power": 6,
+  "seed_offset": 198765,
+  "rounds": 48,
+  "dual_tolerance": 1e-7,
+  "gate": {
+    "primary": "worst",
+    "positive_models": 2,
+    "positive_orders": 2,
+    "eps": 1e-8,
+    "negative_tail_report_only": true,
+    "matched_radius": "min_per_matrix",
+    "diagnostics": [
+      "matched_pool",
+      "matched_worst",
+      "half_pool",
+      "half_worst"
+    ],
+    "references": [
+      "pool",
+      "residual",
+      "consensus",
+      "length",
+      "permuted",
+      "no_memory"
+    ]
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 10800
+  },
+  "cohorts": {
+    "independent": [
+      5011,
+      5012,
+      5013
+    ]
+  },
+  "permutation_offset": 751153
+}

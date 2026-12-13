@@ -1,0 +1,67 @@
+{
+  "primary": "worst",
+  "models": 3,
+  "orders": 3,
+  "exploratory": true,
+  "comparisons": {
+    "worst_vs_base": {
+      "linear": true,
+      "loss": false,
+      "accuracy": true
+    },
+    "worst_vs_fixed": {
+      "linear": true,
+      "loss": true,
+      "accuracy": true
+    },
+    "worst_vs_maximin": {
+      "linear": false,
+      "loss": true,
+      "accuracy": true
+    },
+    "worst_vs_pool": {
+      "linear": false,
+      "loss": true,
+      "accuracy": true
+    },
+    "worst_vs_residual": {
+      "linear": false,
+      "loss": true,
+      "accuracy": true
+    },
+    "worst_vs_consensus": {
+      "linear": false,
+      "loss": true,
+      "accuracy": true
+    },
+    "worst_vs_length": {
+      "linear": true,
+      "loss": true,
+      "accuracy": true
+    },
+    "worst_vs_permuted": {
+      "linear": false,
+      "loss": true,
+      "accuracy": true
+    },
+    "worst_vs_no_memory": {
+      "linear": false,
+      "loss": false,
+      "accuracy": false
+    },
+    "matched_worst_vs_matched_pool": {
+      "linear": true,
+      "loss": true,
+      "accuracy": true
+    },
+    "half_worst_vs_half_pool": {
+      "linear": true,
+      "loss": true,
+      "accuracy": true
+    }
+  },
+  "location": false,
+  "max_mismatch": 1.8621362550867178e-07,
+  "diagnostic_aggregate_violations": 0,
+  "diagnostic_local_violations": 27
+}

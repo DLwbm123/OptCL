@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v157 跨任务竞争方向能否迁移**　[两批 18 条配对](transfer_consensus_v157/report_zh.md) · [九条新流的独立等幅复核](transfer_matched_v157b/report_zh.md)。互评校准主方案旧分 +3.03、新分 −0.10，均分 17/18 条提高。两批均通过放宽后的探索标准，跨组迁移未稳定改善。独立复核中逐平面取低值相对直接平均使新跨组多 0.66 点、旧分少 1.39 点，逐矩阵等幅诊断后跨组多 0.31 点。
+
 **v156 稳定性与可塑性怎样取舍**　[按冲突纠偏的九条配对](transfer_residual_v156/report_zh.md) · [事前分层判据](transfer_residual_v156/protocol.md) · [三批共同对照](transfer_residual_v156/results/across.csv)。旧分 +3.84，新分 −0.06，均分 +1.89。八条均分提高，三类模型和三组类序的均分都提高。相对同批 v154 仅多 0.056 点。保留研究方向，新增记忆与边界保护的独立贡献未获支持。
 
 **v155 旧判别方向与新任务的两条边界**　[九条配对与取舍分析](transfer_memory_v155/report_zh.md) · [类别方向记忆和多目标求解](transfer_memory_v155/method_zh.md)。旧组内 +1.16，旧完整 +2.10，新完整 +0.42。九条新旧均分均提高，一条新旧同时提高。最差新分 −2.80，平均收益未超过同批 v154。原判定和事后取舍分析分开报告。
