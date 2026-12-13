@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v154 旋转能否共同改善新旧任务**　[四轮结论与失败案例](paper_evidence/boundary_zh.md) · [新种子与离线诊断](transfer_cone_v154/report_zh.md) · [求解上界](transfer_cone_v154/method_zh.md)。不回看旧样本的主方案旧分 +3.57、旧组内 +2.01、新分 +0.63。仅三条新旧同升，两条 DeiT 超限，平均分未超过直接等权。
+
 **v153 消去共享偏移**　[两批共 18 条 v151 配对](transfer_profile_v153/replication_zh.md) · [新目标的九条独立种子](transfer_profile_v153/report_zh.md)。v151 旧分 +3.22，旧组内 +1.13，新分 −1.11。额外保护没有超过平均交叉熵对照。仅在辅助目标中消去共同偏移后，新分 +1.09，旧分只剩 +0.20，三类模型未同时达标。
 
 **v152 分离排序与组间偏移**　[同批重演](transfer_ranking_v152/report_zh.md)。v151 的九条流上，组间排序 AUC 都提高，平均 +0.53 点。普通模型仅加新训练样本估计的偏移，旧分就提高 3.10 点。旋转后去除该偏移，旧分 −0.47、新分 +0.61。
