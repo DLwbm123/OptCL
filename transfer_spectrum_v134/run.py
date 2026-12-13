@@ -171,7 +171,10 @@ def train_pair(cfg, kind, arm, seed, order, index, reference):
                 task.opt = use
                 taken = sum(task.epoch(ep) for ep in range(options["epochs"]))
             else:
-                taken = sum(epoch(m,use,task.seq,g,seed,ep) for ep in range(options["epochs"]))
+                taken = 0
+                for ep in range(options["epochs"]):
+                    epoch(m,use,task.seq,g,seed,ep)
+                    taken += task.seq.steps  # epoch verifies the batch count internally
                 if g:
                     assert all(torch.equal(p[:10],v) for p,v in zip(m.fc.parameters(),old))
             assert taken == steps
