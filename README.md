@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**只用新样本选择方向**　[交叉熵保护](transfer_guard_v136/report_zh.md) · [分类余量保护](transfer_margin_v137/report_zh.md) · [逐流对照图](transfer_margin_v137/results/compare.png)。任务边界模型在新输入上提供方向信息。改用余量约束后，16 条开发轨迹中 15 条少遗忘，平均旧分 +2.29、新分 −0.18 个点。两条 Qwen 新分下降超过 1 点，ResNet 未达到旧分门槛。
+
 **固定奇异值与遗忘**　[左右奇异向量旋转实验](transfer_rotation_v135/report_zh.md) · [配对图](transfer_rotation_v135/results/paired.png)。重新访问旧训练样本选双侧旋转方向时，16/16 条有效轨迹少遗忘，平均旧分提高 9.41 个点，新分下降 3.15 个点。仅靠边界旧梯度未稳定超过随机对照，停止扩大训练。
 
 **累积谱与遗忘**　[三模型、三优化器的两任务实验](transfer_spectrum_v134/report_zh.md) · [谱和性能轨迹图](transfer_spectrum_v134/results/trajectories.png) · [完整对照](transfer_spectrum_v134/results/tables.md)。保持各矩阵位移的 Frobenius 范数，分散谱能量后，图像的 12 条轨迹旧分全升，新分 10 条下降。匹配学习程度后累计集中度与单步集中度均只命中 5/8。语言 FOGO 迁移设置首任务未学会，不能解释为零遗忘优势。现有证据不足以支持按累计集中度控制通用更新。
