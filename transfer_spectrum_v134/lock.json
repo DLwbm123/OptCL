@@ -1,0 +1,61 @@
+{
+  "frozen": true,
+  "split": "development",
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "pairs": [
+    [
+      4811,
+      365101
+    ],
+    [
+      4812,
+      365102
+    ]
+  ],
+  "arms": [
+    "adam",
+    "muon",
+    "fogo"
+  ],
+  "frames": [
+    3,
+    6,
+    10,
+    15,
+    20,
+    33,
+    50,
+    67,
+    83,
+    100
+  ],
+  "alpha": 0.25,
+  "lr": {
+    "image": {
+      "adam": 0.000025,
+      "reference": 0.00005
+    },
+    "text": {
+      "adam": 0.0002,
+      "muon": 0.002,
+      "fogo": 0.0002
+    }
+  },
+  "alignment": {
+    "min_new": 30,
+    "new_tol": 2,
+    "initial_tol": 5
+  },
+  "gate": {
+    "min_pairs": 9,
+    "per_kind": 2,
+    "min_direction": 0.6666666666666666,
+    "min_gain": 1,
+    "max_cost": 1
+  },
+  "commit": "59a769f53c781c7ce5351551b1a4e948f6ca1619"
+}
