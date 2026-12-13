@@ -4,7 +4,7 @@
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 13 日 17:59，清单共 110 条版本记录，含仅列独立协议的 v54。正式试验和本轮开发诊断均已完成。v137 只用新训练样本和边界模型选择固定谱旋转方向，旧分在 15/16 条轨迹上升，仍有两条新分超限。没有在跑或排队的后续试验。
+截至北京时间 2026 年 12 月 13 日 18:26，清单共 113 条版本记录，含仅列独立协议的 v54。正式试验和本轮开发诊断均已完成。训练中的矩阵旋转没有稳定兼顾旧任务与新任务。v140 双约束缩小了最大新分损失，但牺牲了旧分。没有在跑或排队的后续试验。
 
 |研究问题|版本记录数|主要结果|
 |---|---:|---|
@@ -14,7 +14,7 @@
 |十任务漂移与竞争|16|[逐层改善](../cifar100_fidelity_v96/report_zh.md)和[整网目标改善](../cifar100_tangent_v100/report_zh.md)都可能伴随实际分类退步|
 |图像方法近期机制与效率|9|[压缩与分块](../cifar100_workspace_v118/report_zh.md)通过，漂移、动量及[完整入口特征](../cifar100_information_v128/report_zh.md)未通过性能或诊断要求|
 |PACS 两域|14|[Photo 与 Sketch 双向开发](../pacs_directed_v88/report_zh.md)未达到进入四域主表的要求|
-|跨模型与低秩微调|14|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求|
+|跨模型与低秩微调|17|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩|
 |最初的受控研究|13|[二维联合回归](../validation_v12/results/summary.md)提高验证通过率，[完整矩阵](../rco_operator_v15/README.md)未超过同信息的曲率对照|
 
 ## 正式测试
@@ -63,6 +63,9 @@
 |[v135](../transfer_rotation_v135/report_zh.md)|18 条重演，648 次固定奇异值干预。当前旧梯度双侧旋转在 16 条有效轨迹上旧分平均提高 9.41 个点，新分下降 3.15 个点。边界信号未通过方向判据|
 |[v136](../transfer_guard_v136/report_zh.md)|新样本上的教师目标加交叉熵保护，旧分 +1.13、新分 −0.21 个点。32 次选角中 12 次退回原点|
 |[v137](../transfer_margin_v137/report_zh.md)|改用分类余量梯度，旧分 +2.29、新分 −0.18 个点。ResNet 旧分增益不足，两条 Qwen 新分下降超过 1 点|
+|[v138](../transfer_online_v138/report_zh.md)|训练中六次校正，旧分 +1.07、新分 +1.17 个点。旧分未超过仅在终点旋转|
+|[v139](../transfer_step_v139/report_zh.md)|逐步旋转单步矩阵。2,160 次更新满足新任务一阶约束，旧分 +2.72、新分 −2.37 个点，三条新分超限|
+|[v140](../transfer_joint_v140/report_zh.md)|四条新图像流额外保护完整二十类。最差新分降幅从 7.40 缩小到 1.20 个点，旧分从 +2.25 变为 −0.25 个点|
 
 ## PACS 两域开发和确认
 

@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**训练内矩阵旋转**　[周期写回](transfer_online_v138/report_zh.md) · [逐步旋转](transfer_step_v139/report_zh.md) · [同时保护两种分类目标](transfer_joint_v140/report_zh.md)。逐步旋转的一阶约束全部通过，新任务准确率仍会下降。在四条新图像流上，同时保护当前十类和全部已见类后，最差新分降幅从 7.40 缩小到 1.20 个点，平均旧分增益从 +2.25 降至 −0.25 个点，未通过联合要求。
+
 **只用新样本选择方向**　[交叉熵保护](transfer_guard_v136/report_zh.md) · [分类余量保护](transfer_margin_v137/report_zh.md) · [逐流对照图](transfer_margin_v137/results/compare.png)。任务边界模型在新输入上提供方向信息。改用余量约束后，16 条开发轨迹中 15 条少遗忘，平均旧分 +2.29、新分 −0.18 个点。两条 Qwen 新分下降超过 1 点，ResNet 未达到旧分门槛。
 
 **固定奇异值与遗忘**　[左右奇异向量旋转实验](transfer_rotation_v135/report_zh.md) · [配对图](transfer_rotation_v135/results/paired.png)。重新访问旧训练样本选双侧旋转方向时，16/16 条有效轨迹少遗忘，平均旧分提高 9.41 个点，新分下降 3.15 个点。仅靠边界旧梯度未稳定超过随机对照，停止扩大训练。
