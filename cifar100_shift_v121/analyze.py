@@ -60,7 +60,6 @@ def inspect(folder,cfg):
                     pair["actual_"+category]=x["heldout"][category]-y["heldout"][category]
                 if not r["accepted"]:
                     assert x["heldout"]==y["heldout"]
-                assert all(math.isfinite(v) for v in pair.values())
                 for h in ("within","raw","linear"):
                     new,old=[u["matrices"][h][t] for u in (item,reference)]
                     delta=[a["seen"]-b["seen"] for a,b in zip(new,old)]
@@ -69,6 +68,8 @@ def inspect(folder,cfg):
                     pair[h+"_new"]=delta[-1]
                     pair[h+"_old"]=mean(delta[:-1])
                     pair[h+"_ap"]=mean(delta)
+                assert pair["arm"] in MODES
+                assert all(math.isfinite(v) for k,v in pair.items() if k!="arm")
                 rows.append(pair)
     assert len(rows)==9*len(cfg["pairs"])*len(MODES)
     with (folder/"probes.csv").open("w",newline="") as f:
