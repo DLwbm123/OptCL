@@ -4,7 +4,7 @@
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 13 日 23:15，清单共 131 条版本记录，含仅列独立协议的 v54。[v151 至 v154 的累计旋转研究](boundary_zh.md)、[v155 的旧判别方向](../transfer_memory_v155/report_zh.md)、[v156 的按需纠偏](../transfer_residual_v156/report_zh.md)、[v157 的迁移验证](../transfer_consensus_v157/report_zh.md)及其[等幅复核](../transfer_matched_v157b/report_zh.md)和 [v158 的旧教师约束](../transfer_exchange_v158/report_zh.md)共覆盖三十组类序与种子，均为开发实验。
+截至北京时间 2026 年 12 月 13 日 23:25，清单共 131 条版本记录，含仅列独立协议的 v54。[v151 至 v154 的累计旋转研究](boundary_zh.md)、[v155 的旧判别方向](../transfer_memory_v155/report_zh.md)、[v156 的按需纠偏](../transfer_residual_v156/report_zh.md)、[v157 的迁移验证](../transfer_consensus_v157/report_zh.md)及其[等幅复核](../transfer_matched_v157b/report_zh.md)和 [v158 的旧教师约束](../transfer_exchange_v158/report_zh.md)及其[纠错补验](../transfer_recovery_v158b/report_zh.md)共覆盖三十六组类序与种子，均为开发实验。
 
 |研究问题|版本记录数|主要结果|
 |---|---:|---|
@@ -83,7 +83,7 @@
 |[v155](../transfer_memory_v155/report_zh.md)|用类别梯度低秩汇总和累计位移估计旧方向，旧组内 +1.16、旧完整 +2.10、新完整 +0.42。均分九条都升，组内和跨组保护仍有失败|
 |[v156](../transfer_residual_v156/report_zh.md)|只纠正预测受损的分量，旧分 +3.84、新分 −0.06、均分 +1.89。宽松探索判据通过，记忆和双边界保护的独立作用仍不明确|
 |[v157](../transfer_consensus_v157/report_zh.md)|新样本互评校准的两批均分 +1.57、+1.37。另做[独立等幅复核](../transfer_matched_v157b/report_zh.md)，逐平面取低值可改善新跨组，旧完整收益有代价|
-|[v158](../transfer_exchange_v158/report_zh.md)|全网旧教师收益约束满足 18/18，均分相对普通训练 +1.46 点。相对直接平均，少纠错超过少翻错，D 新跨组 −0.17 点|
+|[v158](../transfer_exchange_v158/report_zh.md)|全网旧教师收益约束满足 18/18，均分相对普通训练 +1.46 点。相对直接平均，少纠错超过少翻错，D 新跨组 −0.17 点。[独立纠错补验](../transfer_recovery_v158b/report_zh.md)纠正率与翻错率同时增加|
 
 ## PACS 两域开发和确认
 

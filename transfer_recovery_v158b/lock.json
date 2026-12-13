@@ -1,0 +1,135 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      5041,
+      390101
+    ],
+    [
+      5042,
+      390102
+    ],
+    [
+      5043,
+      390103
+    ],
+    [
+      5051,
+      391101
+    ],
+    [
+      5052,
+      391102
+    ],
+    [
+      5053,
+      391103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1,
+      12,
+      10,
+      14
+    ],
+    [
+      6,
+      4,
+      15,
+      13,
+      17
+    ],
+    [
+      9,
+      7,
+      18,
+      16
+    ],
+    [
+      2,
+      5,
+      8,
+      11
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 495,
+    "language": 90
+  },
+  "lags": [],
+  "arms": [
+    "base",
+    "fixed",
+    "maximin",
+    "residual",
+    "pool",
+    "consensus",
+    "worst",
+    "free",
+    "local",
+    "exchange",
+    "full_new",
+    "split_repair",
+    "repair"
+  ],
+  "angle": 10,
+  "rank": 1,
+  "power": 6,
+  "seed_offset": 198765,
+  "rounds": 48,
+  "dual_tolerance": 1e-7,
+  "gate": {
+    "primary": "repair",
+    "eps": 1e-8,
+    "positive_models": 2,
+    "positive_orders": 2,
+    "negative_tail_report_only": true,
+    "reference": "pool",
+    "unconstrained": "free",
+    "parent": "exchange",
+    "controls": [
+      "split_repair",
+      "full_new"
+    ]
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 10800
+  },
+  "cohorts": {
+    "first": [
+      5041,
+      5042,
+      5043
+    ],
+    "repeat": [
+      5051,
+      5052,
+      5053
+    ]
+  },
+  "permutation_offset": 751153,
+  "solver": {
+    "tol": 1e-9,
+    "vertex_tol": 1e-8,
+    "enumerate_at_most": 10,
+    "teacher_retention": 1,
+    "repair_retention": 1
+  }
+}

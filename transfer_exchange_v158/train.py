@@ -160,7 +160,7 @@ def held_old(t,weights):
     return {name:-dot(g,v-weights["base"]) for name,v in weights.items()}
 
 
-def run(i,cfg):
+def run(i,cfg,select=lock,audit=None):
     torch.cuda.reset_peak_memory_stats()
     first=now()
     t=source["Task"](i,cfg)
@@ -191,7 +191,7 @@ def run(i,cfg):
     assert set(valid.tolist()).isdisjoint(t.fit.tolist())
     del t.opt
     start=now()
-    fixed,plan,ingredients=lock(t,mem,parts[0],old,new)
+    fixed,plan,ingredients=select(t,mem,parts[0],old,new)
     assert list(fixed)==cfg["arms"]
     stamp={k:w._version for k,w in fixed.items()}
     sealed=now()
@@ -199,6 +199,8 @@ def run(i,cfg):
     diag=transfer(t,parts,fixed,new,*ingredients)
     del ingredients,mem
     diag["old_linear"]=held_old(t,fixed)
+    if audit is not None:
+        diag["supplement"]=audit(t,parts,valid,fixed,new)
     assert torch.equal(flat(t.matrices),fixed["base"])
     try:
         scores=evaluate(t,fixed,parts,old,new)
