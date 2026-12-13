@@ -77,7 +77,9 @@ def language_step(task, arm, rates, g, books):
 
 
 @torch.no_grad()
+@strict()
 def evaluate(task, g, text):
+    # All measurement endpoints share the same TF32 policy, including LoRA products.
     if text:
         return [{k:r[k] for k in ("seen","within","nll")}
                 for r in task.evaluate()["raw"]]
