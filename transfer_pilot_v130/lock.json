@@ -1,0 +1,70 @@
+{
+  "frozen": true,
+  "split": "development",
+  "tasks": 2,
+  "order": 4781,
+  "seed": 361101,
+  "settings": [
+    "cnn",
+    "transformer",
+    "language",
+    "segmentation",
+    "policy"
+  ],
+  "arms": [
+    "base",
+    "protected",
+    "joint",
+    "matched",
+    "scale"
+  ],
+  "groups": 4,
+  "penalty": 0.1,
+  "radius": 0.25,
+  "halves": [
+    1,
+    0.5,
+    0.25,
+    0
+  ],
+  "thresholds": {
+    "old": 1,
+    "new": -1,
+    "mean": 0.5,
+    "compensation": 0.25
+  },
+  "vision": {
+    "classes": 10,
+    "epochs": 15,
+    "batch": 128,
+    "lr": 0.000025,
+    "train": 4500,
+    "dev": 500,
+    "steps": 540
+  },
+  "language": {
+    "depth": 8,
+    "rank": 8,
+    "alpha": 16,
+    "trainable": 311296,
+    "lr": 0.0002,
+    "batch": 32,
+    "epochs": 3,
+    "panel_per_class": 4,
+    "steps": 114
+  },
+  "segmentation": {
+    "lr": 0.001,
+    "batch": 16,
+    "epochs": 15,
+    "train": 400,
+    "dev": 100,
+    "steps": 375
+  },
+  "policy": {
+    "lr": 0.003,
+    "batch": 128,
+    "steps": 160,
+    "dev": 4096
+  }
+}
