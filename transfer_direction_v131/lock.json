@@ -1,0 +1,61 @@
+{
+  "frozen": true,
+  "split": "development",
+  "tasks": 2,
+  "pairs": [
+    [
+      4791,
+      363101
+    ],
+    [
+      4792,
+      363102
+    ]
+  ],
+  "mask_order": 4781,
+  "settings": [
+    "cnn",
+    "transformer",
+    "language",
+    "segmentation",
+    "policy"
+  ],
+  "arms": [
+    "base",
+    "rollback",
+    "raw",
+    "energy",
+    "unsigned",
+    "fixed",
+    "no_check",
+    "direction",
+    "prior_joint",
+    "prior_matched"
+  ],
+  "probes": [
+    "earlier",
+    "later",
+    "recovery",
+    "local"
+  ],
+  "fractions": [
+    1,
+    0.5,
+    0.25,
+    0.125,
+    0
+  ],
+  "rollback": 0.25,
+  "probe_ratio": 0.125,
+  "groups": 4,
+  "thresholds": {
+    "min_nonzero": 24,
+    "min_accuracy": 0.65,
+    "gain": 0.1,
+    "models": 4,
+    "old": 1,
+    "new": -1,
+    "mean": 0.5,
+    "extra": 0.25
+  }
+}
