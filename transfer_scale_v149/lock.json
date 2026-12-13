@@ -1,0 +1,86 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4921,
+      378101
+    ],
+    [
+      4922,
+      378102
+    ],
+    [
+      4923,
+      378103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      2,
+      5,
+      8
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 165,
+    "language": 30
+  },
+  "multiples": [
+    1,
+    2,
+    3
+  ],
+  "lags": [
+    0,
+    5
+  ],
+  "arms": [
+    "step",
+    "matched",
+    "cumulative",
+    "full",
+    "mass",
+    "shape",
+    "random"
+  ],
+  "horizon": 5,
+  "angle": 10,
+  "seed_offset": 20261214,
+  "gate": {
+    "positive": 6,
+    "odd": 1,
+    "new": -1,
+    "matching": 0.02,
+    "eps": 1e-8
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 10800
+  }
+}

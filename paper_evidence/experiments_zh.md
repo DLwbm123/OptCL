@@ -4,7 +4,7 @@
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 13 日 20:30，清单共 121 条版本记录，含仅列独立协议的 v54。继 v141 至 v147 的[七轮机制实验](dynamics_zh.md)后，[v148](../transfer_balance_v148/report_zh.md)检验了相同改动量下的旋转重分配。独立面板和终点性能没有达到要求，本候选不扩跑，未进入正式测试。
+截至北京时间 2026 年 12 月 13 日 20:40，清单共 122 条版本记录，含仅列独立协议的 v54。继 v141 至 v147 的[七轮机制实验](dynamics_zh.md)后，[v148](../transfer_balance_v148/report_zh.md)未通过重分配检验。[v149](../transfer_scale_v149/report_zh.md)在相同九条流上定位了改动量与教师信号的作用。均未进入正式测试。
 
 |研究问题|版本记录数|主要结果|
 |---|---:|---|
@@ -14,7 +14,7 @@
 |十任务漂移与竞争|16|[逐层改善](../cifar100_fidelity_v96/report_zh.md)和[整网目标改善](../cifar100_tangent_v100/report_zh.md)都可能伴随实际分类退步|
 |图像方法近期机制与效率|9|[压缩与分块](../cifar100_workspace_v118/report_zh.md)通过，漂移、动量及[完整入口特征](../cifar100_information_v128/report_zh.md)未通过性能或诊断要求|
 |PACS 两域|14|[Photo 与 Sketch 双向开发](../pacs_directed_v88/report_zh.md)未达到进入四域主表的要求|
-|跨模型与低秩微调|25|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩。[累计响应](dynamics_zh.md)分开了历史矩的延续和重算梯度的反馈|
+|跨模型与低秩微调|26|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩。[累计响应](dynamics_zh.md)分开了历史矩的延续和重算梯度的反馈|
 |最初的受控研究|13|[二维联合回归](../validation_v12/results/summary.md)提高验证通过率，[完整矩阵](../rco_operator_v15/README.md)未超过同信息的曲率对照|
 
 ## 正式测试
@@ -74,6 +74,7 @@
 |[v146](../transfer_release_v146/report_zh.md)|新批次触发撤回权重和第一矩，旧分 +0.85、新分 −0.61 个点，未超过固定停转|
 |[v147](../transfer_history_v147/report_zh.md)|九条流沿历史方向的回退量都降低，平均降 10.83%。旧分 +1.82、新分 −0.41，未证明真实方向优于保持奇异值的符号对照|
 |[v148](../transfer_balance_v148/report_zh.md)|保持响应改动量和两项弦坐标评分，九条流中七条选择样本风险下降、四条独立面板风险下降，终点旧分 −0.40、新分 −0.02|
+|[v149](../transfer_scale_v149/report_zh.md)|重演 v148，比对 27 个位置。十度累计位移的即时改动长度中位比为 408 倍。分组归因显示旧收益与新代价受组间竞争影响|
 
 ## PACS 两域开发和确认
 
