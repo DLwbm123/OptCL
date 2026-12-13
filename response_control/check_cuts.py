@@ -76,3 +76,11 @@ def check():
 
 if __name__=="__main__":
     check()
+    # v114 saw an iteration-limit error in the independent dual certificate.
+    from unittest.mock import patch
+    with patch("cuts.nnls",side_effect=RuntimeError("Maximum number of iterations reached.")):
+        check()
+        x,proof=project(np.eye(3),[(np.array([1.,0.,0.]),.5)]*8)
+        assert np.allclose(x,[.5,0.,0.]) and proof["dual_gap"]<1.e-10
+        assert proof["dual_fallbacks"]>=1
+        print("independent fallback on repeated constraints passed")

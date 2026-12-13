@@ -1,6 +1,6 @@
 """Projection of block fractions, using a feasible endpoint for every local cut."""
 import numpy as np
-from scipy.optimize import minimize, nnls
+from scipy.optimize import minimize, nnls, lsq_linear
 
 
 def metric(path):
@@ -54,7 +54,9 @@ def project(M, cuts):
         return float(.5*x@grad(x))
 
     # Use an independent nonnegative least-squares problem for a dual lower bound.
+    fallback_count = 0
     def verify(x):
+        nonlocal fallback_count
         x = np.clip(x, 0., 1.)
         slack = C@x-d
         best = 0.
@@ -63,12 +65,28 @@ def project(M, cuts):
             if not active.any():
                 continue
             sub = C[active]
-            lam, _ = nnls(sub.T, grad(x), maxiter=1000)
+            try:
+                lam, _ = nnls(sub.T, grad(x), maxiter=1000)
+            except RuntimeError as exc:
+                if "Maximum number of iterations" not in str(exc):
+                    raise
+                # An active set can cycle on redundant tight constraints. Solve
+                # the very same nonnegative LS problem by a bounded active set.
+                # Any nonnegative vector certifies a lower bound. Keep all the
+                # original feasibility, dual gap and separation checks below.
+                alt = lsq_linear(sub.T, grad(x), bounds=(0., np.inf), method="bvls",
+                                 tol=1.e-13, max_iter=1000)
+                if not np.isfinite(alt.x).all():
+                    raise ArithmeticError("invalid dual coefficients") from exc
+                lam = np.maximum(alt.x, 0.)
+                fallback_count += 1
             dual = sub.T@lam
             best = max(best, float(lam@d[active]-.5*dual@np.linalg.solve(M,dual)))
         upper = obj(x)
         diag = dict(infeasible=max(0., float(-slack.min())), dual_gap=abs(upper-best),
                     energy=2*upper, scalar=radius, separation=2*(obj(radial)-upper))
+        if fallback_count:
+            diag["dual_fallbacks"] = fallback_count
         return x,diag
 
     for start in (one, radial):
