@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v152 分离排序与组间偏移**　[同批重演](transfer_ranking_v152/report_zh.md)。v151 的九条流上，组间排序 AUC 都提高，平均 +0.53 点。普通模型仅加新训练样本估计的偏移，旧分就提高 3.10 点。旋转后去除该偏移，旧分 −0.47、新分 +0.61。
+
 **v151 新任务逐样本边界**　[配对结果](transfer_boundary_v151/report_zh.md) · [弦坐标约束](transfer_boundary_v151/method_zh.md)。九条新种子在普通训练终点干预一次，旧分 +3.07、旧组内 +1.16、新分 −1.13 个百分点。独立面板翻错率从原旋转的 2.30% 降到 0.74%，仍有四条新分跌超 1 点。旧条件教师没有可见的额外收益。
 
 **v150 限制新输入上的旧类竞争**　[终点结果与分解](transfer_pressure_v150/report_zh.md) · [目标与离散求解](transfer_pressure_v150/method_zh.md)。九条新种子开发流中，全局线性对照保留约 95.5% 的平均旧分增益，新分损失从 1.40 减至 0.49 点，仍有三条跌超 1 点。主方案一次校正后仅一条写入，旧分 +0.44、新分 −0.31，停止扩跑。

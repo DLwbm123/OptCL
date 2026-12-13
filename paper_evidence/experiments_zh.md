@@ -4,7 +4,7 @@
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 13 日 21:07，清单共 124 条版本记录，含仅列独立协议的 v54。继 [v141 至 v147](dynamics_zh.md) 后，[v148](../transfer_balance_v148/report_zh.md)和 [v149](../transfer_scale_v149/report_zh.md)分析旋转分配、尺度和教师信号。[v150](../transfer_pressure_v150/report_zh.md)与 [v151](../transfer_boundary_v151/report_zh.md)分别检验组间竞争与逐样本边界保护，均未进入正式测试。
+截至北京时间 2026 年 12 月 13 日 21:14，清单共 125 条版本记录，含仅列独立协议的 v54。[v148](../transfer_balance_v148/report_zh.md)至 [v151](../transfer_boundary_v151/report_zh.md)从单步响应转向累计旋转与逐样本边界。[v152](../transfer_ranking_v152/report_zh.md)用同一批开发流区分组间排序和平均偏移。均未进入正式测试。
 
 |研究问题|版本记录数|主要结果|
 |---|---:|---|
@@ -14,7 +14,7 @@
 |十任务漂移与竞争|16|[逐层改善](../cifar100_fidelity_v96/report_zh.md)和[整网目标改善](../cifar100_tangent_v100/report_zh.md)都可能伴随实际分类退步|
 |图像方法近期机制与效率|9|[压缩与分块](../cifar100_workspace_v118/report_zh.md)通过，漂移、动量及[完整入口特征](../cifar100_information_v128/report_zh.md)未通过性能或诊断要求|
 |PACS 两域|14|[Photo 与 Sketch 双向开发](../pacs_directed_v88/report_zh.md)未达到进入四域主表的要求|
-|跨模型与低秩微调|28|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩。[累计响应](dynamics_zh.md)分开了历史矩的延续和重算梯度的反馈|
+|跨模型与低秩微调|29|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩。[累计响应](dynamics_zh.md)分开了历史矩的延续和重算梯度的反馈|
 |最初的受控研究|13|[二维联合回归](../validation_v12/results/summary.md)提高验证通过率，[完整矩阵](../rco_operator_v15/README.md)未超过同信息的曲率对照|
 
 ## 正式测试
@@ -77,6 +77,7 @@
 |[v149](../transfer_scale_v149/report_zh.md)|重演 v148，比对 27 个位置。十度累计位移的即时改动长度中位比为 408 倍。分组归因显示旧收益与新代价受组间竞争影响|
 |[v150](../transfer_pressure_v150/report_zh.md)|九条新种子的终点干预。全局线性对照旧分 +2.99、新分 −0.49，三条新分跌超 1 点。主方案仅一条写入，未通过|
 |[v151](../transfer_boundary_v151/report_zh.md)|在累计旋转中限制原本正确的新样本余量损失，旧组内提高 1.16 点，新分下降 1.13 点。额外旧条件约束未改善实际成绩|
+|[v152](../transfer_ranking_v152/report_zh.md)|重演 v151。九条新旧排序均改善，平均 AUC +0.53 点。统一偏移足以复现相近的平均旧分涨幅|
 
 ## PACS 两域开发和确认
 
