@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v158 旧教师收益约束下的旋转重分配**　[两批 18 条配对](transfer_exchange_v158/report_zh.md)。旧完整 +2.87、新完整 +0.05、均分 +1.46 点，17 升 1 平，两批均通过探索标准。每条均保留直接平均方案的教师预测收益，但相对直接平均，新跨组少翻错 0.31 点、少纠正 0.49 点，净少 0.17 点。
+
 **v157 跨任务竞争方向能否迁移**　[两批 18 条配对](transfer_consensus_v157/report_zh.md) · [九条新流的独立等幅复核](transfer_matched_v157b/report_zh.md)。互评校准主方案旧分 +3.03、新分 −0.10，均分 17/18 条提高。两批均通过放宽后的探索标准，跨组迁移未稳定改善。独立复核中逐平面取低值相对直接平均使新跨组多 0.66 点、旧分少 1.39 点，逐矩阵等幅诊断后跨组多 0.31 点。
 
 **v156 稳定性与可塑性怎样取舍**　[按冲突纠偏的九条配对](transfer_residual_v156/report_zh.md) · [事前分层判据](transfer_residual_v156/protocol.md) · [三批共同对照](transfer_residual_v156/results/across.csv)。旧分 +3.84，新分 −0.06，均分 +1.89。八条均分提高，三类模型和三组类序的均分都提高。相对同批 v154 仅多 0.056 点。保留研究方向，新增记忆与边界保护的独立贡献未获支持。
