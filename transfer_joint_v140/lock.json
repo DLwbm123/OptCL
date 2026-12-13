@@ -1,0 +1,51 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4841,
+      370101
+    ],
+    [
+      4842,
+      370102
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer"
+  ],
+  "lanes": [
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ]
+  ],
+  "variants": [
+    "base",
+    "step",
+    "joint"
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "angle": 10,
+  "gate": {
+    "old": 1,
+    "cost": 1,
+    "min_wins": 3
+  }
+}

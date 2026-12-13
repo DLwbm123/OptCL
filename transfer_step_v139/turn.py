@@ -17,7 +17,7 @@ class Proposal:
         self.metrics=[]
 
     @torch.no_grad()
-    def apply(self,before,proxy,index):
+    def apply(self,before,proxy,index,extra=None):
         # Matrices of the same shape can be packed without mixing the planes.
         transpose=index%2==0
         protected=self.variant!="free"
@@ -54,6 +54,11 @@ class Proposal:
             if protected:
                 ap=ap.masked_fill(plus>0,torch.inf)
                 am=am.masked_fill(minus>0,torch.inf)
+            if extra is not None:
+                full=pack(extra)
+                fp,fm=change(full)
+                ap=ap.masked_fill(fp>0,torch.inf)
+                am=am.masked_fill(fm>0,torch.inf)
             pos=(ap<0)&(ap<=am)
             neg=(am<0)&(am<ap)
             turn=pos|neg
@@ -69,7 +74,8 @@ class Proposal:
             old=new.new_zeros(()) if random else (h*delta).sum(dtype=torch.float64)
             stats.append(torch.stack((new,old,turn.sum().double(),torch.full_like(new,turn.numel()),
                   (u*u).sum(dtype=torch.float64),(delta*delta).sum(dtype=torch.float64),
-                  ((delta-corr)**2).sum(dtype=torch.float64))))
+                  ((delta-corr)**2).sum(dtype=torch.float64),
+                  (full*delta).sum(dtype=torch.float64) if extra is not None else new.new_zeros(()))))
             groups.append((ids,current,updated))
         total=torch.stack(stats).sum(0)
         ok=torch.isfinite(total).all()
@@ -77,6 +83,8 @@ class Proposal:
             ok=ok & (total[0]<=0)
         if not random:
             ok=ok & (total[1]<=0)
+        if extra is not None:
+            ok=ok & (total[7]<=0)
         for ids,current,updated in groups:
             values=torch.where(ok,updated,current)
             if transpose:
@@ -88,10 +96,14 @@ class Proposal:
     def finish(self):
         v=torch.stack(self.metrics)
         assert torch.isfinite(v).all() and (v[:,4]>0).all()
-        active=v[:,7]
+        active=v[:,-1]
         assert self.variant=="free" or (active*v[:,0]<=0).all()
         assert self.variant=="random" or (active*v[:,1]<=0).all()
-        return dict(steps=len(v),rejected=int((1-active).sum()),
+        extra={}
+        if self.variant=="joint":
+            assert (active*v[:,7]<=0).all()
+            extra=dict(worst_full=float((active*v[:,7]).max()),sum_full=float((active*v[:,7]).sum()))
+        return dict(steps=len(v),rejected=int((1-active).sum()),**extra,
                     changed=int(((v[:,5]>0)&active.bool()).sum()),
                     share=float((v[:,2]*active).sum()/v[:,3].sum()),
                     relative=float(((v[:,5]/v[:,4]).sqrt()*active).mean()),

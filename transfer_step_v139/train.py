@@ -41,7 +41,7 @@ def loop(arm,task,text,fit,params,writable,anchor,meta,h,cfg):
         def objective(z,y):
             return F.cross_entropy(z.float(),y) if text else F.cross_entropy(z[:,10:].float(),y-10)
         proxy=None
-        if arm in ("step","free"):
+        if arm in ("step","free","joint"):
             with torch.no_grad():
                 live=capture(writable)
                 try:
@@ -53,7 +53,11 @@ def loop(arm,task,text,fit,params,writable,anchor,meta,h,cfg):
                     del live
         z,target=scores()
         loss=objective(z,target)
-        if arm in ("step","free"):
+        extra=None
+        if arm=="joint":
+            assert not text
+            extra=torch.autograd.grad(F.cross_entropy(z.float(),target),params,retain_graph=True)
+        if arm in ("step","free","joint"):
             transfer=-(z.float().log_softmax(-1)[:,:teacher.size(1)]*teacher).sum(-1).mean()
             proxy=torch.autograd.grad(transfer,params,retain_graph=True)
         loss.backward()
@@ -64,14 +68,22 @@ def loop(arm,task,text,fit,params,writable,anchor,meta,h,cfg):
         if arm!="base":
             sample=i in (1,round(steps/2),steps)
             with torch.no_grad():
+                check_full="joint" in cfg["variants"]
                 if sample:
-                    pre=objective(*scores())
-                engine.apply(start,proxy,i)
+                    zz,yy=scores()
+                    pre=objective(zz,yy)
+                    if check_full:
+                        pre_full=F.cross_entropy(zz.float(),yy)
+                engine.apply(start,proxy,i,extra)
                 if sample:
-                    post=objective(*scores())
-                    audit.append(dict(index=i,pre=float(pre),post=float(post),
-                        linear=float(engine.metrics[-1][0]*engine.metrics[-1][-1])))
-            del start,proxy
+                    zz,yy=scores()
+                    post=objective(zz,yy)
+                    item=dict(index=i,pre=float(pre),post=float(post),
+                              linear=float(engine.metrics[-1][0]*engine.metrics[-1][-1]))
+                    if check_full:
+                        item.update(pre_full=float(pre_full),post_full=float(F.cross_entropy(zz.float(),yy)))
+                    audit.append(item)
+            del start,proxy,extra
     seconds=now()-elapsed
     assert i==steps and all(int(opt.state[p]["step"])==steps for p in params)
     if not text:
@@ -87,8 +99,9 @@ def loop(arm,task,text,fit,params,writable,anchor,meta,h,cfg):
 
 
 def run(i,cfg):
-    kind=cfg["settings"][(i-1)%3]
-    order,seed=cfg["pairs"][(i-1)//3]
+    group,j=divmod(i-1,len(cfg["settings"]))
+    kind=cfg["settings"][j]
+    order,seed=cfg["pairs"][group]
     text=kind=="language"
     config=read(root/"transfer_pilot_v130/lock.json")
     config.update(order=order,seed=seed)
