@@ -1,0 +1,43 @@
+{
+  "split": "development",
+  "pairs": 9,
+  "primary": "memory",
+  "tests": {
+    "cos_positive": true,
+    "cos_vs_proxy": false,
+    "cos_vs_static": false,
+    "cos_vs_shuffled": true,
+    "old_within": true,
+    "old_within_vs_proxy": true,
+    "old_within_vs_split": true,
+    "old": true,
+    "new_mean": true,
+    "new_worst": false,
+    "new_within_mean": true,
+    "new_within_worst": false,
+    "new_cross_mean": true,
+    "new_cross_worst": false,
+    "old_vs_maximin": true,
+    "new_vs_maximin": false,
+    "check_within_lost_vs_combined": false,
+    "check_cross_lost_vs_combined": false,
+    "average_vs_fixed": false,
+    "average_vs_maximin": false,
+    "average_vs_split": true,
+    "average_vs_proxy": true,
+    "average_vs_combined": true
+  },
+  "failures": [
+    "cos_vs_proxy",
+    "cos_vs_static",
+    "new_worst",
+    "new_within_worst",
+    "new_cross_worst",
+    "new_vs_maximin",
+    "check_within_lost_vs_combined",
+    "check_cross_lost_vs_combined",
+    "average_vs_fixed",
+    "average_vs_maximin"
+  ],
+  "passed": false
+}
