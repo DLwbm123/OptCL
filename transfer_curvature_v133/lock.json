@@ -1,0 +1,59 @@
+{
+  "frozen": true,
+  "split": "development",
+  "tasks": 2,
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "pairs": [
+    [
+      4801,
+      364101
+    ],
+    [
+      4802,
+      364102
+    ]
+  ],
+  "rank": 4,
+  "window": 8,
+  "radii": [
+    0.002,
+    0.02
+  ],
+  "probes": [
+    "block0",
+    "block1",
+    "block2",
+    "block3",
+    "mean",
+    "recent",
+    "radial"
+  ],
+  "arms": [
+    "fixed",
+    "diagonal",
+    "lowrank",
+    "static",
+    "dynamic",
+    "guard",
+    "full",
+    "local"
+  ],
+  "worlds": [
+    "rank2",
+    "tail",
+    "shift"
+  ],
+  "world_count": 64,
+  "synthetic_seed": 133012,
+  "loss_eps": 0.000001,
+  "minimum": 18,
+  "ba": 0.65,
+  "margin": 0.05,
+  "per_model": 0.55,
+  "guard_margin": 0.05,
+  "guard_cost": 0.1
+}
