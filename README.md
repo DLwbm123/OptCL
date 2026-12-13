@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v148 等距离旋转重分配**　[动机与约束推导](paper_evidence/rotation/README.md) · [五组配对结果](transfer_balance_v148/report_zh.md)。在九条两任务开发流的两个独立切点各校正一次，五步后旧分 +0.03、新分 +0.07，终点为 −0.40、−0.02 个百分点。风险面板的改善没有稳定迁移到独立样本，停止这一候选的全程扩跑。
+
 **历史旋转、动量和累计漂移**　[七轮机制实验](paper_evidence/dynamics_zh.md) · [统一递推](transfer_transport_v144/method_zh.md) · [联合写入](transfer_transport_v144/transport.py) · [单步响应](transfer_impulse_v145/report_zh.md) · [累计撤回](transfer_release_v146/report_zh.md) · [历史方向对照](transfer_history_v147/report_zh.md)。在 v144 的相同梯度序列上，旋转经动量传播后的累计量与即时修正和的范数比中位数为 9.63。实际训练会重算梯度，最终方向仍会变化。v147 的九条配对都减少了沿旧任务方向的参数回退，旧分 +1.82、新分 −0.41 个百分点，未通过跨模型性能标准。
 
 **训练内矩阵旋转**　[周期写回](transfer_online_v138/report_zh.md) · [逐步旋转](transfer_step_v139/report_zh.md) · [同时保护两种分类目标](transfer_joint_v140/report_zh.md)。逐步旋转的一阶约束全部通过，新任务准确率仍会下降。在四条新图像流上，同时保护当前十类和全部已见类后，最差新分降幅从 7.40 缩小到 1.20 个点，平均旧分增益从 +2.25 降至 −0.25 个点，未通过联合要求。
