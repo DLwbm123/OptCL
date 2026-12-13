@@ -1,0 +1,70 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      4821,
+      368101
+    ],
+    [
+      4822,
+      368102
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3
+    ],
+    [
+      6
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "variants": [
+    "base",
+    "online",
+    "trained",
+    "random"
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "epochs": {
+    "vision": 15,
+    "language": 3
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "turns": 6,
+  "plane_seed": 138000,
+  "reserve": 0.1,
+  "angles": [
+    10,
+    5,
+    2.5,
+    1.25,
+    0
+  ],
+  "ce_slack": 0.005,
+  "spectrum_tolerance": 0.0001,
+  "gate": {
+    "old": 1,
+    "cost": 1,
+    "min_wins": 4
+  }
+}
