@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**跨模型补偿**　[五类模型的两任务开发试验](transfer_pilot_v130/report_zh.md)用同一个小型优化问题联合决定保护区回撤量与补偿区方向，不重新拟合图像分类头。仅 ResNet-18 通过初筛。固定回撤量后，补偿使五个实例预测的历史代价下降，但实际旧任务得分也全部下降。本次每例仅一个种子，在第二任务结束时干预一次，未替换下列正式十任务候选。
+
 **CIFAR-100 官方测试集**　[一页四方对照 PDF](paper_evidence/shuffled/comparison.pdf) · [CSV 和标准差](paper_evidence/shuffled/comparison.csv) · [无回放正式报告](cifar100_official_v56/report_zh.md) · [预定检验](cifar100_official_v56/results/shuffled/decisions.md) · [时间、状态和消融](paper_evidence/shuffled/tables.md)
 
 ![四种优化器在不同训练设置和分类头下的结果](paper_evidence/shuffled/comparison.png)
