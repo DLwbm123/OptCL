@@ -2,6 +2,8 @@
 
 [FOGO 修订版](https://arxiv.org/abs/2606.10406v2) · [作者公开实现](https://github.com/CruiseResearchGroup/FOGO/tree/59a769f53c781c7ce5351551b1a4e948f6ca1619) · [原版图像算法](../response_optimizer/algorithm_zh.md) · [固定输出空间下的更新器](../response_control/README.md)
 
+**按类别顺序查看 Adam 的影响**　[三组双种子结果](orders_zh.md)列出全部四种优化器，并将曾提前查看的 4551 与后两个类序分开。[复算程序](paired_orders.py)核对原先披露的 96 个汇总数。原始训练头下的 DER++ 在三个类序中都是 Adam 第一，OptCL 分别落后 2.95、6.70 和 0.52 个百分点。换用共同统计读出，三个类序均为 OptCL 第一。
+
 ## 论文先回答四个问题
 
 1. **只换更新规则，模型能多记住多少，少学多少？** 固定基础模型、输出空间、训练顺序、损失、读出与回放，先看新旧任务完整矩阵。比较 OptCL、FOGO、Muon 与 Adam。候选一旦改用另一个分类器，就额外给所有方法相同分类器并列出原始输出。
