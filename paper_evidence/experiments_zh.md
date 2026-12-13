@@ -1,14 +1,25 @@
 # OptCL 实验清单
 
-[一页四方正式表](shuffled/comparison.pdf) · [不同类序下的 Adam 对照](orders_zh.md) · [同一批旧图能保住多少](retention_zh.md) · [理论与实现](../response_optimizer/algorithm_zh.md)
+[相对 Adam 的六组结果](assessment_zh.md) · [一页四方正式表](shuffled/comparison.pdf) · [不同类序下的 Adam 对照](orders_zh.md) · [同一批旧图能保住多少](retention_zh.md) · [理论与实现](../response_optimizer/algorithm_zh.md) · [二阶统计的局限](moment_limit/README.md)
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 13 日 13:33，正式试验已全部完成。v121 在运行，v124 已锁定等待。v54 仅列独立协议，未计入独立结果。
+截至北京时间 2026 年 12 月 13 日 14:54，清单共 102 条版本记录，含仅列独立协议的 v54。正式试验和本轮开发诊断均已完成。漂移修正、动量投影和增加入口特征记忆的三个假设均触发了各自的停止条件。没有在跑或排队的后续试验。
+
+|研究问题|版本记录数|主要结果|
+|---|---:|---|
+|CIFAR-100 正式对照|3|[无回放](../cifar100_official_v56/report_zh.md)和 [EWC](../cifar100_combinations_v103/report_zh.md) 的两个读出均由 OptCL 领先，DER++ 原始头由 Adam 领先|
+|CIFAR-100 两任务开发|12|[逐类约束](../cifar100_classwise_v32/report_zh.md)提升旧组 5.13 个点，新组低 0.28 个点|
+|十任务更新与分类器|29|[固定比例和临时部署](../cifar100_controls_v69/report_zh.md)需要分开比较，在线求解的独立收益尚未证实|
+|十任务漂移与竞争|16|[逐层改善](../cifar100_fidelity_v96/report_zh.md)和[整网目标改善](../cifar100_tangent_v100/report_zh.md)都可能伴随实际分类退步|
+|图像方法近期机制与效率|9|[压缩与分块](../cifar100_workspace_v118/report_zh.md)通过，漂移、动量及[完整入口特征](../cifar100_information_v128/report_zh.md)未通过性能或诊断要求|
+|PACS 两域|14|[Photo 与 Sketch 双向开发](../pacs_directed_v88/report_zh.md)未达到进入四域主表的要求|
+|跨模型与低秩微调|6|[新意图学习恢复](../transfer_geometry_v126/report_zh.md)，旧意图保持仍弱|
+|最初的受控研究|13|[二维联合回归](../validation_v12/results/summary.md)提高验证通过率，[完整矩阵](../rco_operator_v15/README.md)未超过同信息的曲率对照|
 
 ## 正式测试
 
-三版合计 258 条十任务流，其中包含 18 条冻结表征轨迹。无回放和组合共 1,440,000 次梯度更新。多种读出复用这些模型。首个组合类序曾提前看过一次，随后单独锁定 Adam。
+三版合计 258 条十任务流，包括 240 条实际训练和 18 条冻结表征轨迹，共 1,440,000 次梯度更新。四方主表用其中 96 条，另有消融、诊断和固定类序重复。不同读出复用同一批轨迹。首个组合类序曾提前看过一次，随后单独锁定 Adam。无回放正式实验按要求从 GPU 5 迁至 GPU 0，保留完整轨迹和原计时。[执行记录](../cifar100_official_v56/report_zh.md)
 
 |记录|做了什么或得到什么结果|
 |---|---|
@@ -27,9 +38,10 @@
 |[v112](../cifar100_deploy_v112/report_zh.md)|27 次同时降低两项训练误差，27 次降低统一开发准确率|
 |[v118](../cifar100_workspace_v118/report_zh.md)|可逆写入的训练峰值回到未压缩水平|
 |[v120](../cifar100_drift_check_v120/report_zh.md)|旧矩测不到本轮旧特征的共同移动|
-|[v121](../cifar100_shift_v121/protocol.md)|运行中，验证当前训练图的共同漂移能否指导实际参数更新。只查看进度|
+|[v121](../cifar100_shift_v121/report_zh.md)|漂移修正后，旧新误差同时下降的 22 次中旧类准确率仍下降 10 次。最终 AP 仅升 0.05 个点|
 |[v122](../cifar100_momentum_v122/report_zh.md)|撤回参数后，旧动量贡献了下一轮同向位移的约三分之一|
-|[v124](../cifar100_state_v124/protocol.md)|方案已锁定，排在漂移实验之后。比较保留、清零、缩放、等距离与投影一阶状态|
+|[v124](../cifar100_state_v124/report_zh.md)|实际投影 Adam 一阶状态，改动量减少，AP 相对原方案低 0.03 个点，原始头低 0.80 个点|
+|[v128](../cifar100_information_v128/report_zh.md)|给出完整旧特征并用新图估计平均移动，旧类准确率变化方向只命中 8/23，逐图改变识别 F1 为 0.057|
 
 ## 跨模型与大模型开发
 

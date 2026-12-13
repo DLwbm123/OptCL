@@ -4,6 +4,8 @@
 
 **阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
 
+**实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
+
 **CIFAR-100 官方测试集**　[一页四方对照 PDF](paper_evidence/shuffled/comparison.pdf) · [CSV 和标准差](paper_evidence/shuffled/comparison.csv) · [无回放正式报告](cifar100_official_v56/report_zh.md) · [预定检验](cifar100_official_v56/results/shuffled/decisions.md) · [时间、状态和消融](paper_evidence/shuffled/tables.md)
 
 ![四种优化器在不同训练设置和分类头下的结果](paper_evidence/shuffled/comparison.png)
@@ -12,7 +14,9 @@
 
 **CIFAR-100 正式组合表**　[Adam、Muon、FOGO、OptCL 四方结果](cifar100_combinations_v103/report_zh.md) · [共同统计读出](cifar100_combinations_v103/results/within.pdf) · [原始训练头](cifar100_combinations_v103/results/raw.pdf)。三个新类序、每序两个种子。EWC 下 OptCL 两种读出的最终准确率都最高。DER++ 使用共同读出时 OptCL 为 58.12%，使用原始训练头时 Adam 为 56.30%、FOGO 为 54.91%、OptCL 为 52.91%、Muon 为 52.85%。低遗忘不能单独证明旧类最终更强。
 
-**后续实验路线**　[与 FOGO 逐项对应的实验问题、消融与效率口径](paper_evidence/README.md)。早期版本的 PACS 组合表在修订版为表 4。原代码与论文附录有几处设置差异，均按各自实际运行协议说明。
+**旧图保持**　在双方首次学完时都答对的旧图里，OptCL 采用共同读出时，无回放的每个新类序在最后至少比 Adam 多答对 1,451 张，比 FOGO 多答对 217 张。这是从 9,000 张旧图的[分组计数推导的下界](paper_evidence/retention_zh.md)。原始头和 DER++ 尚无这个保证。各设置下首次学完的平均准确率都低于同读出的 Adam。
+
+**与 FOGO 的关系**　[逐项对应的实验问题、消融与效率口径](paper_evidence/README.md)。早期版本的 PACS 组合表在修订版为表 4。原代码与论文附录有几处设置差异，均按各自实际运行协议说明。
 
 正式评价固定使用 CIFAR-100 原始训练集 50,000 张、官方测试集 10,000 张。12 个新排列作为主要配对，固定排列的 6 次重复单列。共同读出和原始头必须同时比较。这里的 FOGO 是同训练流的预训练适配，与原论文从头训练、带回放的实验有明确的[协议差异](response_optimizer/position_zh.md)。
 
@@ -23,7 +27,10 @@
 - **能否适配固定词表**　[统一接口与接入示例](response_control/README.md) · [量化误差、累计响应和上界](response_control/theory_zh.md) · [ResNet-18 与 Qwen2.5-1.5B 的开发协议](transfer_study_v104/protocol.md)。这项检验使用独立候选，不能把图像主线的正式结果直接归给这一版本。
 - **固定秩如何影响写回**　[两个误差的共同折衷与低秩代价](response_control/maps_zh.md) · [同一模型中的配对检验](transfer_study_v106/protocol.md)。比较直接在固定秩下求解、事后截断、等权及移除输入信息。
 - **逐步保护是否足够**　[历史梯度](transfer_study_v104/report_zh.md)、[固定秩代价](transfer_study_v106/report_zh.md)和[双侧投影](transfer_study_v108/report_zh.md)均未通过两个模型的联合开发要求。仅在 Qwen2.5-1.5B 上预测意图代号，不代表开放生成能力。
-- **存储与准确率**　[临时权重可逆写入的开发筛查](cifar100_storage_v110/report_zh.md)把恢复备份从 42.65 MiB 降到 1.93 MiB，训练峰值显存上升。正式表仍按原始实现的实测成本。
+- **可逆写入**　[开发筛查](cifar100_storage_v110/report_zh.md)和[六个新类序的复核](cifar100_storage_confirmation_v111/report_zh.md)将临时部署的备份从 42.65 MiB 降到 1.93 MiB。计入共同读出，额外状态从 48.14 降至 7.42 MiB。[分块计算](cifar100_workspace_v118/report_zh.md)将训练峰值从整向量压缩的 1,412.23 MiB 降至 767.09 MiB，约等于未压缩版。正式表仍列原实现的实测成本。
+- **漂移与分类**　[旧组误差估计](cifar100_deploy_v112/report_zh.md)漏掉了[共同移动](cifar100_drift_check_v120/report_zh.md)。[修正后再训练](cifar100_shift_v121/report_zh.md)的 AP 只提高 0.05 个点。[精确反例](paper_evidence/moment_limit/README.md)给出二阶统计相同、分类效果相反的两个历史。[完整入口特征诊断](cifar100_information_v128/report_zh.md)也只猜对 8/23 次旧类准确率变化的方向，停止这条记忆扩充路线。
+- **参数撤回后的动量**　[测量旧动量](cifar100_momentum_v122/report_zh.md)后，在十任务上[实际投影 Adam 一阶状态](cifar100_state_v124/report_zh.md)。相对保留动量，共同读出 AP 低 0.03 个点，原始头低 0.80 个点，未通过开发要求。
+- **低秩微调**　[逐例保护](transfer_study_v114/report_zh.md)和[限制每步更新](transfer_study_v116/report_zh.md)均未通过跨模型要求。[拆分 LoRA 输出限制](transfer_geometry_v126/report_zh.md)恢复了新意图学习，旧九组最终只有 0.58%，低于 AdamW 的 0.96%。仍缺少通用于图像和语言的证据。
 
 ## 十任务类增量研究
 
