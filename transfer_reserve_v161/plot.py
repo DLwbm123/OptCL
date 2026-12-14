@@ -7,6 +7,7 @@ g=runpy.run_path(str(Path.cwd().parent/"transfer_competition_v160"/"plot.py"))
 read,plt,t=g["read"],g["plt"],g["t"]
 main=g["main"]
 name=g["cfg"]["version"]
+fmt=runpy.run_path(str(Path(__file__).with_name("tables.py")))["fmt"]
 
 
 def comparisons():
@@ -39,7 +40,7 @@ def comparisons():
                 ax.plot([l,u],[i,i],color=color,lw=2)
                 ax.plot([l,u],[i,i],"|",ms=6,color=color)
                 ax.plot(x,i,"o",ms=7,mec="white",color=color)
-                ax.text(.993,i,f"{x:+.2f}",ha="right",va="center",transform=ax.get_yaxis_transform(),
+                ax.text(.993,i,fmt(x,True).replace("−","-"),ha="right",va="center",transform=ax.get_yaxis_transform(),
                         fontsize=10,color=color,fontfamily="DejaVu Sans",weight="bold" if not i else "normal")
     fig.text(.047,.091,t("普通训练在图像为 Adam，在语言为 AdamW。各列区间独立缩放。三项均为越高越好。",
         "The base is Adam for vision and AdamW for language. Each panel has a separate scale. Higher is better."),color=g["muted"])

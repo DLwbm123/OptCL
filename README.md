@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v161b 固定步数的路径改向**　[结果与分析](transfer_path_v161b/report_zh.md) · [完整表](transfer_path_v161b/results/tables.md)。四批放宽 gate 均通过。相对同流 v160e，主方案视觉旧分 +0.78、新分 −0.16 点。把 F 上的分差与 Adam 对齐的对照旧分 +0.71、新分 +0.28 点，单独在新类序复核。
+
 **v161 保留旧方向的局部收益**　[结果与分析](transfer_reserve_v161/report_zh.md) · [完整表](transfer_reserve_v161/results/tables.md)。四批放宽 gate 通过。在 v160e 的 12 组视觉开发类序上，新分与 Adam 的差从 4.09 缩到 1.33 点，少遗忘的收益却从 13.55 降到 7.04 点。24 条中 15 条没有通过原步长验收。
 
 **v160e 重算矩阵旋转方向的独立复核**　[结果与机制](transfer_repeat_v160e/report_zh.md) · [逐模型完整表](transfer_repeat_v160e/results/tables.md) · [与 Adam 的差值](transfer_repeat_v160e/results/paired_base.png) · [与 FOGO 的差值](transfer_repeat_v160e/results/paired.png)。四批放宽 gate 通过。新类序上的两任务视觉均分 73.99%，相对 Adam +4.73 点，少遗忘 13.55 点，新分低 4.09 点。相对 FOGO 均分高 4.07 点，新分高 4.44 点，遗忘差 −0.55 点的区间含零。对 FOGO 的均分优势集中在 DeiT，Qwen 的旧分仍低。
