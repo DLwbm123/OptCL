@@ -149,7 +149,7 @@ def audit(t,weights,old,new,parts):
     return report
 
 
-def run(i,cfg):
+def run(i,cfg,selector=choose):
     torch.cuda.reset_peak_memory_stats()
     start=now()
     t=source["Task"](i,reference(cfg,i))
@@ -189,7 +189,7 @@ def run(i,cfg):
     old_bytes=plan["memory"]["bytes"]
     del mem,ref,ingredients,plan,t.response
     search=now()
-    stamps=choose(t,sketch,fixed,parts[0],old,new,cfg)
+    stamps=selector(t,sketch,fixed,parts[0],old,new,cfg)
     del sketch
     versions={k:p._version for k,p in fixed.items()}
     sealed=now()

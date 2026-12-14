@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v160c 一致性限幅和反复求解**　[36 条同流诊断](transfer_stable_v160c/report_zh.md)中，主方案四批均通过放宽 gate，相对 v160 的视觉新分 +0.65、旧分 +0.05 点。保持原幅度并反复重算的对照让对 FOGO 的遗忘差降至 1.65 点，同时新分仍高 2.42 点。这一发现需要新类序检验。
+
 **v160b 新类序复核**　[36 条主线与 24 条视觉 FOGO](transfer_replication_v160b/report_zh.md)再次通过四批放宽 gate。相对 v159d，视觉旧分 +3.31、新分 −1.90，均分 +0.70 点。与 FOGO 的遗忘差从 10.30 缩至 6.99 点，新分仍高 5.14 点。均分高 1.04 点，配对区间含零。
 
 **v160 保护旧类与新类的竞争边界**　[结果和消融](transfer_competition_v160/report_zh.md) · [矩阵旋转与类响应](transfer_competition_v160/method_zh.md) · [复算](transfer_competition_v160/reproduce_zh.md)。36 条开发轨迹的放宽 gate 4/4 通过。两个视觉模型等权后，旧分相对 v159d +4.41、新分 −0.82、均分 +1.80 点。相对 FOGO 的遗忘差距从 10.67 缩至 6.26 点，仍有 8.03 点新分优势。去掉教师后，旧类压缩统计在多数视觉轨迹上预测错了风险变化方向。
