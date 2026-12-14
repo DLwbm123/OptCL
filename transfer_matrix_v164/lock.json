@@ -1,0 +1,70 @@
+{
+  "frozen": true,
+  "split": "development",
+  "dataset": "cifar100",
+  "pairs": [
+    [
+      5361,
+      422101
+    ],
+    [
+      5362,
+      422102
+    ],
+    [
+      5363,
+      422103
+    ]
+  ],
+  "steps": [
+    540,
+    495
+  ],
+  "epochs": 15,
+  "batch": 128,
+  "clip": 1,
+  "rate": 0.1,
+  "rank": 8,
+  "nu": 0.35,
+  "gamma": 1,
+  "nodes": 8,
+  "probe_batches": 6,
+  "relative_delta": 0.0005,
+  "eps_curv": 0.000001,
+  "arms": [
+    "plain",
+    "original",
+    "reset",
+    "turn",
+    "radius",
+    "fine",
+    "joint"
+  ],
+  "external": [],
+  "gate": {
+    "old": 0.5,
+    "new": -1,
+    "avg": 0,
+    "win": 2
+  },
+  "bounds": {
+    "seconds": 21600,
+    "stop_bytes": 4000000000,
+    "records": 100000000,
+    "limit": 50000000000
+  },
+  "check_steps": [
+    1,
+    25,
+    150,
+    495
+  ],
+  "microbatch": 8,
+  "extra_nodes": 16,
+  "study": "Separate boundary gradient, observation and spectral precision",
+  "primary": "turn",
+  "reference": "plain",
+  "speed": "graph",
+  "fixed_first": "seven",
+  "parent": "transfer_matrix_v163"
+}
