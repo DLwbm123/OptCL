@@ -241,7 +241,7 @@ def vision_pairing():
 
 def run():
     omit,intervals,counts,lang=[],[],[],[]
-    for folder in (C,):
+    for folder in (C,E):
         o,x=sensitivity(folder)
         r,a=language(folder)
         omit.extend(o)
@@ -253,7 +253,7 @@ def run():
     write("intent_counts",counts)
     write("intent_errors",lang)
     checks,summary=[],[]
-    for folder in (D,):
+    for folder in (D,E):
         individual,summary_rows=constraints(folder)
         checks.extend(individual)
         summary.extend(summary_rows)

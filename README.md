@@ -6,6 +6,8 @@
 
 **实验进展**　[v161 系列结论与稳定性、可塑性权衡](paper_evidence/v161_zh.md) · [按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v161e 逆序共同下降的独立复核**　[结果与分析](transfer_recheck_v161e/report_zh.md) · [完整表](transfer_recheck_v161e/results/tables.md)。同流 v160e 之上，视觉旧分 +0.93、新分 +0.71、均分 +0.82 点。比 Adam 少遗忘 11.91 点，新分还差 2.27 点。均分比 FOGO 高 4.58 点，遗忘差区间跨零。
+
 **v161d 从末步到首步改向**　[结果与分析](transfer_backward_v161d/report_zh.md) · [完整表](transfer_backward_v161d/results/tables.md)。在原探索组上，主方案相对 v160e 旧分 −0.34、新分 +1.64 点，保留对 Adam 抗遗忘收益的 97.5%。逆序共同下降对照的两项均值分别提高 0.42、0.93 点。
 
 **v161c 新类序复核**　[结果与分析](transfer_confirm_v161c/report_zh.md) · [完整表](transfer_confirm_v161c/results/tables.md)。冻结相对分差方案后，视觉旧分 67.98%、新分 81.87%、均分 74.93%。相比 v160e 旧、新分别高 0.93、0.38 点，9/12 组同升。比 Adam 少遗忘 16.03 点、新分仍低 3.51 点。

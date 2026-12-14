@@ -26,7 +26,8 @@ def run():
              ("transfer_path_v161b","exploratory_control","relative"),
              ("transfer_confirm_v161c","replication","relative"),
              ("transfer_backward_v161d","exploration","budget"),
-             ("transfer_backward_v161d","exploratory_control","back")]
+             ("transfer_backward_v161d","exploratory_control","back"),
+             ("transfer_recheck_v161e","replication","back")]
     summary=[]
     sens=[]
     groups={}

@@ -1,0 +1,279 @@
+{
+  "frozen": true,
+  "split": "development",
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "pairs": [
+    [
+      5301,
+      416101
+    ],
+    [
+      5302,
+      416102
+    ],
+    [
+      5303,
+      416103
+    ],
+    [
+      5311,
+      417101
+    ],
+    [
+      5312,
+      417102
+    ],
+    [
+      5313,
+      417103
+    ],
+    [
+      5321,
+      418101
+    ],
+    [
+      5322,
+      418102
+    ],
+    [
+      5323,
+      418103
+    ],
+    [
+      5331,
+      419101
+    ],
+    [
+      5332,
+      419102
+    ],
+    [
+      5333,
+      419103
+    ]
+  ],
+  "lanes": [
+    [
+      3,
+      1,
+      2,
+      15,
+      13,
+      14,
+      27,
+      25,
+      26
+    ],
+    [
+      6,
+      4,
+      5,
+      18,
+      16,
+      17,
+      30,
+      28,
+      29
+    ],
+    [
+      9,
+      7,
+      8,
+      21,
+      19,
+      20,
+      33,
+      31,
+      32
+    ],
+    [
+      12,
+      10,
+      11,
+      24,
+      22,
+      23,
+      36,
+      34,
+      35
+    ]
+  ],
+  "cohorts": {
+    "first": [
+      5301,
+      5302,
+      5303
+    ],
+    "repeat": [
+      5311,
+      5312,
+      5313
+    ],
+    "third": [
+      5321,
+      5322,
+      5323
+    ],
+    "fourth": [
+      5331,
+      5332,
+      5333
+    ]
+  },
+  "reuse": "transfer_confirm_v159d",
+  "reference": "transfer_recheck_v161e/references",
+  "gate": {
+    "primary": "back",
+    "eps": 1e-8,
+    "positive_models": 2,
+    "positive_orders": 2,
+    "negative_tail_report_only": true,
+    "reference": "plain",
+    "second_reference": "base",
+    "controls": [
+      "plain",
+      "two",
+      "relative",
+      "last",
+      "budget",
+      "last_free",
+      "fixed"
+    ]
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 21600,
+    "baseline_bytes": null,
+    "baseline_from": "results/start.json"
+  },
+  "block": 16,
+  "angles": [
+    10,
+    5,
+    2.5
+  ],
+  "axes": 2,
+  "rank": 1,
+  "power": 6,
+  "delta_ce": 0.01,
+  "allow_miss": 1,
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "seed_offset": 199165,
+  "draws": 20000,
+  "goals": {
+    "plain": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "two": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "relative": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside",
+      "probe_in",
+      "probe_out"
+    ],
+    "last": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside",
+      "probe_in",
+      "probe_out"
+    ],
+    "back": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside",
+      "probe_in",
+      "probe_out"
+    ],
+    "last_free": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside",
+      "probe_in",
+      "probe_out"
+    ],
+    "fixed": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside",
+      "probe_in",
+      "probe_out"
+    ],
+    "budget": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside",
+      "probe_in",
+      "probe_out"
+    ]
+  },
+  "match_saved": false,
+  "external": [
+    "fogo"
+  ],
+  "version": "v161e",
+  "match": null,
+  "cap_degrees": 10,
+  "max_updates": 3,
+  "updates": {
+    "two": 2
+  },
+  "plans": {
+    "plain": "reference",
+    "two": "reference",
+    "relative": "fit",
+    "last": "last",
+    "back": "joint",
+    "last_free": "last_free",
+    "fixed": "fixed",
+    "budget": "budget"
+  },
+  "fit_groups": 1,
+  "block_modes": {
+    "two": "plain"
+  },
+  "shuffle": 43921,
+  "tilts": [
+    30,
+    15,
+    7.5,
+    3.75
+  ],
+  "labels": {
+    "relative": "v161c 相对分差",
+    "last": "单独末步",
+    "back": "逆序逐步共同下降",
+    "last_free": "末步受约束求解",
+    "fixed": "逆序零下限",
+    "budget": "v161d 余量分配"
+  },
+  "blend": [
+    1,
+    0.5,
+    0.25
+  ],
+  "slack_tolerance": 0.000001,
+  "gap_tolerance": 0.00002
+}
