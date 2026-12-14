@@ -19,7 +19,7 @@ J=study["J"]
 panel=study["panel"]
 
 
-def choose(t,sketch,fixed,ids,old,new,cfg):
+def choose(t,sketch,fixed,ids,old,new,cfg,policy=None):
     start=fixed[J]
     entry=t.anchor[t.mask]
     d0=start-entry
@@ -51,8 +51,10 @@ def choose(t,sketch,fixed,ids,old,new,cfg):
     for name,terms in cfg["goals"].items():
         original=name in ("plain","bridge")
         mode="plain" if original else name
+        mode=cfg.get("block_modes",{}).get(name,mode)
         total=0.
         limit=1 if name in ("bridge","one") else cfg["max_updates"]
+        limit=min(limit,cfg.get("updates",{}).get(name,limit))
         history=[]
         incumbent=start
         last=baseline
@@ -68,6 +70,8 @@ def choose(t,sketch,fixed,ids,old,new,cfg):
                 space,terms_at,sub=initial,costs,parts
             k,proof,stats=solve(terms_at,sub,terms,space.counts,mode,
                                 cfg["shuffle"]+t.seed,orbit.common)
+            if policy is not None:
+                k,proof,stats=policy(name,step,k,proof,stats,terms_at)
             record=dict(proof=proof,block=stats,trials=[])
             history.append(record)
             moved=False

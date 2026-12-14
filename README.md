@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v160e 重算矩阵旋转方向的独立复核**　[结果与机制](transfer_repeat_v160e/report_zh.md) · [逐模型完整表](transfer_repeat_v160e/results/tables.md) · [与 Adam 的差值](transfer_repeat_v160e/results/paired_base.png) · [与 FOGO 的差值](transfer_repeat_v160e/results/paired.png)。四批放宽 gate 通过。新类序上的两任务视觉均分 73.99%，相对 Adam +4.73 点，少遗忘 13.55 点，新分低 4.09 点。相对 FOGO 均分高 4.07 点，新分高 4.44 点，遗忘差 −0.55 点的区间含零。对 FOGO 的均分优势集中在 DeiT，Qwen 的旧分仍低。
+
 **v160d 旧教师分解**　[36 条机制诊断](transfer_evidence_v160d/report_zh.md)显示，去掉教师对旧组总概率的保护后，12 组的视觉旧跨组错误全部增加，平均多 5.27 点。把这一信号移到已经拟合过的当前样本，旧分 +0.24、新分 −0.17 点，均未稳定改善。
 
 **v160c 一致性限幅和反复求解**　[36 条同流诊断](transfer_stable_v160c/report_zh.md)中，主方案四批均通过放宽 gate，相对 v160 的视觉新分 +0.65、旧分 +0.05 点。保持原幅度并反复重算的对照让对 FOGO 的遗忘差降至 1.65 点，同时新分仍高 2.42 点。这一发现需要新类序检验。
