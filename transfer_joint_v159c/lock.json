@@ -1,0 +1,223 @@
+{
+  "frozen": true,
+  "split": "development",
+  "pairs": [
+    [
+      5121,
+      398101
+    ],
+    [
+      5122,
+      398102
+    ],
+    [
+      5123,
+      398103
+    ],
+    [
+      5131,
+      399101
+    ],
+    [
+      5132,
+      399102
+    ],
+    [
+      5133,
+      399103
+    ]
+  ],
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "lanes": [
+    [
+      3,
+      1,
+      12,
+      10,
+      14
+    ],
+    [
+      6,
+      4,
+      15,
+      13,
+      17
+    ],
+    [
+      9,
+      7,
+      18,
+      16
+    ],
+    [
+      2,
+      5,
+      8,
+      11
+    ]
+  ],
+  "hold_per_class": {
+    "vision": 30,
+    "language": 16
+  },
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "cut": {
+    "vision": 495,
+    "language": 90
+  },
+  "lags": [],
+  "arms": [
+    "base",
+    "fixed",
+    "maximin",
+    "residual",
+    "pool",
+    "consensus",
+    "worst",
+    "free",
+    "local",
+    "exchange",
+    "repair",
+    "integer_exchange",
+    "integer_repair",
+    "predicted",
+    "boundary",
+    "cross_entropy",
+    "net",
+    "protected",
+    "coupled",
+    "guard_coupled",
+    "guard_ce",
+    "joint_net",
+    "joint_ce",
+    "joint_independent",
+    "joint"
+  ],
+  "angle": 10,
+  "rank": 1,
+  "power": 6,
+  "seed_offset": 198765,
+  "rounds": 48,
+  "dual_tolerance": 1e-7,
+  "gate": {
+    "primary": "joint",
+    "eps": 1e-8,
+    "positive_models": 2,
+    "positive_orders": 2,
+    "negative_tail_report_only": true,
+    "reference": "integer_repair",
+    "second_reference": "pool",
+    "controls": [
+      "predicted",
+      "boundary",
+      "cross_entropy",
+      "net",
+      "protected",
+      "coupled",
+      "guard_coupled",
+      "guard_ce",
+      "joint_net",
+      "joint_ce",
+      "joint_independent"
+    ]
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 10800
+  },
+  "cohorts": {
+    "first": [
+      5121,
+      5122,
+      5123
+    ],
+    "repeat": [
+      5131,
+      5132,
+      5133
+    ]
+  },
+  "permutation_offset": 751153,
+  "solver": {
+    "tol": 1e-9,
+    "vertex_tol": 1e-8,
+    "enumerate_at_most": 10,
+    "teacher_retention": 1,
+    "repair_retention": 1,
+    "refine": {
+      "integer_exchange": "exchange",
+      "integer_repair": "repair"
+    },
+    "neighborhoods": [
+      128,
+      512
+    ],
+    "refine_tolerance": 0.0005,
+    "nodes": 256,
+    "solve_limit_s": 1.5
+  },
+  "source_arms": 13,
+  "boundary": {
+    "radii": [
+      0.5,
+      0.25
+    ],
+    "fixed_text_a": true,
+    "ranking": [
+      "risk",
+      "lost",
+      "negative_correct",
+      "negative_objective"
+    ],
+    "keep_T": 1,
+    "keep_C": 1,
+    "initial_correct_only": false,
+    "trust_metric": "parameter_l2",
+    "terms": [
+      "boundary",
+      "cross_entropy",
+      "net",
+      "coupled",
+      "joint_net",
+      "joint_ce",
+      "joint_independent",
+      "joint"
+    ],
+    "old_guard": "A_teacher_ce_nonincrease_at_H",
+    "gradients": [
+      "boundary",
+      "cross_entropy",
+      "net",
+      "coupled",
+      "independent",
+      "teacher_ce"
+    ],
+    "screen": {
+      "net": "protected",
+      "coupled": "guard_coupled",
+      "cross_entropy": "guard_ce"
+    },
+    "joint": {
+      "joint_net": "net",
+      "joint_ce": "cross_entropy",
+      "joint_independent": "independent",
+      "joint": "coupled"
+    }
+  },
+  "signed": true,
+  "smoothing": {
+    "donors": "A_H_minus_W",
+    "amplitude": "uniform_symmetric",
+    "training": "exclude_self",
+    "validation": "all_A",
+    "center": "H",
+    "scale": "max_abs_change_per_plane_sum"
+  }
+}

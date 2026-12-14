@@ -38,7 +38,17 @@ def run(root=Path(__file__).resolve().parent):
                 for k in ("tight","credit","net"):
                     outrow[p+"_"+k]=delta(p+"_"+k)
                 outrow[p+"_net_better"]=outrow[p+"_net"]< -eps
-            assert outrow["risk_net"]<=eps
+            if main=="net":
+                assert outrow["risk_net"]<=eps
+            else:
+                assert main in cfg["boundary"]["joint"]
+                data=json.loads((out/f"pair-{int(i):02d}.json").read_text())
+                selected=data["plan"]["finite"]
+                winner=selected["selected"][main]["stats"]
+                for term in (main,"teacher_ce"):
+                    change=winner[term]-selected["parent"][term]
+                    assert change<=eps
+                    outrow["risk_"+term]=change*(1. if term=="teacher_ce" else 100.)
         else:
             assert outrow["risk_boundary"]<=eps
         assert outrow["risk_lost"]<=eps

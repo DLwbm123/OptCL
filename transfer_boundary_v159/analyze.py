@@ -22,6 +22,8 @@ acc=("old","new","avg","old_cross","old_within","new_within","new_cross","new_vs
      "risk","risk_lost","risk_won","check_cross","risk_cross","old_ce","new_ce","old_linear",
      "teacher_gain","recovery_gain","new_gain","norm","native")
 signed=cfg.get("signed",False)
+screened={v:k for k,v in cfg["boundary"].get("screen",{"net":"protected"}).items()}
+joint=cfg["boundary"].get("joint",{})
 risks=("within_only","cross_only","boundary")+(("tight","credit","net") if signed else ())
 bounds=tuple(k+"_"+metric for k in panels for metric in risks)
 fields=acc+bounds
@@ -127,9 +129,9 @@ def individual():
                         if arm!="predicted":
                             center=m["parent"]
                             assert stat["lost"]<=center["lost"] and stat["correct"]>=center["correct"]
-                            term="net" if arm=="protected" else arm
+                            term=screened.get(arm,arm)
                             assert stat[term]<=center[term]
-                            if arm=="protected":
+                            if arm in screened or arm in joint:
                                 assert stat["teacher_ce"]<=center["teacher_ce"]
                     else:
                         stat=m["parent" if arm==parent else "pool"]
