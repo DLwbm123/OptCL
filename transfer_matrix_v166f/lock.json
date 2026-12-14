@@ -1,0 +1,261 @@
+{
+  "frozen": true,
+  "split": "development",
+  "dataset": "cifar100",
+  "pairs": [
+    [
+      5401,
+      426101
+    ],
+    [
+      5402,
+      426102
+    ],
+    [
+      5403,
+      426103
+    ],
+    [
+      5404,
+      426104
+    ],
+    [
+      5405,
+      426105
+    ],
+    [
+      5406,
+      426106
+    ],
+    [
+      5407,
+      426107
+    ],
+    [
+      5408,
+      426108
+    ],
+    [
+      5409,
+      426109
+    ],
+    [
+      5410,
+      426110
+    ],
+    [
+      5411,
+      426111
+    ],
+    [
+      5412,
+      426112
+    ],
+    [
+      5413,
+      426113
+    ],
+    [
+      5414,
+      426114
+    ],
+    [
+      5415,
+      426115
+    ],
+    [
+      5416,
+      426116
+    ],
+    [
+      5417,
+      426117
+    ],
+    [
+      5418,
+      426118
+    ],
+    [
+      5419,
+      426119
+    ],
+    [
+      5420,
+      426120
+    ],
+    [
+      5421,
+      426121
+    ],
+    [
+      5422,
+      426122
+    ],
+    [
+      5423,
+      426123
+    ],
+    [
+      5424,
+      426124
+    ]
+  ],
+  "steps": [
+    540,
+    495
+  ],
+  "epochs": 15,
+  "batch": 128,
+  "clip": 1,
+  "rate": 0.1,
+  "rank": 8,
+  "nu": 0.35,
+  "gamma": 1,
+  "nodes": 8,
+  "probe_batches": 6,
+  "relative_delta": 0.0005,
+  "eps_curv": 0.000001,
+  "arms": [
+    "adaptive",
+    "half",
+    "random",
+    "matched",
+    "late",
+    "no_turn"
+  ],
+  "external": [],
+  "gate": {
+    "old": 0.5,
+    "new": -1,
+    "avg": 0,
+    "win": 13
+  },
+  "bounds": {
+    "seconds": 75600,
+    "stop_bytes": 4000000000,
+    "records": 100000000,
+    "limit": 50000000000
+  },
+  "check_steps": [
+    1,
+    25,
+    150,
+    495
+  ],
+  "microbatch": 8,
+  "extra_nodes": 16,
+  "study": "Input-direction concentration and adaptive spectral allocation",
+  "primary": "adaptive",
+  "reference": "joint",
+  "speed": "graph",
+  "fixed_first": "same_interpolation",
+  "parent": "transfer_matrix_v166e",
+  "compare": "transfer_matrix_v166c",
+  "rho": 0.85,
+  "gate_new": {
+    "new": 0.5,
+    "old": -1,
+    "avg": 0,
+    "win": 13
+  },
+  "check_original": false,
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 651209
+  },
+  "origins": [
+    {
+      "degree": 15,
+      "redistribute": true,
+      "continuations": {
+        "adaptive": "adaptive",
+        "half": "half",
+        "random": "random",
+        "matched": "matched",
+        "late": "late",
+        "no_turn": "no_turn"
+      }
+    }
+  ],
+  "controls": [
+    "joint",
+    "spread",
+    "muon"
+  ],
+  "metrics_seed_source": "development",
+  "comparisons": [
+    [
+      "adaptive",
+      "joint"
+    ],
+    [
+      "adaptive",
+      "muon"
+    ],
+    [
+      "adaptive",
+      "spread"
+    ],
+    [
+      "adaptive",
+      "half"
+    ],
+    [
+      "adaptive",
+      "random"
+    ],
+    [
+      "adaptive",
+      "matched"
+    ],
+    [
+      "adaptive",
+      "late"
+    ],
+    [
+      "adaptive",
+      "no_turn"
+    ],
+    [
+      "joint",
+      "muon"
+    ],
+    [
+      "spread",
+      "muon"
+    ],
+    [
+      "half",
+      "muon"
+    ],
+    [
+      "random",
+      "muon"
+    ],
+    [
+      "matched",
+      "muon"
+    ],
+    [
+      "late",
+      "muon"
+    ],
+    [
+      "no_turn",
+      "muon"
+    ]
+  ],
+  "equal_progress": [
+    "adaptive",
+    "half",
+    "random",
+    "matched",
+    "late",
+    "no_turn"
+  ],
+  "no_turn": [
+    "no_turn"
+  ],
+  "omega_seed": 12937,
+  "random_seed": 33343
+}
