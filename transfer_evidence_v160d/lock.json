@@ -1,0 +1,268 @@
+{
+  "frozen": true,
+  "split": "development",
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "pairs": [
+    [
+      5181,
+      404101
+    ],
+    [
+      5182,
+      404102
+    ],
+    [
+      5183,
+      404103
+    ],
+    [
+      5191,
+      405101
+    ],
+    [
+      5192,
+      405102
+    ],
+    [
+      5193,
+      405103
+    ],
+    [
+      5201,
+      406101
+    ],
+    [
+      5202,
+      406102
+    ],
+    [
+      5203,
+      406103
+    ],
+    [
+      5211,
+      407101
+    ],
+    [
+      5212,
+      407102
+    ],
+    [
+      5213,
+      407103
+    ]
+  ],
+  "lanes": [
+    [
+      3,
+      1,
+      2,
+      15,
+      13,
+      14,
+      27,
+      25,
+      26
+    ],
+    [
+      6,
+      4,
+      5,
+      18,
+      16,
+      17,
+      30,
+      28,
+      29
+    ],
+    [
+      9,
+      7,
+      8,
+      21,
+      19,
+      20,
+      33,
+      31,
+      32
+    ],
+    [
+      12,
+      10,
+      11,
+      24,
+      22,
+      23,
+      36,
+      34,
+      35
+    ]
+  ],
+  "cohorts": {
+    "first": [
+      5181,
+      5182,
+      5183
+    ],
+    "repeat": [
+      5191,
+      5192,
+      5193
+    ],
+    "third": [
+      5201,
+      5202,
+      5203
+    ],
+    "fourth": [
+      5211,
+      5212,
+      5213
+    ]
+  },
+  "reuse": "transfer_confirm_v159d",
+  "reference": "transfer_replication_v160b/references",
+  "gate": {
+    "primary": "shift",
+    "eps": 1e-8,
+    "positive_models": 2,
+    "positive_orders": 2,
+    "negative_tail_report_only": true,
+    "reference": "joint_net",
+    "second_reference": "fogo",
+    "controls": [
+      "bridge",
+      "conditional",
+      "mass",
+      "opposite",
+      "teacher_fit",
+      "new_fit",
+      "all_fit"
+    ]
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 21600,
+    "baseline_bytes": null,
+    "baseline_from": "results/start.json"
+  },
+  "block": 16,
+  "angles": [
+    10,
+    5,
+    2.5
+  ],
+  "axes": 2,
+  "rank": 1,
+  "power": 6,
+  "delta_ce": 0.01,
+  "allow_miss": 1,
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "seed_offset": 198765,
+  "draws": 20000,
+  "goals": {
+    "bridge": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "conditional": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "mass": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "shift": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "opposite": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "teacher_fit": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "new_fit": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "all_fit": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ]
+  },
+  "match_saved": false,
+  "external": [
+    "fogo"
+  ],
+  "version": "v160d",
+  "match": "transfer_replication_v160b",
+  "sources": {
+    "bridge": [
+      "A",
+      "A",
+      "A"
+    ],
+    "conditional": [
+      "A",
+      "-",
+      "A"
+    ],
+    "mass": [
+      "-",
+      "A",
+      "A"
+    ],
+    "shift": [
+      "A",
+      "F",
+      "A"
+    ],
+    "opposite": [
+      "F",
+      "A",
+      "A"
+    ],
+    "teacher_fit": [
+      "F",
+      "F",
+      "A"
+    ],
+    "new_fit": [
+      "A",
+      "A",
+      "F"
+    ],
+    "all_fit": [
+      "F",
+      "F",
+      "F"
+    ]
+  }
+}

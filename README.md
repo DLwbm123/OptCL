@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v160d 旧教师分解**　[36 条机制诊断](transfer_evidence_v160d/report_zh.md)显示，去掉教师对旧组总概率的保护后，12 组的视觉旧跨组错误全部增加，平均多 5.27 点。把这一信号移到已经拟合过的当前样本，旧分 +0.24、新分 −0.17 点，均未稳定改善。
+
 **v160c 一致性限幅和反复求解**　[36 条同流诊断](transfer_stable_v160c/report_zh.md)中，主方案四批均通过放宽 gate，相对 v160 的视觉新分 +0.65、旧分 +0.05 点。保持原幅度并反复重算的对照让对 FOGO 的遗忘差降至 1.65 点，同时新分仍高 2.42 点。这一发现需要新类序检验。
 
 **v160b 新类序复核**　[36 条主线与 24 条视觉 FOGO](transfer_replication_v160b/report_zh.md)再次通过四批放宽 gate。相对 v159d，视觉旧分 +3.31、新分 −1.90，均分 +0.70 点。与 FOGO 的遗忘差从 10.30 缩至 6.99 点，新分仍高 5.14 点。均分高 1.04 点，配对区间含零。
