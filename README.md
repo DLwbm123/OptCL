@@ -6,7 +6,7 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
-**v159 直接限制分类边界损伤**　[两批 18 条配对](transfer_boundary_v159/report_zh.md)。相对普通终点，旧完整 +3.46、新完整 −0.11、均分 +1.68 点。相对 v158c，17 条实际调整过角度的流在独立面板与新开发集上都降低了分差损伤，真实新完整仅提高 0.06 点。 [净错误补验](transfer_signed_v159b/report_zh.md)在另 18 条流上也通过放宽 gate，相对同流 v158c 少翻错 0.185 点，也少纠正 0.144 点，旧分低 0.215 点。 [教师联合求解](transfer_joint_v159c/report_zh.md)相对 v158c 旧分 +0.20、新分 +0.03，只有首批同时保住旧分并提高新分。
+**v159 直接限制分类边界损伤**　[原始方案](transfer_boundary_v159/report_zh.md)在四轮 90 条配对中，相对同流 v158c 的旧分 +0.020、新分 +0.062、均分 +0.041 点。随后测试了[净错误上界](transfer_signed_v159b/report_zh.md)与[教师联合求解](transfer_joint_v159c/report_zh.md)。[36 条独立复核](transfer_confirm_v159d/report_zh.md)中，净上界与教师联合求解四批都通过放宽 gate，相对 v158c 旧分 +0.191、新分 −0.120，未复现新旧双增。
 
 **v158 旧教师收益约束下的旋转重分配**　[主实验](transfer_exchange_v158/report_zh.md) · [纠错补验](transfer_recovery_v158b/report_zh.md) · [整数求解与三轮汇总](transfer_integer_v158c/report_zh.md)。原方案 54 条都保持教师预测收益，均分相对普通训练提高 1.15 点，相对逐平面保护仅多 0.006 点。扩大离散求解范围的双约束方案在最后 18 条上相对直接平均旧分 +0.46、新分 +0.20、D 跨组 +0.17 点。相对普通训练新分仍低 0.14 点。
 

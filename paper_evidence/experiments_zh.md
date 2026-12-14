@@ -4,7 +4,7 @@
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 14 日 09:52，清单共 132 条版本记录，含仅列独立协议的 v54。[v151 至 v154 的累计旋转研究](boundary_zh.md)、[v155 的旧判别方向](../transfer_memory_v155/report_zh.md)、[v156 的按需纠偏](../transfer_residual_v156/report_zh.md)、[v157 的迁移验证](../transfer_consensus_v157/report_zh.md)及其[等幅复核](../transfer_matched_v157b/report_zh.md)、[v158 的旧教师约束](../transfer_exchange_v158/report_zh.md)及其[纠错补验](../transfer_recovery_v158b/report_zh.md)和[整数求解核查](../transfer_integer_v158c/report_zh.md)，以及 [v159 的直接边界约束](../transfer_boundary_v159/report_zh.md)及其[净错误补验](../transfer_signed_v159b/report_zh.md)和[联合求解](../transfer_joint_v159c/report_zh.md)共覆盖六十组类序与种子，均为开发实验。
+截至北京时间 2026 年 12 月 14 日 10:11，清单共 132 条版本记录，含仅列独立协议的 v54。[v151 至 v154 的累计旋转研究](boundary_zh.md)、[v155 的旧判别方向](../transfer_memory_v155/report_zh.md)、[v156 的按需纠偏](../transfer_residual_v156/report_zh.md)、[v157 的迁移验证](../transfer_consensus_v157/report_zh.md)及其[等幅复核](../transfer_matched_v157b/report_zh.md)、[v158 的旧教师约束](../transfer_exchange_v158/report_zh.md)及其[纠错补验](../transfer_recovery_v158b/report_zh.md)和[整数求解核查](../transfer_integer_v158c/report_zh.md)，以及 [v159 的直接边界约束](../transfer_boundary_v159/report_zh.md)及其[净错误补验](../transfer_signed_v159b/report_zh.md)、[联合求解](../transfer_joint_v159c/report_zh.md)和[独立复核](../transfer_confirm_v159d/report_zh.md)共覆盖七十二组类序与种子，均为开发实验。
 
 |研究问题|版本记录数|主要结果|
 |---|---:|---|
@@ -84,7 +84,7 @@
 |[v156](../transfer_residual_v156/report_zh.md)|只纠正预测受损的分量，旧分 +3.84、新分 −0.06、均分 +1.89。宽松探索判据通过，记忆和双边界保护的独立作用仍不明确|
 |[v157](../transfer_consensus_v157/report_zh.md)|新样本互评校准的两批均分 +1.57、+1.37。另做[独立等幅复核](../transfer_matched_v157b/report_zh.md)，逐平面取低值可改善新跨组，旧完整收益有代价|
 |[v158](../transfer_exchange_v158/report_zh.md)|全网旧教师收益约束满足 18/18，均分相对普通训练 +1.46 点。相对直接平均，少纠错超过少翻错，D 新跨组 −0.17 点。[独立纠错补验](../transfer_recovery_v158b/report_zh.md)纠正率与翻错率同时增加。[整数核查](../transfer_integer_v158c/report_zh.md)的双约束方案相对直接平均提高 0.33 点，原方案跨三轮相对逐平面保护仅多 0.006 点|
-|[v159](../transfer_boundary_v159/report_zh.md)|分差损伤上界在 17 条发生调整的流上均迁移到独立样本。相对原双约束方案，旧完整 −0.03、新完整 +0.06，两批探索 gate 通过，真实取舍尚未重复。[净错误补验](../transfer_signed_v159b/report_zh.md)相对 v158c 旧分 −0.215、新分 +0.041，事后检查教师只留下 6 条改动。[联合求解](../transfer_joint_v159c/report_zh.md)主方案旧分 +0.204、新分 +0.030，净上界对照在两批均同向|
+|[v159](../transfer_boundary_v159/report_zh.md)|直接约束两条分类分差的方案在四轮 90 条配对上相对 v158c 旧分 +0.020、新分 +0.062、均分 +0.041。[净错误上界](../transfer_signed_v159b/report_zh.md)与[教师联合求解](../transfer_joint_v159c/report_zh.md)的探索性信号在[36 条独立复核](../transfer_confirm_v159d/report_zh.md)中未重复，放宽 gate 4/4 通过，相对 v158c 旧分 +0.191、新分 −0.120|
 
 ## PACS 两域开发和确认
 

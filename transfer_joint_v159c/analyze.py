@@ -5,7 +5,7 @@ import runpy
 import json
 from statistics import mean
 
-root=Path(__file__).resolve().parent
+root=Path(globals().get("experiment_root",Path(__file__).resolve().parent))
 prev=root.parent/"transfer_boundary_v159"
 reader=runpy.run_path(str(prev/"analyze.py"),init_globals=dict(experiment_root=root))
 save,cfg,out=reader["save"],reader["cfg"],reader["out"]
@@ -113,6 +113,8 @@ def summarize(measured,choices):
     labels=[("joint",h),("joint","guard_coupled"),("joint","coupled"),("joint","joint_ce"),
             ("joint","joint_net"),("joint","joint_independent"),("joint","cross_entropy"),
             ("joint_ce","guard_ce"),("joint_net","protected"),("guard_coupled","coupled")]
+    if reader["main"]=="joint_net":
+        labels=[("joint_net",name) for name in targets if name!="joint_net"]
     fields=list(measured[0])[6:]
     for group,block in reader["groups"](measured):
         idx={(r["i"],r["arm"]):r for r in block}
