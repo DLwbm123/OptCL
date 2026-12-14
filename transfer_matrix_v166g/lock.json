@@ -1,0 +1,262 @@
+{
+  "frozen": true,
+  "split": "development",
+  "dataset": "cifar100",
+  "pairs": [
+    [
+      5441,
+      427101
+    ],
+    [
+      5442,
+      427102
+    ],
+    [
+      5443,
+      427103
+    ],
+    [
+      5444,
+      427104
+    ],
+    [
+      5445,
+      427105
+    ],
+    [
+      5446,
+      427106
+    ],
+    [
+      5447,
+      427107
+    ],
+    [
+      5448,
+      427108
+    ],
+    [
+      5449,
+      427109
+    ],
+    [
+      5450,
+      427110
+    ],
+    [
+      5451,
+      427111
+    ],
+    [
+      5452,
+      427112
+    ],
+    [
+      5453,
+      427113
+    ],
+    [
+      5454,
+      427114
+    ],
+    [
+      5455,
+      427115
+    ],
+    [
+      5456,
+      427116
+    ],
+    [
+      5457,
+      427117
+    ],
+    [
+      5458,
+      427118
+    ],
+    [
+      5459,
+      427119
+    ],
+    [
+      5460,
+      427120
+    ],
+    [
+      5461,
+      427121
+    ],
+    [
+      5462,
+      427122
+    ],
+    [
+      5463,
+      427123
+    ],
+    [
+      5464,
+      427124
+    ]
+  ],
+  "steps": [
+    540,
+    495
+  ],
+  "epochs": 15,
+  "batch": 128,
+  "clip": 1,
+  "rate": 0.1,
+  "rank": 8,
+  "nu": 0.35,
+  "gamma": 1,
+  "nodes": 8,
+  "probe_batches": 6,
+  "relative_delta": 0.0005,
+  "eps_curv": 0.000001,
+  "arms": [
+    "adaptive",
+    "matched",
+    "late",
+    "no_turn",
+    "static",
+    "joint"
+  ],
+  "external": [
+    "muon"
+  ],
+  "gate": {
+    "old": 0.5,
+    "new": -1,
+    "avg": 0,
+    "win": 13
+  },
+  "bounds": {
+    "seconds": 75600,
+    "stop_bytes": 4000000000,
+    "records": 100000000,
+    "limit": 50000000000
+  },
+  "check_steps": [
+    1,
+    25,
+    150,
+    495
+  ],
+  "microbatch": 8,
+  "extra_nodes": 16,
+  "study": "Independent confirmation of the historical energy allocation with a history-free schedule",
+  "primary": "adaptive",
+  "reference": "joint",
+  "speed": "graph",
+  "fixed_first": "paired",
+  "parent": "transfer_matrix_v166f",
+  "compare": "paired",
+  "rho": 0.85,
+  "gate_new": {
+    "new": 0.5,
+    "old": -1,
+    "avg": 0,
+    "win": 13
+  },
+  "check_original": false,
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 651209
+  },
+  "origins": [
+    {
+      "degree": 15,
+      "redistribute": true,
+      "continuations": {
+        "adaptive": "adaptive",
+        "matched": "matched",
+        "late": "late",
+        "no_turn": "no_turn",
+        "static": "static"
+      }
+    },
+    {
+      "degree": 7,
+      "redistribute": false,
+      "continuations": {
+        "joint": "joint"
+      }
+    }
+  ],
+  "controls": [],
+  "metrics_seed_source": "fresh",
+  "comparisons": [
+    [
+      "adaptive",
+      "muon"
+    ],
+    [
+      "adaptive",
+      "joint"
+    ],
+    [
+      "adaptive",
+      "matched"
+    ],
+    [
+      "adaptive",
+      "late"
+    ],
+    [
+      "adaptive",
+      "no_turn"
+    ],
+    [
+      "adaptive",
+      "static"
+    ],
+    [
+      "joint",
+      "muon"
+    ],
+    [
+      "static",
+      "muon"
+    ],
+    [
+      "late",
+      "muon"
+    ],
+    [
+      "matched",
+      "muon"
+    ],
+    [
+      "no_turn",
+      "muon"
+    ],
+    [
+      "static",
+      "joint"
+    ],
+    [
+      "late",
+      "static"
+    ],
+    [
+      "no_turn",
+      "static"
+    ]
+  ],
+  "equal_progress": [
+    "adaptive",
+    "matched",
+    "late",
+    "no_turn",
+    "static",
+    "joint"
+  ],
+  "no_turn": [
+    "no_turn",
+    "static"
+  ],
+  "omega_seed": 12937,
+  "random_seed": 33343
+}
