@@ -1,0 +1,97 @@
+{
+  "frozen": true,
+  "split": "development",
+  "dataset": "cifar100",
+  "pairs": [
+    [
+      5371,
+      423101
+    ],
+    [
+      5372,
+      423102
+    ],
+    [
+      5373,
+      423103
+    ],
+    [
+      5374,
+      423104
+    ],
+    [
+      5375,
+      423105
+    ],
+    [
+      5376,
+      423106
+    ]
+  ],
+  "steps": [
+    540,
+    495
+  ],
+  "epochs": 15,
+  "batch": 128,
+  "clip": 1,
+  "rate": 0.1,
+  "rank": 8,
+  "nu": 0.35,
+  "gamma": 1,
+  "nodes": 8,
+  "probe_batches": 6,
+  "relative_delta": 0.0005,
+  "eps_curv": 0.000001,
+  "arms": [
+    "joint",
+    "null",
+    "first_only",
+    "second_only"
+  ],
+  "external": [],
+  "gate": {
+    "old": 0.5,
+    "new": -1,
+    "avg": 0,
+    "win": 4
+  },
+  "bounds": {
+    "seconds": 75600,
+    "stop_bytes": 4000000000,
+    "records": 100000000,
+    "limit": 50000000000
+  },
+  "check_steps": [
+    1,
+    25,
+    150,
+    495
+  ],
+  "microbatch": 8,
+  "extra_nodes": 16,
+  "study": "Isolated null modes of matrix updates with unchanged local progress",
+  "primary": "null",
+  "reference": "joint",
+  "speed": "graph",
+  "fixed_first": "seven",
+  "parent": "transfer_matrix_v166",
+  "compare": "transfer_matrix_v165b",
+  "gate_new": {
+    "new": 0.5,
+    "old": -1,
+    "avg": 0,
+    "win": 4
+  },
+  "check_original": true,
+  "equal_progress": [
+    "joint",
+    "null",
+    "first_only",
+    "second_only"
+  ],
+  "window": 32,
+  "weak": 0.0001,
+  "strong": 0.01,
+  "decay": 0.015625
+}
