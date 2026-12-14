@@ -21,7 +21,8 @@ acc=("old","new","avg","old_cross","old_within","new_within","new_cross","new_vs
      "new_won","new_lost","new_in_only","new_out_only","new_both","check","check_lost","check_won",
      "risk","risk_lost","risk_won","check_cross","risk_cross","old_ce","new_ce","old_linear",
      "teacher_gain","recovery_gain","new_gain","norm","native")
-risks=("within_only","cross_only","boundary")
+signed=cfg.get("signed",False)
+risks=("within_only","cross_only","boundary")+(("tight","credit","net") if signed else ())
 bounds=tuple(k+"_"+metric for k in panels for metric in risks)
 fields=acc+bounds
 
@@ -53,8 +54,13 @@ def check_panel(d,name,key,stat):
     assert stat["inside"]==raw["in_only"]+raw["both"]
     assert stat["outside"]==raw["out_only"]+raw["both"]
     assert stat["boundary"]+eps>=raw["lost"]/n
-    assert all(0.<=stat[k]<=2. for k in risks)
+    assert all(0.<=stat[k]<=2. for k in risks[:3])
     assert stat["boundary"]+eps>=max(stat[k] for k in risks[:2])
+    if signed:
+        assert stat["tight"]<=stat["boundary"]+eps and stat["tight"]+eps>=raw["lost"]/n
+        assert 0.<=stat["credit"]<=raw["won"]/n+eps
+        assert abs(stat["tight"]-stat["credit"]-stat["net"])<eps
+        assert stat["net"]+eps>=(raw["lost"]-raw["won"])/n
 
 
 def individual():
@@ -121,7 +127,10 @@ def individual():
                         if arm!="predicted":
                             center=m["parent"]
                             assert stat["lost"]<=center["lost"] and stat["correct"]>=center["correct"]
-                            assert stat[arm]<=center[arm]
+                            term="net" if arm=="protected" else arm
+                            assert stat[term]<=center[term]
+                            if arm=="protected":
+                                assert stat["teacher_ce"]<=center["teacher_ce"]
                     else:
                         stat=m["parent" if arm==parent else "pool"]
                 else:
@@ -189,6 +198,9 @@ def run():
             check_vs_H=h["check"],check_lost_vs_H=h["check_lost"],
             check_bound_vs_H=h["check_boundary"],old_vs_P=p["old"],new_vs_P=p["new"],
             tradeoff=h["old"]>=-eps and h["new"]>eps)
+        if signed:
+            decision[cohort].update({k+"_vs_H":h[k] for k in bounds
+                                     if k.endswith(("_tight","_credit","_net"))})
     for name,data in (("paired",pairs),("finite",finite),("trials",trials),("resources",resources),
             ("summary",summary),("bounds",tables),("contrasts",contrasts),("leave_order_out",leave)):
         save(name,data)

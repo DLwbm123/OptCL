@@ -56,11 +56,16 @@ def read_panel(t,ids,new,dev,origin=None,energy=0.,differentiate=False):
             else:
                 before=tuple(s[index:index+len(y)] for s in origin)
                 current,losses=objective(z,y,new,before)
+                if hasattr(t,"extra_losses"):
+                    losses.update(t.extra_losses.net_losses(before,current,losses))
+                    if hasattr(t,"teacher_panel"):
+                        losses["teacher_ce"]=t.extra_losses.teacher_score(t.teacher_panel,z,index)
                 if differentiate:
-                    for k,(name,loss) in enumerate(losses.items()):
+                    active=[(name,loss) for name,loss in losses.items() if name in t.cfg["boundary"]["terms"]]
+                    for k,(name,loss) in enumerate(active):
                         if name not in derivatives:
                             derivatives[name]=state["blank"](t)
-                        state["accumulate"](derivatives[name],loss.sum()/len(ids),t.matrices,k!=len(losses)-1)
+                        state["accumulate"](derivatives[name],loss.sum()/len(ids),t.matrices,k!=len(active)-1)
                 pieces.append(tuple(x.detach() for x in current))
                 terms.append({k:v.detach() for k,v in losses.items()})
             index+=len(y)
@@ -158,6 +163,8 @@ def extend(t,ids,new,w,drift,guard,signals,costs,chosen,weights,unit,plan):
         metadata[k]=dict(stats=point,radius=radius,changed=int((index!=ixh).sum()),
                          relative_l2=norm(v-weights[H])/(baseline**.5 or 1.))
     keep("predicted",ixh,weights[H],parent,center,0.)
+    if "protected" in cfg["arms"]:
+        keep("protected",ixh,weights[H],parent,center,0.)
     for k in settings["terms"]:
         keep(k,ixh,weights[H],parent,center,0.)
         log=meta["trials"][k]=[]
@@ -178,6 +185,10 @@ def extend(t,ids,new,w,drift,guard,signals,costs,chosen,weights,unit,plan):
             best=metadata[k]["stats"]
             if eligible and order(point,k,r["objective"])<order(best,k,selected[k][2]["objective"]):
                 keep(k,ix,v,r,point,radius)
+            if k=="net" and eligible and point["teacher_ce"]<=center["teacher_ce"]:
+                best=metadata["protected"]["stats"]
+                if order(point,k,r["objective"])<order(best,k,selected["protected"][2]["objective"]):
+                    keep("protected",ix,v,r,point,radius)
     meta["seconds"]=now()-start
     meta["selected"]=metadata
     for name in cfg["arms"][cfg["source_arms"]:]:
@@ -185,7 +196,10 @@ def extend(t,ids,new,w,drift,guard,signals,costs,chosen,weights,unit,plan):
         assert rec["written"]["teacher"]>=ref["written"]["teacher"]
         assert rec["written"]["repair"]>=ref["written"]["repair"]
         if name!="predicted":
-            assert accept(metadata[name]["stats"],center,name)
+            term="net" if name=="protected" else name
+            assert accept(metadata[name]["stats"],center,term)
+            if name=="protected":
+                assert metadata[name]["stats"]["teacher_ce"]<=center["teacher_ce"]
         weights[name]=v
         chosen[name]=ix
         records[name]=rec

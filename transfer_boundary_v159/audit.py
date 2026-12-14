@@ -33,7 +33,15 @@ def run(root=Path(__file__).resolve().parent):
         for p in ("risk","check","new"):
             for k in ("boundary","within_only","cross_only","lost","won"):
                 outrow[p+"_"+k]=delta(p+"_"+k)
-        assert outrow["risk_boundary"]<=eps and outrow["risk_lost"]<=eps
+        if cfg.get("signed",False):
+            for p in ("risk","check","new"):
+                for k in ("tight","credit","net"):
+                    outrow[p+"_"+k]=delta(p+"_"+k)
+                outrow[p+"_net_better"]=outrow[p+"_net"]< -eps
+            assert outrow["risk_net"]<=eps
+        else:
+            assert outrow["risk_boundary"]<=eps
+        assert outrow["risk_lost"]<=eps
         outrow.update(source_better=outrow["risk_boundary"]< -eps,
             independent_better=outrow["check_boundary"]< -eps,dev_better=outrow["new_boundary"]< -eps,
             fewer_errors=outrow["new_lost"]< -eps,more_errors=outrow["new_lost"]>eps,
