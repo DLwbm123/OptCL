@@ -2,6 +2,8 @@
 
 本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 
+**原生矩阵优化器 v166**　[系列结论与核心代码](paper_evidence/v166_zh.md) · [24 组新配对与图表](transfer_matrix_v166g/report_zh.md) · [历史方向对照](transfer_matrix_v166h/report_zh.md)。CIFAR-100 两任务开发集上，v166g 相对 Muon 旧分高 3.62 点、新分高 0.78 点、平均遗忘少 3.42 点。对不读历史的固定日程，均分差为 +0.24 点，区间跨零。尚未验证新规则的十任务表现。
+
 **阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
 
 **实验进展**　[v161 系列结论与稳定性、可塑性权衡](paper_evidence/v161_zh.md) · [按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
