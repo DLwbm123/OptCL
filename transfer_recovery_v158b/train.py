@@ -38,7 +38,7 @@ def held(t,parts,valid,fixed,new):
     return report
 
 
-def select(t,mem,ids,old,new,polish=None):
+def select(t,mem,ids,old,new,polish=None,extend=None):
     cfg=t.cfg
     refined=cfg["solver"].get("refine",{})
     assert not refined or polish is not None
@@ -96,7 +96,8 @@ def select(t,mem,ids,old,new,polish=None):
     stamp=now()
     proof={}
     degenerate=min(cap[k] for k in names[:5])<=0
-    for name in cfg["arms"][7:]:
+    stop=cfg["source_arms"] if extend is not None else len(cfg["arms"])
+    for name in cfg["arms"][7:stop]:
         rule=refined.get(name,name)
         allow=mask.copy()
         if rule=="local":
@@ -141,9 +142,11 @@ def select(t,mem,ids,old,new,polish=None):
             assert rec["objective"]>=records[refined[name]]["objective"]-1.e-10
         if name=="local":
             assert (motion>=0).all()
-    assert list(weights)==cfg["arms"] and torch.equal(w,flat(t.matrices))
     plan=dict(records=records,bounds=proof,legacy=bounds,capacity=cap,planes=len(mask),missed=flow,
               memory=stats,drift=norm(drift),calibration=meta,pricing_s=stamp-start,allocation_s=done-stamp)
+    if extend is not None:
+        extend(t,ids,new,w,drift,guard,signals,costs,chosen,weights,score,plan)
+    assert list(weights)==cfg["arms"] and torch.equal(w,flat(t.matrices))
     return weights,plan,(axis,mask,signals["crossL"],signals["crossR"])
 
 
