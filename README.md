@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v160 保护旧类与新类的竞争边界**　[结果和消融](transfer_competition_v160/report_zh.md) · [矩阵旋转与类响应](transfer_competition_v160/method_zh.md) · [复算](transfer_competition_v160/reproduce_zh.md)。36 条开发轨迹的放宽 gate 4/4 通过。两个视觉模型等权后，旧分相对 v159d +4.41、新分 −0.82、均分 +1.80 点。相对 FOGO 的遗忘差距从 10.67 缩至 6.26 点，仍有 8.03 点新分优势。去掉教师后，旧类压缩统计在多数视觉轨迹上预测错了风险变化方向。
+
 **v159e 与 Muon、FOGO 的配对比较**　[三种模型的完整结果](transfer_compare_v159e/report_zh.md) · [均值与标准差](transfer_compare_v159e/results/tables.md) · [复算方法](transfer_compare_v159e/reproduce_zh.md)。CIFAR-100 两任务开发集上，12 个类序的 ResNet-18 与 DeiT-Tiny 等权均分为 v159d 66.45%、Muon 65.11%、FOGO 65.45%。对 FOGO，v159d 新分高 8.84 点、旧分低 6.85 点，均分差的配对区间包含零。Qwen LoRA 上 v159d 均分低于 Muon 2.14 点，FOGO 的语言适配首任务全部零分。
 
 **v159 直接限制分类边界损伤**　[原始方案](transfer_boundary_v159/report_zh.md)在四轮 90 条配对中，相对同流 v158c 的旧分 +0.020、新分 +0.062、均分 +0.041 点。随后测试了[净错误上界](transfer_signed_v159b/report_zh.md)与[教师联合求解](transfer_joint_v159c/report_zh.md)。[36 条独立复核](transfer_confirm_v159d/report_zh.md)中，净上界与教师联合求解四批都通过放宽 gate，相对 v158c 旧分 +0.191、新分 −0.120，未复现新旧双增。

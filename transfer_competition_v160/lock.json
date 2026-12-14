@@ -1,0 +1,205 @@
+{
+  "frozen": true,
+  "split": "development",
+  "settings": [
+    "cnn",
+    "transformer",
+    "language"
+  ],
+  "pairs": [
+    [
+      5141,
+      400101
+    ],
+    [
+      5142,
+      400102
+    ],
+    [
+      5143,
+      400103
+    ],
+    [
+      5151,
+      401101
+    ],
+    [
+      5152,
+      401102
+    ],
+    [
+      5153,
+      401103
+    ],
+    [
+      5161,
+      402101
+    ],
+    [
+      5162,
+      402102
+    ],
+    [
+      5163,
+      402103
+    ],
+    [
+      5171,
+      403101
+    ],
+    [
+      5172,
+      403102
+    ],
+    [
+      5173,
+      403103
+    ]
+  ],
+  "lanes": [
+    [
+      3,
+      1,
+      12,
+      10,
+      14,
+      21,
+      19,
+      30,
+      28,
+      32
+    ],
+    [
+      6,
+      4,
+      15,
+      13,
+      17,
+      24,
+      22,
+      33,
+      31,
+      35
+    ],
+    [
+      9,
+      7,
+      18,
+      16,
+      27,
+      25,
+      36,
+      34
+    ],
+    [
+      2,
+      5,
+      8,
+      11,
+      20,
+      23,
+      26,
+      29
+    ]
+  ],
+  "cohorts": {
+    "first": [
+      5141,
+      5142,
+      5143
+    ],
+    "repeat": [
+      5151,
+      5152,
+      5153
+    ],
+    "third": [
+      5161,
+      5162,
+      5163
+    ],
+    "fourth": [
+      5171,
+      5172,
+      5173
+    ]
+  },
+  "reuse": "transfer_confirm_v159d",
+  "reference": "transfer_compare_v159e",
+  "gate": {
+    "primary": "bridge",
+    "eps": 1e-8,
+    "positive_models": 2,
+    "positive_orders": 2,
+    "negative_tail_report_only": true,
+    "reference": "joint_net",
+    "second_reference": "fogo",
+    "controls": [
+      "new_only",
+      "teacher",
+      "target",
+      "memory",
+      "no_transport",
+      "old_only"
+    ]
+  },
+  "budget": {
+    "work_bytes": 1500000000,
+    "seconds": 21600,
+    "baseline_bytes": 7399018496
+  },
+  "block": 16,
+  "angles": [
+    10,
+    5,
+    2.5
+  ],
+  "axes": 2,
+  "rank": 1,
+  "power": 6,
+  "delta_ce": 0.01,
+  "allow_miss": 1,
+  "steps": {
+    "vision": 495,
+    "language": 90
+  },
+  "seed_offset": 198765,
+  "draws": 20000,
+  "goals": {
+    "new_only": [
+      "within",
+      "outside"
+    ],
+    "teacher": [
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "target": [
+      "target",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "memory": [
+      "pressure",
+      "within",
+      "outside"
+    ],
+    "no_transport": [
+      "stationary",
+      "teacher",
+      "within",
+      "outside"
+    ],
+    "old_only": [
+      "pressure"
+    ],
+    "bridge": [
+      "pressure",
+      "teacher",
+      "within",
+      "outside"
+    ]
+  }
+}
