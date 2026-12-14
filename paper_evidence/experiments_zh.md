@@ -4,7 +4,7 @@
 
 按研究问题整理，编号沿用仓库版本。多版复用相同流、模型或统计，一版往往包含多个实验。目录数不能当作实验次数、独立样本数或论文主表数量。
 
-截至北京时间 2026 年 12 月 14 日 12:49，清单共 133 条版本记录，含仅列独立协议的 v54。[v151 至 v154 的累计旋转研究](boundary_zh.md)、[v155 的旧判别方向](../transfer_memory_v155/report_zh.md)、[v156 的按需纠偏](../transfer_residual_v156/report_zh.md)、[v157 的迁移验证](../transfer_consensus_v157/report_zh.md)及其[等幅复核](../transfer_matched_v157b/report_zh.md)、[v158 的旧教师约束](../transfer_exchange_v158/report_zh.md)及其[纠错补验](../transfer_recovery_v158b/report_zh.md)和[整数求解核查](../transfer_integer_v158c/report_zh.md)，以及 [v159 的直接边界约束](../transfer_boundary_v159/report_zh.md)及其[净错误补验](../transfer_signed_v159b/report_zh.md)、[联合求解](../transfer_joint_v159c/report_zh.md)、[独立复核](../transfer_confirm_v159d/report_zh.md)、[同流优化器比较](../transfer_compare_v159e/report_zh.md)与 [v160 的新旧竞争方向](../transfer_competition_v160/report_zh.md)及其[独立复核](../transfer_replication_v160b/report_zh.md)、[一致性限幅与重算](../transfer_stable_v160c/report_zh.md)、[教师分解](../transfer_evidence_v160d/report_zh.md)、[反复重算的独立复核](../transfer_repeat_v160e/report_zh.md)共覆盖九十六组类序与种子，均为开发实验。
+截至北京时间 2026 年 12 月 14 日 13:33，清单共 134 条版本记录，含仅列独立协议的 v54。[v151 至 v154 的累计旋转研究](boundary_zh.md)、[v155 的旧判别方向](../transfer_memory_v155/report_zh.md)、[v156 的按需纠偏](../transfer_residual_v156/report_zh.md)、[v157 的迁移验证](../transfer_consensus_v157/report_zh.md)及其[等幅复核](../transfer_matched_v157b/report_zh.md)、[v158 的旧教师约束](../transfer_exchange_v158/report_zh.md)及其[纠错补验](../transfer_recovery_v158b/report_zh.md)和[整数求解核查](../transfer_integer_v158c/report_zh.md)，以及 [v159 的直接边界约束](../transfer_boundary_v159/report_zh.md)及其[净错误补验](../transfer_signed_v159b/report_zh.md)、[联合求解](../transfer_joint_v159c/report_zh.md)、[独立复核](../transfer_confirm_v159d/report_zh.md)、[同流优化器比较](../transfer_compare_v159e/report_zh.md)与 [v160 的新旧竞争方向](../transfer_competition_v160/report_zh.md)及其[独立复核](../transfer_replication_v160b/report_zh.md)、[一致性限幅与重算](../transfer_stable_v160c/report_zh.md)、[教师分解](../transfer_evidence_v160d/report_zh.md)、[反复重算的独立复核](../transfer_repeat_v160e/report_zh.md)、[v161 的旧方向收益下限](../transfer_reserve_v161/report_zh.md)共覆盖九十六组类序与种子，均为开发实验。
 
 |研究问题|版本记录数|主要结果|
 |---|---:|---|
@@ -14,7 +14,7 @@
 |十任务漂移与竞争|16|[逐层改善](../cifar100_fidelity_v96/report_zh.md)和[整网目标改善](../cifar100_tangent_v100/report_zh.md)都可能伴随实际分类退步|
 |图像方法近期机制与效率|9|[压缩与分块](../cifar100_workspace_v118/report_zh.md)通过，漂移、动量及[完整入口特征](../cifar100_information_v128/report_zh.md)未通过性能或诊断要求|
 |PACS 两域|14|[Photo 与 Sketch 双向开发](../pacs_directed_v88/report_zh.md)未达到进入四域主表的要求|
-|跨模型与低秩微调|36|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩。[累计响应](dynamics_zh.md)分开了历史矩的延续和重算梯度的反馈|
+|跨模型与低秩微调|37|[跨模型补偿](../transfer_direction_v131/report_zh.md)、[动态曲率估计](../transfer_curvature_v133/report_zh.md)未通过。[累积谱实验](../transfer_spectrum_v134/report_zh.md)仅有八对满足学习程度匹配条件。[固定谱旋转](../transfer_rotation_v135/report_zh.md)仅当前旧梯度通过方向要求。[仅用新样本选向](../transfer_margin_v137/report_zh.md)平均减少遗忘 2.29 点，未通过联合要求。[在线旋转](../transfer_joint_v140/report_zh.md)约束了训练线性项，未能稳定兼顾新旧成绩。[累计响应](dynamics_zh.md)分开了历史矩的延续和重算梯度的反馈|
 |最初的受控研究|13|[二维联合回归](../validation_v12/results/summary.md)提高验证通过率，[完整矩阵](../rco_operator_v15/README.md)未超过同信息的曲率对照|
 
 ## 正式测试
@@ -86,6 +86,7 @@
 |[v158](../transfer_exchange_v158/report_zh.md)|全网旧教师收益约束满足 18/18，均分相对普通训练 +1.46 点。相对直接平均，少纠错超过少翻错，D 新跨组 −0.17 点。[独立纠错补验](../transfer_recovery_v158b/report_zh.md)纠正率与翻错率同时增加。[整数核查](../transfer_integer_v158c/report_zh.md)的双约束方案相对直接平均提高 0.33 点，原方案跨三轮相对逐平面保护仅多 0.006 点|
 |[v160](../transfer_competition_v160/report_zh.md)|在新读出行出现后，用压缩类统计重建旧对新竞争方向，做双侧矩阵旋转。36 条旧类序复演的 gate 4/4 通过，视觉均分 68.24%，FOGO 65.45%。相对 v159d 旧分 +4.41、新分 −0.82 点。同预算仅教师对照也有明显收益。[12 组新类序复核](../transfer_replication_v160b/report_zh.md)上，v160 的视觉旧分相对 v159d +3.31、均分 +0.70 点。新分比 FOGO 高 5.14 点，但比 v159d 低 1.90 点。[一致性限幅与重算](../transfer_stable_v160c/report_zh.md)分别体现新分和旧分的收益，主方案相对 v160 的视觉新分 +0.65 点。[教师分解](../transfer_evidence_v160d/report_zh.md)显示，移除旧组总量保护后旧跨组错误多 5.27 点。[反复重算的独立复核](../transfer_repeat_v160e/report_zh.md)在另外 12 组上的视觉均分 73.99%，比 Adam 高 4.73 点，新分低 4.09 点。比 FOGO 均分高 4.07 点，遗忘差区间含零|
 |[v159](../transfer_boundary_v159/report_zh.md)|直接约束两条分类分差的方案在四轮 90 条配对上相对 v158c 旧分 +0.020、新分 +0.062、均分 +0.041。[净错误上界](../transfer_signed_v159b/report_zh.md)与[教师联合求解](../transfer_joint_v159c/report_zh.md)的探索性信号在[36 条独立复核](../transfer_confirm_v159d/report_zh.md)中未重复，放宽 gate 4/4 通过，相对 v158c 旧分 +0.191、新分 −0.120。[72 条新增参照](../transfer_compare_v159e/report_zh.md)中，v159d 视觉均分较 Muon +1.34、较 FOGO +1.00 点，但旧分比 FOGO 低 6.85 点。Qwen 落后 Muon 2.14 点，FOGO 语言配置首任务零分|
+|[v161](../transfer_reserve_v161/report_zh.md)|保留压缩旧竞争风险与教师的局部下降量，在当前样本上保护同流 Adam 的组内与对外分差。视觉均分 72.12%，原 v160e 为 73.99%。新分追回 67.4%，保留抗遗忘收益 52.0%。放宽 gate 四批通过。|
 
 ## PACS 两域开发和确认
 
