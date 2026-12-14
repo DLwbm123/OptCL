@@ -6,6 +6,8 @@
 
 **实验进展**　[按问题浏览全部实验](paper_evidence/experiments_zh.md) · [相对 Adam 的六组结果](paper_evidence/assessment_zh.md) · [分开看每个类序](paper_evidence/orders_zh.md) · [同一批旧图上的保持能力](paper_evidence/retention_zh.md)
 
+**v159e 与 Muon、FOGO 的配对比较**　[三种模型的完整结果](transfer_compare_v159e/report_zh.md) · [均值与标准差](transfer_compare_v159e/results/tables.md) · [复算方法](transfer_compare_v159e/reproduce_zh.md)。CIFAR-100 两任务开发集上，12 个类序的 ResNet-18 与 DeiT-Tiny 等权均分为 v159d 66.45%、Muon 65.11%、FOGO 65.45%。对 FOGO，v159d 新分高 8.84 点、旧分低 6.85 点，均分差的配对区间包含零。Qwen LoRA 上 v159d 均分低于 Muon 2.14 点，FOGO 的语言适配首任务全部零分。
+
 **v159 直接限制分类边界损伤**　[原始方案](transfer_boundary_v159/report_zh.md)在四轮 90 条配对中，相对同流 v158c 的旧分 +0.020、新分 +0.062、均分 +0.041 点。随后测试了[净错误上界](transfer_signed_v159b/report_zh.md)与[教师联合求解](transfer_joint_v159c/report_zh.md)。[36 条独立复核](transfer_confirm_v159d/report_zh.md)中，净上界与教师联合求解四批都通过放宽 gate，相对 v158c 旧分 +0.191、新分 −0.120，未复现新旧双增。
 
 **v158 旧教师收益约束下的旋转重分配**　[主实验](transfer_exchange_v158/report_zh.md) · [纠错补验](transfer_recovery_v158b/report_zh.md) · [整数求解与三轮汇总](transfer_integer_v158c/report_zh.md)。原方案 54 条都保持教师预测收益，均分相对普通训练提高 1.15 点，相对逐平面保护仅多 0.006 点。扩大离散求解范围的双约束方案在最后 18 条上相对直接平均旧分 +0.46、新分 +0.20、D 跨组 +0.17 点。相对普通训练新分仍低 0.14 点。

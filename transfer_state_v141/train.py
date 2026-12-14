@@ -19,7 +19,7 @@ from turn import Proposal
 
 
 class Task:
-    def __init__(self,i,cfg):
+    def __init__(self,i,cfg,first_trainer=None):
         self.cfg=cfg
         g,k=divmod(i-1,len(cfg["settings"]))
         self.kind=cfg["settings"][k]
@@ -36,7 +36,8 @@ class Task:
         np.random.seed(self.seed)
         self.task=prior.Text(c).task if self.text else prior.Vision(c,self.kind)
         self.fit,self.check,self.matched=shared["split"](self.task,self.text,cfg)
-        self.initial=shared["train_first"](self.task,self.text,dict(seed=self.seed),self.h)
+        train_first=shared["train_first"] if first_trainer is None else first_trainer
+        self.initial=train_first(self.task,self.text,dict(seed=self.seed),self.h)
         model=self.model=self.task.model
         self.ps=[p for p in model.parameters() if p.requires_grad]
         self.matrices=[p for n,p in model.named_parameters() if p.requires_grad and
