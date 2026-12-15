@@ -1,0 +1,863 @@
+{
+  "arm": "oblique",
+  "model": "transformer",
+  "order": 5902,
+  "seed": 480101,
+  "classes": [
+    [
+      96,
+      24,
+      78,
+      6,
+      97,
+      60,
+      10,
+      39,
+      57,
+      23
+    ],
+    [
+      61,
+      26,
+      51,
+      66,
+      12,
+      63,
+      35,
+      88,
+      48,
+      62
+    ],
+    [
+      82,
+      45,
+      21,
+      2,
+      64,
+      50,
+      75,
+      91,
+      0,
+      38
+    ],
+    [
+      42,
+      85,
+      73,
+      70,
+      29,
+      34,
+      41,
+      59,
+      16,
+      5
+    ],
+    [
+      40,
+      31,
+      1,
+      4,
+      47,
+      32,
+      67,
+      25,
+      69,
+      3
+    ],
+    [
+      77,
+      49,
+      22,
+      72,
+      58,
+      11,
+      46,
+      98,
+      8,
+      15
+    ],
+    [
+      68,
+      95,
+      99,
+      92,
+      56,
+      13,
+      14,
+      55,
+      76,
+      30
+    ],
+    [
+      89,
+      90,
+      9,
+      7,
+      93,
+      36,
+      94,
+      54,
+      20,
+      52
+    ],
+    [
+      53,
+      17,
+      87,
+      18,
+      65,
+      44,
+      37,
+      81,
+      80,
+      43
+    ],
+    [
+      28,
+      83,
+      71,
+      74,
+      84,
+      86,
+      19,
+      79,
+      33,
+      27
+    ]
+  ],
+  "split": "official",
+  "stages": [
+    {
+      "stage": 0,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 0,
+      "counts": [
+        {
+          "seen": 935,
+          "within": 935,
+          "cross": 0
+        }
+      ],
+      "loop_seconds": 31.084732554852962,
+      "boundary_seconds": 4.810368528589606,
+      "seconds": 35.89510108344257,
+      "probes": 96,
+      "bytes": 2740676,
+      "peak_allocated": 766119424,
+      "state_count": 1
+    },
+    {
+      "stage": 1,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 10,
+      "counts": [
+        {
+          "seen": 544,
+          "within": 860,
+          "cross": 417
+        },
+        {
+          "seen": 865,
+          "within": 909,
+          "cross": 67
+        }
+      ],
+      "loop_seconds": 24.955392429605126,
+      "boundary_seconds": 4.232068809680641,
+      "seconds": 29.187461239285767,
+      "probes": 96,
+      "bytes": 5481352,
+      "peak_allocated": 829198336,
+      "checks": {
+        "history_count": 1,
+        "signature_error": 7.152557373046875e-07,
+        "slope_error": 8.04872897219866e-08,
+        "current_error": 3.31570163325523e-07,
+        "previous_turn_error": 2.3041930319323e-07,
+        "active_rank": 8,
+        "prior_rank": 8
+      },
+      "state_count": 2
+    },
+    {
+      "stage": 2,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 20,
+      "counts": [
+        {
+          "seen": 209,
+          "within": 626,
+          "cross": 778
+        },
+        {
+          "seen": 323,
+          "within": 714,
+          "cross": 644
+        },
+        {
+          "seen": 871,
+          "within": 886,
+          "cross": 30
+        }
+      ],
+      "loop_seconds": 24.648971939459443,
+      "boundary_seconds": 4.547717503271997,
+      "seconds": 29.19668944273144,
+      "probes": 96,
+      "bytes": 8222028,
+      "peak_allocated": 838205440,
+      "checks": {
+        "history_count": 2,
+        "signature_error": 5.364418029785156e-07,
+        "slope_error": 5.2333618327793374e-08,
+        "current_error": 1.926570547539086e-07,
+        "previous_turn_error": 2.0967370062408008e-07,
+        "active_rank": 8,
+        "prior_rank": 16
+      },
+      "state_count": 3
+    },
+    {
+      "stage": 3,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 30,
+      "counts": [
+        {
+          "seen": 83,
+          "within": 439,
+          "cross": 902
+        },
+        {
+          "seen": 77,
+          "within": 560,
+          "cross": 896
+        },
+        {
+          "seen": 497,
+          "within": 778,
+          "cross": 444
+        },
+        {
+          "seen": 890,
+          "within": 914,
+          "cross": 40
+        }
+      ],
+      "loop_seconds": 25.446390161290765,
+      "boundary_seconds": 4.52822863124311,
+      "seconds": 29.974618792533875,
+      "probes": 96,
+      "bytes": 10962704,
+      "peak_allocated": 847040512,
+      "checks": {
+        "history_count": 3,
+        "signature_error": 5.662441253662109e-07,
+        "slope_error": 4.499213090980447e-08,
+        "current_error": 4.177035748398339e-07,
+        "previous_turn_error": 2.3554643746592774e-07,
+        "active_rank": 8,
+        "prior_rank": 24
+      },
+      "state_count": 4
+    },
+    {
+      "stage": 4,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 40,
+      "counts": [
+        {
+          "seen": 18,
+          "within": 360,
+          "cross": 973
+        },
+        {
+          "seen": 45,
+          "within": 398,
+          "cross": 942
+        },
+        {
+          "seen": 163,
+          "within": 602,
+          "cross": 807
+        },
+        {
+          "seen": 374,
+          "within": 802,
+          "cross": 589
+        },
+        {
+          "seen": 844,
+          "within": 886,
+          "cross": 73
+        }
+      ],
+      "loop_seconds": 25.573794359341264,
+      "boundary_seconds": 4.478789889253676,
+      "seconds": 30.05258424859494,
+      "probes": 96,
+      "bytes": 13703380,
+      "peak_allocated": 854269952,
+      "checks": {
+        "history_count": 4,
+        "signature_error": 4.172325134277344e-07,
+        "slope_error": 8.393750050572635e-08,
+        "current_error": 4.982590553481714e-07,
+        "previous_turn_error": 2.6507456141189323e-07,
+        "active_rank": 8,
+        "prior_rank": 32
+      },
+      "state_count": 5
+    },
+    {
+      "stage": 5,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 50,
+      "counts": [
+        {
+          "seen": 24,
+          "within": 276,
+          "cross": 975
+        },
+        {
+          "seen": 9,
+          "within": 273,
+          "cross": 985
+        },
+        {
+          "seen": 69,
+          "within": 524,
+          "cross": 922
+        },
+        {
+          "seen": 302,
+          "within": 771,
+          "cross": 681
+        },
+        {
+          "seen": 440,
+          "within": 779,
+          "cross": 518
+        },
+        {
+          "seen": 785,
+          "within": 829,
+          "cross": 86
+        }
+      ],
+      "loop_seconds": 26.501204578205943,
+      "boundary_seconds": 3.882343919016421,
+      "seconds": 30.383548497222364,
+      "probes": 96,
+      "bytes": 16444056,
+      "peak_allocated": 863859712,
+      "checks": {
+        "history_count": 5,
+        "signature_error": 5.364418029785156e-07,
+        "slope_error": 7.1000783918862e-08,
+        "current_error": 3.513344495331694e-07,
+        "previous_turn_error": 2.1454827958677924e-07,
+        "active_rank": 8,
+        "prior_rank": 40
+      },
+      "state_count": 6
+    },
+    {
+      "stage": 6,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 60,
+      "counts": [
+        {
+          "seen": 13,
+          "within": 229,
+          "cross": 981
+        },
+        {
+          "seen": 1,
+          "within": 269,
+          "cross": 995
+        },
+        {
+          "seen": 27,
+          "within": 372,
+          "cross": 968
+        },
+        {
+          "seen": 90,
+          "within": 695,
+          "cross": 899
+        },
+        {
+          "seen": 176,
+          "within": 662,
+          "cross": 812
+        },
+        {
+          "seen": 351,
+          "within": 746,
+          "cross": 562
+        },
+        {
+          "seen": 853,
+          "within": 889,
+          "cross": 67
+        }
+      ],
+      "loop_seconds": 27.21837016195059,
+      "boundary_seconds": 4.405462418682873,
+      "seconds": 31.62383258063346,
+      "probes": 96,
+      "bytes": 19184732,
+      "peak_allocated": 873456640,
+      "checks": {
+        "history_count": 6,
+        "signature_error": 7.748603820800781e-07,
+        "slope_error": 5.708312755814404e-08,
+        "current_error": 3.213644674815441e-07,
+        "previous_turn_error": 2.4180380364668963e-07,
+        "active_rank": 8,
+        "prior_rank": 48
+      },
+      "state_count": 7
+    },
+    {
+      "stage": 7,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 70,
+      "counts": [
+        {
+          "seen": 18,
+          "within": 178,
+          "cross": 966
+        },
+        {
+          "seen": 3,
+          "within": 213,
+          "cross": 996
+        },
+        {
+          "seen": 21,
+          "within": 292,
+          "cross": 972
+        },
+        {
+          "seen": 20,
+          "within": 586,
+          "cross": 976
+        },
+        {
+          "seen": 78,
+          "within": 536,
+          "cross": 898
+        },
+        {
+          "seen": 192,
+          "within": 637,
+          "cross": 725
+        },
+        {
+          "seen": 392,
+          "within": 831,
+          "cross": 585
+        },
+        {
+          "seen": 932,
+          "within": 952,
+          "cross": 37
+        }
+      ],
+      "loop_seconds": 25.929196688346565,
+      "boundary_seconds": 4.146615508012474,
+      "seconds": 30.07581219635904,
+      "probes": 96,
+      "bytes": 21925408,
+      "peak_allocated": 883316736,
+      "checks": {
+        "history_count": 7,
+        "signature_error": 5.960464477539062e-07,
+        "slope_error": 5.6366115330774846e-08,
+        "current_error": 7.116996698641742e-07,
+        "previous_turn_error": 2.58171382938599e-07,
+        "active_rank": 8,
+        "prior_rank": 56
+      },
+      "state_count": 8
+    },
+    {
+      "stage": 8,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 80,
+      "counts": [
+        {
+          "seen": 7,
+          "within": 154,
+          "cross": 982
+        },
+        {
+          "seen": 3,
+          "within": 223,
+          "cross": 987
+        },
+        {
+          "seen": 23,
+          "within": 314,
+          "cross": 971
+        },
+        {
+          "seen": 47,
+          "within": 508,
+          "cross": 941
+        },
+        {
+          "seen": 81,
+          "within": 546,
+          "cross": 911
+        },
+        {
+          "seen": 215,
+          "within": 653,
+          "cross": 711
+        },
+        {
+          "seen": 316,
+          "within": 750,
+          "cross": 654
+        },
+        {
+          "seen": 533,
+          "within": 898,
+          "cross": 453
+        },
+        {
+          "seen": 824,
+          "within": 875,
+          "cross": 90
+        }
+      ],
+      "loop_seconds": 26.287016893737018,
+      "boundary_seconds": 4.470553865656257,
+      "seconds": 30.757570759393275,
+      "probes": 96,
+      "bytes": 24666084,
+      "peak_allocated": 889832448,
+      "checks": {
+        "history_count": 8,
+        "signature_error": 6.556510925292969e-07,
+        "slope_error": 5.871879693586379e-08,
+        "current_error": 4.0995701056090184e-07,
+        "previous_turn_error": 2.2131904131583724e-07,
+        "active_rank": 8,
+        "prior_rank": 64
+      },
+      "state_count": 9
+    },
+    {
+      "stage": 9,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 90,
+      "counts": [
+        {
+          "seen": 7,
+          "within": 164,
+          "cross": 990
+        },
+        {
+          "seen": 1,
+          "within": 133,
+          "cross": 986
+        },
+        {
+          "seen": 6,
+          "within": 310,
+          "cross": 990
+        },
+        {
+          "seen": 21,
+          "within": 492,
+          "cross": 975
+        },
+        {
+          "seen": 48,
+          "within": 493,
+          "cross": 936
+        },
+        {
+          "seen": 145,
+          "within": 585,
+          "cross": 784
+        },
+        {
+          "seen": 188,
+          "within": 703,
+          "cross": 796
+        },
+        {
+          "seen": 228,
+          "within": 836,
+          "cross": 762
+        },
+        {
+          "seen": 283,
+          "within": 722,
+          "cross": 672
+        },
+        {
+          "seen": 881,
+          "within": 903,
+          "cross": 52
+        }
+      ],
+      "loop_seconds": 27.650516684167087,
+      "boundary_seconds": 0.04585577081888914,
+      "seconds": 27.696372454985976,
+      "probes": 0,
+      "bytes": 24666084,
+      "peak_allocated": 924012032,
+      "checks": {
+        "history_count": 9,
+        "signature_error": 5.960464477539062e-07,
+        "slope_error": 4.077055493212356e-08,
+        "current_error": 4.6096354822111607e-07,
+        "previous_turn_error": 2.1095446811614238e-07,
+        "active_rank": 8,
+        "prior_rank": 72
+      },
+      "state_count": 9
+    }
+  ],
+  "wall_seconds": 310.22422457579523,
+  "class_hits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    6,
+    1,
+    0,
+    4,
+    7,
+    0,
+    0,
+    0,
+    3,
+    0,
+    7,
+    0,
+    20,
+    2,
+    0,
+    2,
+    8,
+    0,
+    7,
+    2,
+    18,
+    10,
+    16,
+    6,
+    0,
+    10,
+    48,
+    7,
+    23,
+    7,
+    8,
+    10,
+    45,
+    5,
+    52,
+    3,
+    15,
+    11,
+    20,
+    19,
+    17,
+    3,
+    50,
+    14,
+    14,
+    26,
+    33,
+    62,
+    4,
+    5,
+    22,
+    33,
+    9,
+    8,
+    24,
+    22,
+    58,
+    72,
+    16,
+    19,
+    88,
+    93,
+    94,
+    81,
+    89,
+    83,
+    90,
+    94,
+    90,
+    79
+  ],
+  "confusion": [
+    [
+      10,
+      6,
+      4,
+      9,
+      31,
+      30,
+      51,
+      61,
+      75,
+      723
+    ],
+    [
+      4,
+      14,
+      8,
+      21,
+      22,
+      90,
+      45,
+      58,
+      86,
+      652
+    ],
+    [
+      3,
+      4,
+      10,
+      13,
+      18,
+      76,
+      47,
+      57,
+      84,
+      688
+    ],
+    [
+      3,
+      5,
+      6,
+      25,
+      20,
+      25,
+      93,
+      70,
+      90,
+      663
+    ],
+    [
+      5,
+      12,
+      7,
+      13,
+      64,
+      33,
+      52,
+      90,
+      63,
+      661
+    ],
+    [
+      3,
+      7,
+      7,
+      9,
+      25,
+      216,
+      43,
+      42,
+      128,
+      520
+    ],
+    [
+      4,
+      10,
+      3,
+      8,
+      22,
+      33,
+      204,
+      79,
+      130,
+      507
+    ],
+    [
+      1,
+      7,
+      3,
+      7,
+      12,
+      14,
+      40,
+      238,
+      161,
+      517
+    ],
+    [
+      5,
+      5,
+      4,
+      13,
+      14,
+      18,
+      18,
+      25,
+      328,
+      570
+    ],
+    [
+      0,
+      1,
+      0,
+      2,
+      0,
+      10,
+      4,
+      10,
+      25,
+      948
+    ]
+  ],
+  "device": 6
+}

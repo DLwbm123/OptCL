@@ -1,0 +1,1251 @@
+{
+  "arm": "fogo",
+  "model": "transformer",
+  "order": 5901,
+  "seed": 480101,
+  "classes": [
+    [
+      42,
+      57,
+      26,
+      27,
+      45,
+      82,
+      90,
+      8,
+      9,
+      33
+    ],
+    [
+      99,
+      73,
+      38,
+      53,
+      16,
+      88,
+      20,
+      91,
+      4,
+      85
+    ],
+    [
+      65,
+      96,
+      63,
+      50,
+      28,
+      12,
+      71,
+      59,
+      79,
+      31
+    ],
+    [
+      77,
+      51,
+      21,
+      72,
+      34,
+      1,
+      13,
+      48,
+      60,
+      11
+    ],
+    [
+      6,
+      2,
+      68,
+      55,
+      70,
+      93,
+      40,
+      97,
+      75,
+      35
+    ],
+    [
+      19,
+      23,
+      36,
+      74,
+      25,
+      54,
+      56,
+      67,
+      30,
+      18
+    ],
+    [
+      43,
+      22,
+      61,
+      5,
+      7,
+      46,
+      92,
+      41,
+      62,
+      89
+    ],
+    [
+      86,
+      14,
+      66,
+      84,
+      10,
+      81,
+      24,
+      87,
+      29,
+      76
+    ],
+    [
+      47,
+      94,
+      78,
+      58,
+      52,
+      69,
+      80,
+      83,
+      0,
+      64
+    ],
+    [
+      44,
+      98,
+      17,
+      95,
+      3,
+      49,
+      39,
+      15,
+      37,
+      32
+    ]
+  ],
+  "split": "official",
+  "stages": [
+    {
+      "stage": 0,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 0,
+      "counts": [
+        {
+          "seen": 828,
+          "within": 828,
+          "cross": 0
+        }
+      ],
+      "loop_seconds": 208.62071949522942,
+      "boundary_seconds": 0.038360726088285446,
+      "seconds": 208.6590802213177,
+      "probes": 0,
+      "bytes": 935448,
+      "peak_allocated": 377778688,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 26,
+          "tasks": [
+            0
+          ]
+        },
+        "head": {
+          "centers": 12,
+          "tasks": [
+            0
+          ]
+        }
+      },
+      "loaded": null
+    },
+    {
+      "stage": 1,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 10,
+      "counts": [
+        {
+          "seen": 417,
+          "within": 732,
+          "cross": 512
+        },
+        {
+          "seen": 859,
+          "within": 885,
+          "cross": 48
+        }
+      ],
+      "loop_seconds": 197.41483808588237,
+      "boundary_seconds": 0.03979187831282616,
+      "seconds": 197.4546299641952,
+      "probes": 0,
+      "bytes": 1029808,
+      "peak_allocated": 377899008,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 52,
+          "tasks": [
+            0,
+            1
+          ]
+        },
+        "head": {
+          "centers": 24,
+          "tasks": [
+            0,
+            1
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 26,
+          "tasks": [
+            0
+          ]
+        },
+        "head": {
+          "centers": 12,
+          "tasks": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 20,
+      "counts": [
+        {
+          "seen": 148,
+          "within": 544,
+          "cross": 835
+        },
+        {
+          "seen": 492,
+          "within": 757,
+          "cross": 415
+        },
+        {
+          "seen": 691,
+          "within": 777,
+          "cross": 175
+        }
+      ],
+      "loop_seconds": 197.66506519913673,
+      "boundary_seconds": 0.04615896753966808,
+      "seconds": 197.7112241666764,
+      "probes": 0,
+      "bytes": 1038152,
+      "peak_allocated": 377932800,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 78,
+          "tasks": [
+            0,
+            1,
+            2
+          ]
+        },
+        "head": {
+          "centers": 36,
+          "tasks": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 52,
+          "tasks": [
+            0,
+            1
+          ]
+        },
+        "head": {
+          "centers": 24,
+          "tasks": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "stage": 3,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 30,
+      "counts": [
+        {
+          "seen": 68,
+          "within": 469,
+          "cross": 920
+        },
+        {
+          "seen": 301,
+          "within": 748,
+          "cross": 672
+        },
+        {
+          "seen": 219,
+          "within": 662,
+          "cross": 752
+        },
+        {
+          "seen": 819,
+          "within": 852,
+          "cross": 66
+        }
+      ],
+      "loop_seconds": 195.51937736943364,
+      "boundary_seconds": 0.03984185680747032,
+      "seconds": 195.5592192262411,
+      "probes": 0,
+      "bytes": 1046496,
+      "peak_allocated": 377967104,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 104,
+          "tasks": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "head": {
+          "centers": 48,
+          "tasks": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 78,
+          "tasks": [
+            0,
+            1,
+            2
+          ]
+        },
+        "head": {
+          "centers": 36,
+          "tasks": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "stage": 4,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 40,
+      "counts": [
+        {
+          "seen": 33,
+          "within": 429,
+          "cross": 951
+        },
+        {
+          "seen": 95,
+          "within": 532,
+          "cross": 893
+        },
+        {
+          "seen": 64,
+          "within": 517,
+          "cross": 913
+        },
+        {
+          "seen": 290,
+          "within": 745,
+          "cross": 677
+        },
+        {
+          "seen": 774,
+          "within": 814,
+          "cross": 95
+        }
+      ],
+      "loop_seconds": 194.05014839675277,
+      "boundary_seconds": 0.041891733184456825,
+      "seconds": 194.09204012993723,
+      "probes": 0,
+      "bytes": 1054840,
+      "peak_allocated": 378000896,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 130,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "head": {
+          "centers": 60,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 104,
+          "tasks": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "head": {
+          "centers": 48,
+          "tasks": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "stage": 5,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 50,
+      "counts": [
+        {
+          "seen": 5,
+          "within": 259,
+          "cross": 986
+        },
+        {
+          "seen": 61,
+          "within": 413,
+          "cross": 930
+        },
+        {
+          "seen": 17,
+          "within": 418,
+          "cross": 967
+        },
+        {
+          "seen": 89,
+          "within": 585,
+          "cross": 890
+        },
+        {
+          "seen": 317,
+          "within": 708,
+          "cross": 641
+        },
+        {
+          "seen": 815,
+          "within": 848,
+          "cross": 78
+        }
+      ],
+      "loop_seconds": 194.92193722352386,
+      "boundary_seconds": 0.047173624858260155,
+      "seconds": 194.96911084838212,
+      "probes": 0,
+      "bytes": 1063184,
+      "peak_allocated": 378034688,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 156,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "head": {
+          "centers": 72,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 130,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "head": {
+          "centers": 60,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 60,
+      "counts": [
+        {
+          "seen": 2,
+          "within": 202,
+          "cross": 990
+        },
+        {
+          "seen": 21,
+          "within": 372,
+          "cross": 962
+        },
+        {
+          "seen": 7,
+          "within": 330,
+          "cross": 987
+        },
+        {
+          "seen": 27,
+          "within": 421,
+          "cross": 962
+        },
+        {
+          "seen": 165,
+          "within": 584,
+          "cross": 814
+        },
+        {
+          "seen": 402,
+          "within": 787,
+          "cross": 571
+        },
+        {
+          "seen": 832,
+          "within": 870,
+          "cross": 58
+        }
+      ],
+      "loop_seconds": 195.11458351742476,
+      "boundary_seconds": 0.05004429165273905,
+      "seconds": 195.1646278090775,
+      "probes": 0,
+      "bytes": 1071528,
+      "peak_allocated": 378068992,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 182,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "head": {
+          "centers": 84,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 156,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "head": {
+          "centers": 72,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "stage": 7,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 70,
+      "counts": [
+        {
+          "seen": 4,
+          "within": 258,
+          "cross": 995
+        },
+        {
+          "seen": 6,
+          "within": 314,
+          "cross": 976
+        },
+        {
+          "seen": 6,
+          "within": 275,
+          "cross": 987
+        },
+        {
+          "seen": 26,
+          "within": 371,
+          "cross": 956
+        },
+        {
+          "seen": 43,
+          "within": 457,
+          "cross": 946
+        },
+        {
+          "seen": 156,
+          "within": 631,
+          "cross": 827
+        },
+        {
+          "seen": 152,
+          "within": 727,
+          "cross": 837
+        },
+        {
+          "seen": 853,
+          "within": 869,
+          "cross": 40
+        }
+      ],
+      "loop_seconds": 196.50285799335688,
+      "boundary_seconds": 0.047006864100694656,
+      "seconds": 196.54986485745758,
+      "probes": 0,
+      "bytes": 1079872,
+      "peak_allocated": 378102784,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 208,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "head": {
+          "centers": 96,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 182,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "head": {
+          "centers": 84,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "stage": 8,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 80,
+      "counts": [
+        {
+          "seen": 5,
+          "within": 224,
+          "cross": 986
+        },
+        {
+          "seen": 5,
+          "within": 235,
+          "cross": 988
+        },
+        {
+          "seen": 1,
+          "within": 208,
+          "cross": 997
+        },
+        {
+          "seen": 5,
+          "within": 317,
+          "cross": 990
+        },
+        {
+          "seen": 25,
+          "within": 253,
+          "cross": 967
+        },
+        {
+          "seen": 34,
+          "within": 494,
+          "cross": 958
+        },
+        {
+          "seen": 67,
+          "within": 497,
+          "cross": 926
+        },
+        {
+          "seen": 201,
+          "within": 763,
+          "cross": 783
+        },
+        {
+          "seen": 854,
+          "within": 875,
+          "cross": 28
+        }
+      ],
+      "loop_seconds": 188.03879799786955,
+      "boundary_seconds": 0.05898549314588308,
+      "seconds": 188.09778349101543,
+      "probes": 0,
+      "bytes": 1088216,
+      "peak_allocated": 378136576,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 234,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "head": {
+          "centers": 108,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 208,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "head": {
+          "centers": 96,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "stage": 9,
+      "n_train": 5000,
+      "steps": 600,
+      "frozen_rows": 90,
+      "counts": [
+        {
+          "seen": 10,
+          "within": 249,
+          "cross": 980
+        },
+        {
+          "seen": 8,
+          "within": 254,
+          "cross": 982
+        },
+        {
+          "seen": 1,
+          "within": 156,
+          "cross": 995
+        },
+        {
+          "seen": 1,
+          "within": 276,
+          "cross": 990
+        },
+        {
+          "seen": 13,
+          "within": 261,
+          "cross": 972
+        },
+        {
+          "seen": 17,
+          "within": 394,
+          "cross": 977
+        },
+        {
+          "seen": 46,
+          "within": 312,
+          "cross": 934
+        },
+        {
+          "seen": 85,
+          "within": 615,
+          "cross": 905
+        },
+        {
+          "seen": 459,
+          "within": 775,
+          "cross": 487
+        },
+        {
+          "seen": 820,
+          "within": 844,
+          "cross": 57
+        }
+      ],
+      "loop_seconds": 227.04901983961463,
+      "boundary_seconds": 0.08635147474706173,
+      "seconds": 227.1353713143617,
+      "probes": 0,
+      "bytes": 1096560,
+      "peak_allocated": 378170880,
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "frozen": {
+        "backbone": {
+          "centers": 260,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "head": {
+          "centers": 120,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      },
+      "loaded": {
+        "backbone": {
+          "centers": 234,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "head": {
+          "centers": 108,
+          "tasks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      }
+    }
+  ],
+  "wall_seconds": 1999.710174413398,
+  "class_hits": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    5,
+    0,
+    0,
+    0,
+    3,
+    4,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    7,
+    0,
+    0,
+    0,
+    5,
+    1,
+    2,
+    0,
+    5,
+    2,
+    2,
+    0,
+    0,
+    14,
+    2,
+    1,
+    1,
+    0,
+    1,
+    27,
+    0,
+    0,
+    7,
+    4,
+    7,
+    17,
+    2,
+    1,
+    17,
+    14,
+    5,
+    11,
+    43,
+    82,
+    36,
+    34,
+    74,
+    49,
+    10,
+    37,
+    82,
+    12,
+    75,
+    83,
+    86,
+    90,
+    72,
+    92,
+    93,
+    83,
+    78,
+    68
+  ],
+  "confusion": [
+    [
+      20,
+      14,
+      7,
+      8,
+      13,
+      20,
+      23,
+      36,
+      184,
+      675
+    ],
+    [
+      8,
+      18,
+      7,
+      7,
+      11,
+      15,
+      21,
+      33,
+      146,
+      734
+    ],
+    [
+      10,
+      12,
+      5,
+      6,
+      14,
+      20,
+      20,
+      21,
+      158,
+      734
+    ],
+    [
+      11,
+      19,
+      5,
+      10,
+      12,
+      10,
+      17,
+      37,
+      84,
+      795
+    ],
+    [
+      7,
+      18,
+      7,
+      4,
+      28,
+      13,
+      21,
+      28,
+      97,
+      777
+    ],
+    [
+      4,
+      6,
+      6,
+      6,
+      15,
+      23,
+      11,
+      8,
+      99,
+      822
+    ],
+    [
+      8,
+      11,
+      1,
+      6,
+      18,
+      12,
+      66,
+      21,
+      185,
+      672
+    ],
+    [
+      9,
+      13,
+      7,
+      8,
+      10,
+      8,
+      14,
+      95,
+      126,
+      710
+    ],
+    [
+      4,
+      7,
+      4,
+      0,
+      7,
+      10,
+      8,
+      9,
+      513,
+      438
+    ],
+    [
+      1,
+      5,
+      0,
+      2,
+      10,
+      6,
+      1,
+      7,
+      25,
+      943
+    ]
+  ],
+  "device": 6
+}
