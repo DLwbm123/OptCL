@@ -23,10 +23,13 @@ def join(x):
     return x.transpose(-3,-2).flatten(-2)
 
 
-def excess(u,base_norm):
+def excess(ref,step,base_norm):
+    u = ref+step
     n = sq(u).sqrt()
-    # Nonzero only if the proposed movement increases this exit's drift.
-    scale = (n-base_norm).clamp_min(0)/n.clamp_min(1e-24)
+    # Rationalized radius excess. Avoid subtracting nearly equal norms when
+    # a new step is small relative to the currently accumulated displacement.
+    inc = (2*inner(ref,step)+sq(step)).clamp_min(0)
+    scale = (inc/(n*(n+base_norm)).clamp_min(1e-30)).clamp_max(1.)
     return u*scale
 
 
@@ -37,9 +40,9 @@ def contract(g,x,v,d,rank,floor):
     No dependence on layer identity, data type of the task, or task labels.
     """
     ref = blocks(d,rank)
-    proposed = ref+blocks(x@v,rank)
+    change = blocks(x@v,rank)
     radii = sq(ref).sqrt()
-    residual = excess(proposed,radii)
+    residual = excess(ref,change,radii)
     e = join(residual)
     c = e@turn(v)
     cv = c@v
@@ -56,7 +59,7 @@ def contract(g,x,v,d,rank,floor):
     s = torch.where((r>tiny)&(work>0),s,0.)
     result = x-s*c
     # Evaluate the realized excess under this proposal, not just the signed cross term.
-    after = join(excess(proposed-blocks(s*cv,rank),radii))
+    after = join(excess(ref,change-blocks(s*cv,rank),radii))
     q1 = sq(after)
     xx = sq(x)
     frac = (sq(residual)>0).float().mean(-3)

@@ -74,7 +74,7 @@ def two_scores(net,seq,stage):
 class Probe:
     """The only full exit copy is an evaluator fixture and is never serialized."""
     @torch.no_grad()
-    def __init__(self,net,seq,bank,kind,seed):
+    def __init__(self,net,seq,bank,kind,seed,sides=False):
         self.kind = kind
         clone = deepcopy(net).eval()
         self.features = embed(clone,seq,kind)
@@ -88,11 +88,19 @@ class Probe:
                 self.v[names[p]] = v.clone()
                 self.rand[names[p]] = torch.linalg.qr(torch.randn(v.shape,device=v.device,generator=gen))[0]
         assert len(self.v)==sum(p.ndim in (2,4) for p in self.origin.values())
+        self.side={}
+        if sides:
+            from two_sides import unpack
+            for group,record in zip(base.group_weights(net),bank.left):
+                l,_,mask=unpack(record[1],record[2])
+                for p,q,used in zip(group,l,mask[0]):
+                    r=torch.linalg.qr(torch.randn(q.shape,device=q.device,generator=gen)).Q*used[None,:]
+                    self.side[names[p]]=(q,r)
 
     def gradient(self,net,seq):
         paras = dict(net.named_parameters())
         modes = [paras[k] for k in self.v]
-        energy = torch.zeros(len(modes),3,device="cuda",dtype=torch.float64)
+        energy = torch.zeros(len(modes),5 if self.side else 3,device="cuda",dtype=torch.float64)
         assert len(seq.valid[0])==500
         for ids in seq.valid[0].split(50):
             x,y = next(seq.evalset.batches(ids))
@@ -101,7 +109,11 @@ class Probe:
             values = []
             for k,t in zip(self.v,grad):
                 g = flat(t)
-                values.append(torch.stack([m.square().sum() for m in (g,g@self.v[k],g@self.rand[k])]))
+                blocks=[g,g@self.v[k],g@self.rand[k]]
+                if self.side:
+                    free=g-blocks[1]@self.v[k].T
+                    blocks.extend(l.T@free for l in self.side[k])
+                values.append(torch.stack([m.square().sum() for m in blocks]))
             energy.add_(torch.stack(values))
         assert torch.isfinite(energy).all()
         return dict(zip(self.v,energy.tolist()))
@@ -120,6 +132,9 @@ class Probe:
         whole = {}
         right = {}
         random = {}
+        directional = {}
+        control = {}
+        missing = {}
         for k,p in dest.items():
             assert p.data_ptr()!=current[k].data_ptr()
             mat = k in self.v
@@ -138,18 +153,32 @@ class Probe:
                 right[k] = a@v.T
                 random[k] = (b@r.T)*(a.norm()/b.norm().clamp_min(1e-25))
                 vals.extend([a.square().sum(),b.square().sum()])
+                if self.side:
+                    free=delta-right[k]
+                    l,h=self.side[k]
+                    first=l@(l.T@free)
+                    second=h@(h.T@free)
+                    directional[k]=first
+                    control[k]=second*(first.norm()/second.norm().clamp_min(1e-25))
+                    missing[k]=[first.square().sum().item()]+grads[k][3:]
             whole[k] = torch.stack(vals)
         for k,z in whole.items():
-            rows[k] = z.tolist()+grads.get(k,[])
+            rows[k] = z.tolist()+grads.get(k,[])[:3]
         edits = {"raw":two_scores(replica,seq,stage)}
-        for name,keys in list(parts.items())+[("project",list(right)),("random",list(random))]:
+        projected={"project":right,"random":random}
+        if self.side:
+            projected.update(left=directional,left_random=control)
+        for name,keys in list(parts.items())+[(key,list(value)) for key,value in projected.items()]:
             for k in keys:
-                if name in ("project","random"):
-                    flat(dest[k]).sub_((right if name=="project" else random)[k])
+                if name in projected:
+                    flat(dest[k]).sub_(projected[name][k])
                 else:
                     dest[k].copy_(self.origin[k])
             edits[name] = two_scores(replica,seq,stage)
             for k in keys:
                 dest[k].copy_(current[k])
         assert all(torch.equal(p,current[k]) for k,p in dest.items())
-        return dict(feature=sims,layer=rows,restore=edits)
+        report=dict(feature=sims,layer=rows,restore=edits)
+        if self.side:
+            report["missing"]=missing
+        return report

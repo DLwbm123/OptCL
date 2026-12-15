@@ -4,8 +4,10 @@ from history import cfg,base,MultiStep,AllExits,flat,tr,sq,norm,dot
 from response import contract
 from verify import test
 from outside import Envelope,EnvelopeStep,anchor,test_limits
+from two_sides import Bilateral,BilateralStep,test_pair
 
 outside_rules = ("radial","spectral","matched")
+side_rules = ("side","now","side_length")
 
 
 def apply(g,x,v,d,opt):
@@ -81,6 +83,8 @@ class Update(MultiStep):
 
 def create(phase,arm,net,bank,seed,stage):
     opt=phase["arms"][str(arm)]
+    if opt["rule"] in side_rules:
+        return BilateralStep(net,seed,bank.left,Bilateral(net,bank,seed,stage,opt))
     if opt["rule"] in outside_rules:
         return EnvelopeStep(net,seed,bank.left,Envelope(net,bank,seed,stage,opt))
     if opt["rule"]=="previous":
@@ -96,7 +100,7 @@ def leave(phase,arm,net,bank,stage,opt,seed):
 
 
 def validate(phase,prior):
-    result={**test(),**test_limits()}
+    result={**test(),**test_limits(),**test_pair()}
     for name,spec in phase["arms"].items():
         if spec["rule"] in ("previous","reference"):
             continue

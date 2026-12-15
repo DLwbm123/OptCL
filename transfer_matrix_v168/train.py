@@ -145,7 +145,7 @@ def run_one(phase,job,images):
         scores = evaluate(net,seq,stage)
         if phase["audit"]:
             if not stage:
-                probe = Probe(net,seq,bank,kind,seed)
+                probe = Probe(net,seq,bank,kind,seed,phase.get("sides",False))
             if stage+1 in phase["audit"]:
                 audit = probe.inspect(net,seq,stage)
                 assert audit["restore"]["raw"]==[scores[k][j] for j in [0,-1] for k in ["seen","within"]]

@@ -53,4 +53,11 @@ def test():
         z,_=contract(-x,x,v,d,1,0.)
         assert torch.allclose(z,torch.tensor([[target,1.]],**args))
     assert max_err<1e-10,max_err
-    return dict(response_checks=cases,scalar_cases=4,max_bound_error=max_err)
+    # A large old response and a tiny aligned step give equal FP32 radii under
+    # direct subtraction. The signed increment still resolves their difference.
+    from response import excess
+    a=torch.ones(1,1,dtype=torch.float32)
+    dx=torch.full_like(a,1e-8)
+    assert (a+dx).item()==1. and abs(excess(a,dx,a).item()-1e-8)<1e-14
+    assert excess(a,-dx,a).item()==0.
+    return dict(response_checks=cases,scalar_cases=4,max_bound_error=max_err,small_step=True)

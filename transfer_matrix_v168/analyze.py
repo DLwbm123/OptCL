@@ -55,7 +55,7 @@ def load(n):
                 assert v["history_count"]==i-1 and v["prior_rank"]==8*(i-1)
                 keys = ["signature_error","previous_turn_error"]
                 spec = None if n==0 else phase["arms"][str(a)]
-                if not spec or spec["rule"] in ("previous","radial","spectral","matched"):
+                if not spec or spec["rule"] in ("previous","radial","spectral","matched","side","now","side_length"):
                     keys+=["slope_error","current_error"]
                 else:
                     keys+=["work_error","excess_error","distance_error","matching_error"]
@@ -63,6 +63,9 @@ def load(n):
                 if "outside" in v:
                     z=v["outside"]
                     assert z["count"] and max(z[k] for k in ("span_error","norm_error","increase_error","floor_error"))<1e-4
+                if "side" in v:
+                    z=v["side"]
+                    assert z["kept"] and max(z[k] for k in ("span_error","slope_error","matching_error","objective_error"))<1e-4
                 if not n:
                     assert len(b["trace"])==[20,49][m]
                 if i in phase["audit"]:
@@ -119,6 +122,13 @@ def evidence(r):
         for j,(cos,cka) in enumerate(q["feature"]):
             yield "feature",dict(stage=b["stage"],index=j,cos=cos,cka=cka)
         z=q["layer"]
+        if "missing" in q:
+            a=[(z[k],v) for k,v in q["missing"].items()]
+            m,g=sum(r[1] for r,v in a),sum(r[4] for r,v in a)
+            yield "left",dict(stage=b["stage"],left_move=100*sum(v[0] for r,v in a)/m,
+                        left_grad=100*sum(v[1] for r,v in a)/g,
+                        right_move=100*sum(r[2] for r,v in a)/m,right_grad=100*sum(r[5] for r,v in a)/g,
+                        random_grad=100*sum(v[2] for r,v in a)/g)
         for group,entries in (("matrix",[v for v in z.values() if len(v)==7]),
                               ("aux",[v for v in z.values() if len(v)==2]),
                               ("token",[v for k,v in z.items() if k.endswith(("pos_embedding","class_token"))]),
@@ -163,6 +173,8 @@ def analyze(n):
         for name,row in evidence(r):
             tables[name].append(dict(**key,**row))
         for stage in r["stages"]:
+            if "side" in stage.get("verify",{}):
+                tables["side"].append(dict(**key,stage=stage["stage"],**stage["verify"]["side"]))
             if "outside" in stage.get("verify",{}):
                 tables["outside"].append(dict(**key,stage=stage["stage"],**stage["verify"]["outside"]))
             if "proposal" in stage.get("verify",{}):
