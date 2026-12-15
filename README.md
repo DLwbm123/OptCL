@@ -2,9 +2,11 @@
 
 本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 
-**比较优先级**　[四方法总表与逐组图](transfer_matrix_v166j/report_zh.md) 以 FOGO 为主要参照，Muon 与 Adam 为辅助对照。[FOGO 同流比较和失分分解](transfer_matrix_v166i/report_zh.md) 显示，v166g 相对 FOGO 新类高 5.37 点、旧类低 4.00 点、遗忘多 4.35 点。均分差 +0.68 点，95% 配对区间 [−0.29, +1.65]，未通过对 FOGO 的宽松门槛。
+**十任务正式结果**　[两种架构的配对表](transfer_matrix_v167i/report_zh.md) · [方法和证据汇总](paper_evidence/v167_zh.md) · [两任务新配对](transfer_matrix_v167g/report_zh.md)。CIFAR-100 两类序 × 两种子，v167i 对 FOGO 的最终准确率在 ResNet-18 高 9.12 个百分点，在 DeiT-Tiny 高 4.54 个百分点。ResNet-18 末组低 7.90 点，未通过可塑性门槛。DeiT-Tiny 通过放宽门槛，平均遗忘仍达 76.94 点。
 
-**原生矩阵优化器 v166**　[系列结论与核心代码](paper_evidence/v166_zh.md) · [24 组新配对与图表](transfer_matrix_v166g/report_zh.md) · [历史方向对照](transfer_matrix_v166h/report_zh.md)。CIFAR-100 两任务开发集上，v166g 相对 Muon 旧分高 3.62 点、新分高 0.78 点、平均遗忘少 3.42 点。对不读历史的固定日程，均分差为 +0.24 点，区间跨零。尚未验证新规则的十任务表现。
+**v166g 比较优先级**　[四方法总表与逐组图](transfer_matrix_v166j/report_zh.md) 以 FOGO 为主要参照，Muon 与 Adam 为辅助对照。[FOGO 同流比较和失分分解](transfer_matrix_v166i/report_zh.md) 显示，v166g 相对 FOGO 新类高 5.37 点、旧类低 4.00 点、遗忘多 4.35 点。均分差 +0.68 点，95% 配对区间 [−0.29, +1.65]，未通过对 FOGO 的宽松门槛。
+
+**原生矩阵优化器 v166**　[系列结论与核心代码](paper_evidence/v166_zh.md) · [24 组新配对与图表](transfer_matrix_v166g/report_zh.md) · [历史方向对照](transfer_matrix_v166h/report_zh.md)。CIFAR-100 两任务开发集上，v166g 相对 Muon 旧分高 3.62 点、新分高 0.78 点、平均遗忘少 3.42 点。对不读历史的固定日程，均分差为 +0.24 点，区间跨零。此处的 v166g 结论限于两任务开发划分。
 
 **阅读入口**　[算法、训练流程与理论边界](response_optimizer/algorithm_zh.md) · [正式十任务评价协议](cifar100_official_v56/protocol.md) · [测试前冻结的运行清单](cifar100_official_v56/lock.json) · [复算方法](cifar100_official_v56/reproduce_zh.md)
 
