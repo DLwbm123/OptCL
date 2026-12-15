@@ -47,3 +47,19 @@ python3 -B retention.py
 ```
 
 [界的复算](bounds.py)使用有左侧测量的阶段和各组留存表。[候选选择](screen.py)只使用 A、C、D、E 两条开发流的配对差。若存在新复核配置，检查候选编号、归因对照和方法设定是否对应。[判定](decision.py)分别给出各架构相对三个参照的结果和各类序、各训练种子的边际均值。新复核仅在配置带有 `confirmation` 标记时执行。[终点图](retention.py)还将候选的百类变化分解为前五组、接下来四组与最后一组的贡献，分别按 0.5、0.4、0.1 加权。三项逐对相加为百类变化。`delta_within` 与 `less_competition` 相加为旧九组变化。峰值变化减去旧九组变化为平均遗忘变化。
+
+## 补充的机制检查
+
+`python3 -B interaction.py` 根据 A、E 已有配对分解[两种预算分配的交互](allocation_zh.md)。这是事后分析，不改变入选规则。
+
+[正交坐标、无新增块与反例](symmetry.py)需要训练环境的 PyTorch 依赖和相同的模块路径。设置好 `BASE`，在本目录的 CPU 环境运行以下命令，即可复算[合成输出](results/geometry.json)。[有限步长修正](finite_step_zh.md)只在合成矩阵上检查，没有加入任何训练。单独运行 `python3 -B finite_step.py` 时只需 PyTorch。
+
+```bash
+python3 -B - <<'PY'
+import json
+import symmetry as s
+import finite_step as z
+print(json.dumps(dict(training=False,device="cpu",symmetry=s.checks(),
+    counterexample=s.counterexample(),finite=z.checks(),example=z.example()),indent=2))
+PY
+```

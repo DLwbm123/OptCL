@@ -1,0 +1,60 @@
+{
+  "training": false,
+  "device": "cpu",
+  "symmetry": {
+    "matrix_examples": 54,
+    "allocation_examples": 9,
+    "maximum_error": 6.588829537579692e-16
+  },
+  "counterexample": [
+    {
+      "initial": -1e-08,
+      "price": 0.0,
+      "existing": 1.0,
+      "new": 1.0,
+      "energy_change": 0.9999999799999999
+    },
+    {
+      "initial": 0.0,
+      "price": 2.4,
+      "existing": 0.45454545454545453,
+      "new": 1.5454545454545454,
+      "energy_change": 0.20661157024793386
+    },
+    {
+      "initial": 1e-08,
+      "price": 2.4,
+      "existing": 0.45454545454545453,
+      "new": 1.5454545454545454,
+      "energy_change": 0.20661157933884294
+    }
+  ],
+  "finite": {
+    "checked": 216,
+    "nonzero_corrections": 142,
+    "errors": {
+      "objective": 1.256290479367407e-14,
+      "derivative": 5.800915303666443e-15,
+      "descent_bound": 6.223635439356797e-15,
+      "work": 1.6656619275388725e-16,
+      "current": 1.7107369242358242e-16,
+      "norm_bound": 0.0
+    }
+  },
+  "example": {
+    "old_diagonal": [
+      1.0,
+      1.0
+    ],
+    "new_diagonal": [
+      0.5,
+      1.5
+    ],
+    "before": 0.5,
+    "after": 0.125,
+    "old_work": 2.0,
+    "new_work": 2.0,
+    "old_norm_sq": 2.0,
+    "new_norm_sq": 2.5
+  }
+}
