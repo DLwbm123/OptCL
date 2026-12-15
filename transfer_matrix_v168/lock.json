@@ -1,0 +1,63 @@
+{
+  "frozen": true,
+  "study": "Decompose persistent matrix motion, auxiliary motion and representation drift on held-out training images",
+  "primary": "oblique",
+  "reference": "fogo",
+  "parent": "transfer_matrix_v167i",
+  "dataset": "cifar100",
+  "input_size": 96,
+  "tasks": 10,
+  "classes_per_task": 10,
+  "epochs": 15,
+  "batch": 128,
+  "clip": 1,
+  "rate": 0.1,
+  "rank": 8,
+  "nu": 0.35,
+  "gamma": 1,
+  "rho": 0.85,
+  "nodes": 8,
+  "extra_nodes": 16,
+  "eps_curv": 1e-06,
+  "probe_batches": 6,
+  "microbatch": 8,
+  "omega_seed": 12937,
+  "random_seed": 33343,
+  "current_seed": 72507,
+  "window": 32,
+  "lambda": 1,
+  "cap": 0.35,
+  "history": "equal_weight_all_exits",
+  "sketch_stride": 100003,
+  "rates": [
+    5e-05,
+    5e-05,
+    5e-06
+  ],
+  "upstream": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "current_only_ce": true,
+  "freeze_old_rows": true,
+  "rehearsal": false,
+  "readout": "raw",
+  "bounds": {
+    "seconds": 14400,
+    "stop_bytes": 1000000000,
+    "records": 2500000,
+    "free": 50000000000,
+    "max_runs": 80
+  },
+  "models": [
+    "cnn",
+    "transformer"
+  ],
+  "architectures": {
+    "cnn": "ResNet-18",
+    "transformer": "DeiT-Tiny"
+  },
+  "split": "development",
+  "development": {
+    "size_train": 4500,
+    "size_eval": 500,
+    "updates": 540
+  }
+}
