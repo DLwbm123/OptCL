@@ -1,0 +1,352 @@
+{
+  "frozen": true,
+  "split": "development",
+  "dataset": "cifar100",
+  "pairs": [
+    [
+      5801,
+      470101
+    ],
+    [
+      5802,
+      470102
+    ],
+    [
+      5803,
+      470103
+    ],
+    [
+      5804,
+      470104
+    ],
+    [
+      5805,
+      470105
+    ],
+    [
+      5806,
+      470106
+    ],
+    [
+      5807,
+      470107
+    ],
+    [
+      5808,
+      470108
+    ],
+    [
+      5809,
+      470109
+    ],
+    [
+      5810,
+      470110
+    ],
+    [
+      5811,
+      470111
+    ],
+    [
+      5812,
+      470112
+    ],
+    [
+      5813,
+      470113
+    ],
+    [
+      5814,
+      470114
+    ],
+    [
+      5815,
+      470115
+    ],
+    [
+      5816,
+      470116
+    ],
+    [
+      5817,
+      470117
+    ],
+    [
+      5818,
+      470118
+    ],
+    [
+      5819,
+      470119
+    ],
+    [
+      5820,
+      470120
+    ],
+    [
+      5821,
+      470121
+    ],
+    [
+      5822,
+      470122
+    ],
+    [
+      5823,
+      470123
+    ],
+    [
+      5824,
+      470124
+    ]
+  ],
+  "steps": [
+    540,
+    495
+  ],
+  "epochs": 15,
+  "batch": 128,
+  "clip": 1,
+  "rate": 0.1,
+  "rank": 8,
+  "nu": 0.35,
+  "gamma": 1,
+  "nodes": 8,
+  "probe_batches": 6,
+  "relative_delta": 0.0005,
+  "eps_curv": 0.000001,
+  "arms": [
+    "adaptive",
+    "retain",
+    "oblique",
+    "delay",
+    "path",
+    "energy16",
+    "consensus",
+    "split",
+    "split_zero",
+    "unsplit",
+    "fresh_only",
+    "no_current"
+  ],
+  "external": [
+    "fogo",
+    "muon",
+    "adam"
+  ],
+  "gate": {
+    "old": 0.5,
+    "new": -1,
+    "avg": 0,
+    "win": 13
+  },
+  "bounds": {
+    "seconds": 72000,
+    "stop_bytes": 4000000000,
+    "records": 100000000,
+    "limit": 50000000000
+  },
+  "check_steps": [
+    1,
+    25,
+    150,
+    495
+  ],
+  "microbatch": 8,
+  "extra_nodes": 16,
+  "study": "Fresh paired confirmation of matrix response control and conditional affine extensions",
+  "primary": "oblique",
+  "reference": "fogo",
+  "speed": "graph",
+  "parent": "transfer_matrix_v166g",
+  "rho": 0.85,
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 651209
+  },
+  "omega_seed": 12937,
+  "random_seed": 33343,
+  "secondary": [
+    "muon",
+    "adam"
+  ],
+  "previous": "adaptive",
+  "fit": [
+    4500,
+    4200
+  ],
+  "valid": [
+    500,
+    500
+  ],
+  "input_size": 96,
+  "series": "transfer_matrix_v167",
+  "figure_label": "v167b",
+  "comparisons": [
+    [
+      "oblique",
+      "fogo"
+    ],
+    [
+      "oblique",
+      "muon"
+    ],
+    [
+      "oblique",
+      "adam"
+    ],
+    [
+      "oblique",
+      "adaptive"
+    ],
+    [
+      "oblique",
+      "retain"
+    ],
+    [
+      "oblique",
+      "path"
+    ],
+    [
+      "oblique",
+      "split"
+    ],
+    [
+      "path",
+      "fogo"
+    ],
+    [
+      "path",
+      "muon"
+    ],
+    [
+      "path",
+      "adam"
+    ],
+    [
+      "path",
+      "adaptive"
+    ],
+    [
+      "path",
+      "retain"
+    ],
+    [
+      "path",
+      "oblique"
+    ],
+    [
+      "path",
+      "split"
+    ],
+    [
+      "split",
+      "fogo"
+    ],
+    [
+      "split",
+      "muon"
+    ],
+    [
+      "split",
+      "adam"
+    ],
+    [
+      "split",
+      "adaptive"
+    ],
+    [
+      "split",
+      "retain"
+    ],
+    [
+      "split",
+      "oblique"
+    ],
+    [
+      "split",
+      "path"
+    ],
+    [
+      "oblique",
+      "delay"
+    ],
+    [
+      "path",
+      "energy16"
+    ],
+    [
+      "adaptive",
+      "fogo"
+    ],
+    [
+      "retain",
+      "fogo"
+    ],
+    [
+      "split",
+      "unsplit"
+    ],
+    [
+      "split",
+      "split_zero"
+    ],
+    [
+      "split",
+      "consensus"
+    ],
+    [
+      "split",
+      "fresh_only"
+    ],
+    [
+      "split",
+      "no_current"
+    ],
+    [
+      "consensus",
+      "fogo"
+    ],
+    [
+      "consensus",
+      "adaptive"
+    ]
+  ],
+  "verify": [
+    "oblique",
+    "path",
+    "split"
+  ],
+  "fresh_pairs": true,
+  "use_path": true,
+  "use_split": true,
+  "use_agreement": true,
+  "trace": false,
+  "reuse": false,
+  "cache": false,
+  "window": 32,
+  "current_seed": 72507,
+  "weak": 0.0001,
+  "relax": 0.015625,
+  "trace_seed": 75329,
+  "lambda": 1,
+  "cap": 0.35,
+  "velocity_seed": 110129,
+  "extra_seed": 83119,
+  "sign_seed": 98127,
+  "adam_rate": 0.000025,
+  "rates": [
+    0.00005,
+    0.00005,
+    0.000005
+  ],
+  "upstream": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "checks": [
+    "transfer_matrix_v167",
+    "transfer_matrix_v167b",
+    "transfer_matrix_v167c",
+    "transfer_matrix_v167d",
+    "transfer_matrix_v167e",
+    "transfer_matrix_v167f"
+  ]
+}
