@@ -1,0 +1,4847 @@
+{
+  "phase": 2,
+  "job": [
+    1,
+    0,
+    10
+  ],
+  "model": "transformer",
+  "order": 6121,
+  "seed": 491201,
+  "split": "development",
+  "device": 6,
+  "classes": [
+    [
+      8,
+      88,
+      71,
+      29,
+      1,
+      45,
+      76,
+      89,
+      82,
+      30
+    ],
+    [
+      31,
+      28,
+      85,
+      73,
+      22,
+      15,
+      19,
+      44,
+      83,
+      52
+    ],
+    [
+      40,
+      97,
+      78,
+      21,
+      96,
+      38,
+      94,
+      98,
+      24,
+      33
+    ],
+    [
+      72,
+      3,
+      92,
+      64,
+      50,
+      37,
+      0,
+      51,
+      91,
+      63
+    ],
+    [
+      61,
+      47,
+      81,
+      4,
+      58,
+      32,
+      27,
+      56,
+      36,
+      35
+    ],
+    [
+      67,
+      70,
+      7,
+      20,
+      48,
+      13,
+      5,
+      17,
+      74,
+      86
+    ],
+    [
+      62,
+      26,
+      39,
+      9,
+      10,
+      18,
+      25,
+      84,
+      42,
+      57
+    ],
+    [
+      60,
+      46,
+      59,
+      93,
+      90,
+      23,
+      49,
+      16,
+      95,
+      80
+    ],
+    [
+      54,
+      68,
+      53,
+      65,
+      41,
+      69,
+      43,
+      55,
+      77,
+      14
+    ],
+    [
+      75,
+      11,
+      6,
+      79,
+      12,
+      2,
+      87,
+      34,
+      66,
+      99
+    ]
+  ],
+  "elapsed": 398.8376446561888,
+  "stages": [
+    {
+      "stage": 1,
+      "steps": 540,
+      "frozen": 0,
+      "loop": 30.447989044710994,
+      "boundary": 5.198812761344016,
+      "peak": 734371840,
+      "state": 2740676,
+      "seen": [
+        464
+      ],
+      "within": [
+        464
+      ],
+      "groups": [
+        [
+          500
+        ]
+      ]
+    },
+    {
+      "stage": 2,
+      "steps": 540,
+      "frozen": 10,
+      "loop": 31.240725623443723,
+      "boundary": 4.581991813145578,
+      "peak": 830550528,
+      "state": 5481352,
+      "seen": [
+        253,
+        437
+      ],
+      "within": [
+        422,
+        443
+      ],
+      "groups": [
+        [
+          266,
+          234
+        ],
+        [
+          17,
+          483
+        ]
+      ],
+      "verify": {
+        "history_count": 1,
+        "signature_error": 1.0728836059570312e-06,
+        "slope_error": 5.67716114119321e-08,
+        "current_error": 2.434767907288915e-07,
+        "previous_turn_error": 2.0369844833112438e-07,
+        "active_rank": 8,
+        "prior_rank": 8,
+        "side": {
+          "kept": 392,
+          "possible": 392,
+          "xx": 0.6726803209889608,
+          "zz": 0.6987841085437816,
+          "change": 0.020449125600637812,
+          "before": 0.08893338064869333,
+          "proposed": 0.03282778246977407,
+          "actual": 0.03282778246977407,
+          "capped": 0.0,
+          "work": 11.237813365147762,
+          "final_work": 11.237813329961806,
+          "span_error": 1.9378887827770086e-07,
+          "slope_error": 1.071822239850917e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      },
+      "probe": {
+        "feature": [
+          [
+            0.9933900237083435,
+            0.9984328746795654
+          ],
+          [
+            0.9972153902053833,
+            0.9422814846038818
+          ],
+          [
+            0.9975486397743225,
+            0.9073587656021118
+          ],
+          [
+            0.9978411197662354,
+            0.9334431290626526
+          ],
+          [
+            0.9965971112251282,
+            0.9281800985336304
+          ],
+          [
+            0.9940589666366577,
+            0.923639714717865
+          ],
+          [
+            0.9940763115882874,
+            0.911500871181488
+          ],
+          [
+            0.988911509513855,
+            0.8845726847648621
+          ],
+          [
+            0.9830835461616516,
+            0.8729893565177917
+          ],
+          [
+            0.9706835746765137,
+            0.8226856589317322
+          ],
+          [
+            0.8755873441696167,
+            0.7768833041191101
+          ],
+          [
+            0.7802692651748657,
+            0.7745497226715088
+          ],
+          [
+            0.6120988726615906,
+            0.7267661690711975
+          ],
+          [
+            0.6209738254547119,
+            0.7755700945854187
+          ]
+        ],
+        "layer": {
+          "trunk.class_token": [
+            80.64151000976562,
+            1.0143099643755704e-05
+          ],
+          "trunk.conv_proj.weight": [
+            165.20703125,
+            0.5161960124969482,
+            0.00018702619126997888,
+            0.006314385216683149,
+            4656.731353759766,
+            3581.3902587890625,
+            67.5924813747406
+          ],
+          "trunk.conv_proj.bias": [
+            81.9253158569336,
+            4.035017263959162e-05
+          ],
+          "trunk.encoder.pos_embedding": [
+            2545.95751953125,
+            0.00010299187124473974
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_1.weight": [
+            224.76486206054688,
+            0.000592896481975913
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_1.bias": [
+            31.150800704956055,
+            0.00023725951905362308
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_weight": [
+            367.23529052734375,
+            0.031525082886219025,
+            3.0711595400134684e-07,
+            0.0004131383029744029,
+            484.2587699890137,
+            120.92892527580261,
+            7.007181368768215
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_bias": [
+            103.5074462890625,
+            8.93868418643251e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.weight": [
+            137.01443481445312,
+            0.027619775384664536,
+            6.2777380662737414e-06,
+            0.0010558379581198096,
+            339.98536491394043,
+            207.24162578582764,
+            14.061854392290115
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.bias": [
+            32.88999557495117,
+            8.370812429348007e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_2.weight": [
+            482.50531005859375,
+            2.0833296730415896e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_2.bias": [
+            53.142295837402344,
+            2.2937520043342374e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.weight": [
+            385.9612121582031,
+            0.049421414732933044,
+            4.993187729951387e-08,
+            0.0005691248225048184,
+            725.8460483551025,
+            137.98160886764526,
+            8.612206533551216
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.bias": [
+            520.4087524414062,
+            2.8022046535625122e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.weight": [
+            265.14453125,
+            0.07776788622140884,
+            5.181951934218887e-08,
+            0.0007841471233405173,
+            928.4110298156738,
+            245.36030960083008,
+            8.412166684865952
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.bias": [
+            47.55142593383789,
+            5.446468276204541e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_1.weight": [
+            208.7498779296875,
+            2.416211282252334e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_1.bias": [
+            27.28833770751953,
+            1.3413437045528553e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_weight": [
+            396.7518005371094,
+            0.018127989023923874,
+            3.8235654642448935e-09,
+            0.0002635075943544507,
+            218.82789707183838,
+            26.52591961622238,
+            3.226170130074024
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_bias": [
+            99.7244644165039,
+            2.0212533854646608e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.weight": [
+            85.94577026367188,
+            0.023022044450044632,
+            2.421306817268487e-07,
+            0.0009149711113423109,
+            316.5770072937012,
+            109.01454472541809,
+            11.723468452692032
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.bias": [
+            19.591148376464844,
+            7.102708332240582e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_2.weight": [
+            317.31268310546875,
+            1.3049742847215384e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_2.bias": [
+            17.178407669067383,
+            1.3305565516930073e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.weight": [
+            377.14935302734375,
+            0.039355259388685226,
+            9.369612641307867e-09,
+            0.000384758721338585,
+            398.44779682159424,
+            46.88219881057739,
+            4.029553174972534
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.bias": [
+            361.68316650390625,
+            2.202714495069813e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.weight": [
+            296.1639404296875,
+            0.0314328633248806,
+            4.1283232832256544e-08,
+            0.0003290841414127499,
+            286.2465991973877,
+            117.26209211349487,
+            2.354701519012451
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.bias": [
+            11.339031219482422,
+            6.091279647080228e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_1.weight": [
+            230.67550659179688,
+            3.590975029510446e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_1.bias": [
+            24.1771297454834,
+            1.5094698028406128e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_weight": [
+            366.3921203613281,
+            0.025769177824258804,
+            5.477833298073165e-09,
+            0.0003981327754445374,
+            270.71744298934937,
+            34.4829985499382,
+            3.724138744175434
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_bias": [
+            100.92304229736328,
+            2.35553270613309e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.weight": [
+            68.3389892578125,
+            0.023110169917345047,
+            7.124231160560157e-08,
+            0.0009495634003542364,
+            242.76324892044067,
+            93.29126060009003,
+            9.767071962356567
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.bias": [
+            11.070536613464355,
+            9.732221951708198e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_2.weight": [
+            338.5232849121094,
+            1.9629758753580973e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_2.bias": [
+            11.369924545288086,
+            1.4888330042595044e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.weight": [
+            340.6274108886719,
+            0.05693914741277695,
+            6.1519171978829945e-09,
+            0.000666980049572885,
+            496.8912525177002,
+            64.8500018119812,
+            5.0908846110105515
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.bias": [
+            336.11468505859375,
+            3.373549407115206e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.weight": [
+            293.8852844238281,
+            0.04423743486404419,
+            2.3302101581634815e-08,
+            0.00048778619384393096,
+            373.17555141448975,
+            160.5502233505249,
+            2.768446683883667
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.bias": [
+            6.064070701599121,
+            0.00014869862934574485
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_1.weight": [
+            304.9385986328125,
+            1.0292647857568227e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_1.bias": [
+            19.949033737182617,
+            1.1103094038844574e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_weight": [
+            331.7760314941406,
+            0.03366880118846893,
+            4.392541885778201e-09,
+            0.0005285024526529014,
+            316.321138381958,
+            46.48660361766815,
+            4.7783962190151215
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_bias": [
+            54.107791900634766,
+            3.406519681448117e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.weight": [
+            84.64097595214844,
+            0.0288497693836689,
+            5.501074440417142e-08,
+            0.0012953641125932336,
+            283.1408414840698,
+            140.5806760787964,
+            12.28910505771637
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.bias": [
+            7.34339714050293,
+            0.00010216345253866166
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_2.weight": [
+            326.30133056640625,
+            7.725133400526829e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_2.bias": [
+            14.12120532989502,
+            1.2578613677760586e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.weight": [
+            335.6359558105469,
+            0.07170848548412323,
+            5.014619830490119e-09,
+            0.0007095574401319027,
+            572.3638896942139,
+            62.26827597618103,
+            7.435832679271698
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.bias": [
+            328.7629699707031,
+            2.9471040761563927e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.weight": [
+            292.2693786621094,
+            0.05588338524103165,
+            1.0040641029718245e-07,
+            0.0005598782445304096,
+            415.186128616333,
+            214.23687028884888,
+            3.365172579884529
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.bias": [
+            4.607125282287598,
+            0.00014244609337765723
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_1.weight": [
+            311.82928466796875,
+            1.3089470485283528e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_1.bias": [
+            21.105731964111328,
+            9.329803106084e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_weight": [
+            319.2254638671875,
+            0.03632410615682602,
+            8.49198578123378e-09,
+            0.0005004588165320456,
+            298.09564876556396,
+            53.9435413479805,
+            4.034819908440113
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_bias": [
+            70.21564483642578,
+            2.4574339477112517e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.weight": [
+            86.74514770507812,
+            0.026946693658828735,
+            1.1530359245170985e-07,
+            0.0011615364346653223,
+            218.9161262512207,
+            113.54523944854736,
+            7.586036950349808
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.bias": [
+            8.28842544555664,
+            7.158298831200227e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_2.weight": [
+            323.0158386230469,
+            6.800529718020698e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_2.bias": [
+            12.511744499206543,
+            7.696964530623518e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.weight": [
+            342.0644226074219,
+            0.06362734735012054,
+            4.17461265556085e-09,
+            0.0006148606771603227,
+            462.38154888153076,
+            50.2876763343811,
+            4.342711418867111
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.bias": [
+            347.975830078125,
+            2.1860025299247354e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.weight": [
+            322.3196716308594,
+            0.0431036576628685,
+            1.2285484629614984e-08,
+            0.0004430035478435457,
+            279.61987495422363,
+            105.53446006774902,
+            2.192343570291996
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.bias": [
+            5.344620227813721,
+            8.982720464700833e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_1.weight": [
+            289.257568359375,
+            1.2455655451049097e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_1.bias": [
+            16.767948150634766,
+            8.18367516330909e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_weight": [
+            316.1001281738281,
+            0.028369728475809097,
+            4.259156582975265e-09,
+            0.0003413838567212224,
+            218.82358503341675,
+            34.69155693054199,
+            3.037182539701462
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_bias": [
+            70.39813232421875,
+            2.424813101242762e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.weight": [
+            84.32496643066406,
+            0.03098265826702118,
+            8.757353953114944e-08,
+            0.0013001409824937582,
+            241.88910293579102,
+            141.31009078025818,
+            6.057041510939598
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.bias": [
+            8.087165832519531,
+            8.123174484353513e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_2.weight": [
+            329.12744140625,
+            1.5739777154522017e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_2.bias": [
+            14.720627784729004,
+            1.12575689854566e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.weight": [
+            341.30126953125,
+            0.07135825604200363,
+            7.056749407041707e-09,
+            0.000738794740755111,
+            483.7319164276123,
+            67.04444468021393,
+            4.956508561968803
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.bias": [
+            331.0940246582031,
+            2.564974238339346e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.weight": [
+            360.69659423828125,
+            0.07094697654247284,
+            4.0844957993613207e-07,
+            0.000856028578709811,
+            463.7654151916504,
+            320.0126953125,
+            6.053054064512253
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.bias": [
+            4.722105979919434,
+            0.00011411822924856097
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_1.weight": [
+            279.62451171875,
+            7.051752618281171e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_1.bias": [
+            21.195024490356445,
+            1.077642446034588e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_weight": [
+            301.4546203613281,
+            0.04112113267183304,
+            1.3788033470518712e-07,
+            0.0006478322320617735,
+            252.54436492919922,
+            53.22075974941254,
+            4.715143263339996
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_bias": [
+            75.09117126464844,
+            2.4497985577909276e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.weight": [
+            93.36753845214844,
+            0.03978497534990311,
+            2.358919886091826e-07,
+            0.0014368453994393349,
+            207.36052703857422,
+            117.4139518737793,
+            9.417193830013275
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.bias": [
+            6.89217472076416,
+            6.50715664960444e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_2.weight": [
+            332.4660339355469,
+            2.4927352569648065e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_2.bias": [
+            16.599029541015625,
+            1.1135918612126261e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.weight": [
+            332.69976806640625,
+            0.09312132000923157,
+            4.674470588383883e-09,
+            0.0010243034921586514,
+            454.96632957458496,
+            63.36395502090454,
+            5.795544788241386
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.bias": [
+            303.47894287109375,
+            2.6984827854903415e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.weight": [
+            446.02801513671875,
+            0.0578417144715786,
+            2.1689638174393622e-07,
+            0.0006260139052756131,
+            260.33123683929443,
+            136.6817922592163,
+            2.7353215888142586
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.bias": [
+            4.06977653503418,
+            7.944612298160791e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_1.weight": [
+            264.405029296875,
+            1.2863773008575663e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_1.bias": [
+            21.595836639404297,
+            1.1964143595832866e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_weight": [
+            314.23974609375,
+            0.04079814255237579,
+            4.779770357288271e-09,
+            0.0006026458577252924,
+            179.9418168067932,
+            43.821030616760254,
+            2.705863744020462
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_bias": [
+            80.3798599243164,
+            2.5397661374881864e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.weight": [
+            85.37619018554688,
+            0.03214963153004646,
+            6.263530138994611e-08,
+            0.001537152798846364,
+            123.80949592590332,
+            58.06584274768829,
+            4.997584715485573
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.bias": [
+            4.361227989196777,
+            6.0590304201468825e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_2.weight": [
+            472.1067810058594,
+            1.0276979992340785e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_2.bias": [
+            24.50994873046875,
+            8.056055776251014e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.weight": [
+            300.9288330078125,
+            0.07121501863002777,
+            1.6802355062850438e-09,
+            0.0007789151859469712,
+            277.2921257019043,
+            34.47436857223511,
+            2.554401509463787
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.bias": [
+            289.99102783203125,
+            1.5757479559397325e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.weight": [
+            514.9371948242188,
+            0.03057374618947506,
+            1.7093578108529073e-08,
+            0.00034804741153493524,
+            98.32820081710815,
+            32.26017868518829,
+            0.8764641284942627
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.bias": [
+            4.018667221069336,
+            5.031944965594448e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_1.weight": [
+            294.57763671875,
+            4.170852844254114e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_1.bias": [
+            21.0123291015625,
+            8.605807124695275e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_weight": [
+            302.65924072265625,
+            0.05228767544031143,
+            3.0011926277495604e-09,
+            0.0007697173859924078,
+            168.9934549331665,
+            38.13565921783447,
+            2.86724191904068
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_bias": [
+            76.54347229003906,
+            2.2144493414089084e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.weight": [
+            91.51837158203125,
+            0.04001934081315994,
+            1.7767720805750287e-07,
+            0.0013552210293710232,
+            113.70745396614075,
+            67.41199493408203,
+            3.1439653486013412
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.bias": [
+            2.610506057739258,
+            4.605764843290672e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_2.weight": [
+            903.63623046875,
+            2.5073893539229175e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_2.bias": [
+            39.0667839050293,
+            2.465342276991578e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.weight": [
+            332.9532470703125,
+            0.06247035413980484,
+            1.6479773101707451e-09,
+            0.000673558795824647,
+            166.95950269699097,
+            20.359553694725037,
+            1.544138502329588
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.bias": [
+            314.7869873046875,
+            7.733536222076509e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.weight": [
+            601.6783447265625,
+            0.02685561217367649,
+            3.801820191995375e-09,
+            0.00029348547104746103,
+            60.49308395385742,
+            26.7713702917099,
+            0.5534477476030588
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.bias": [
+            4.013971328735352,
+            4.1044226236408576e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_1.weight": [
+            280.0581359863281,
+            2.1112322428962216e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_1.bias": [
+            21.35789680480957,
+            9.526300345896743e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_weight": [
+            285.02423095703125,
+            0.042528390884399414,
+            6.994675505467285e-09,
+            0.0005293103167787194,
+            110.80500555038452,
+            26.009260952472687,
+            1.905426599085331
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_bias": [
+            80.06977844238281,
+            2.411285458947532e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.weight": [
+            101.78692626953125,
+            0.03611888363957405,
+            5.186041818205922e-08,
+            0.0014692803379148245,
+            75.06315898895264,
+            39.94353950023651,
+            3.6082348227500916
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.bias": [
+            3.045254707336426,
+            5.606345075648278e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_2.weight": [
+            728.985595703125,
+            1.3996291272633243e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_2.bias": [
+            25.382770538330078,
+            2.321959527762374e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.weight": [
+            316.23345947265625,
+            0.028875144198536873,
+            5.267909441997176e-10,
+            0.0003227351699024439,
+            66.95740246772766,
+            8.498641788959503,
+            0.6552231833338737
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.bias": [
+            311.32464599609375,
+            5.60180114916875e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.weight": [
+            427.4765930175781,
+            0.019700627774000168,
+            4.468674674740214e-08,
+            0.0002289912517881021,
+            34.619287967681885,
+            18.700953125953674,
+            0.36382764764130116
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.bias": [
+            6.0660505294799805,
+            4.4394502765499055e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_1.weight": [
+            257.5460205078125,
+            1.2372708624752704e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_1.bias": [
+            20.83493995666504,
+            1.402090765623143e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_weight": [
+            255.68310546875,
+            0.0680135115981102,
+            1.248983494406275e-08,
+            0.001058737630955875,
+            112.70815658569336,
+            30.02881407737732,
+            1.7252616956830025
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_bias": [
+            75.82656860351562,
+            3.161378117511049e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.weight": [
+            124.37763977050781,
+            0.05358867347240448,
+            3.008430127238171e-08,
+            0.0025282171554863453,
+            80.56706285476685,
+            33.45572376251221,
+            4.619715973734856
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.bias": [
+            4.296135425567627,
+            5.2325303840916604e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_2.weight": [
+            497.3419494628906,
+            1.9320027604408097e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_2.bias": [
+            22.961566925048828,
+            2.3127818167267833e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.weight": [
+            329.87689208984375,
+            0.02208331786096096,
+            3.899265355045145e-10,
+            0.00020294822752475739,
+            44.38709032535553,
+            5.968756839632988,
+            0.42619665153324604
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.bias": [
+            393.6408386230469,
+            5.1957049436168745e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.weight": [
+            388.36212158203125,
+            0.013848906382918358,
+            1.1862552717900599e-08,
+            0.00013699624105356634,
+            20.67874652147293,
+            10.030288845300674,
+            0.2859740545973182
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.bias": [
+            4.20463752746582,
+            4.731747685582377e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_1.weight": [
+            235.3626708984375,
+            1.3747010598308407e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_1.bias": [
+            21.079023361206055,
+            3.1192896130960435e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_weight": [
+            260.5091247558594,
+            0.07708544284105301,
+            7.097026522018268e-09,
+            0.0011273534037172794,
+            116.49980926513672,
+            43.28300702571869,
+            1.4021180719137192
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_bias": [
+            90.67413330078125,
+            4.955796612193808e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.weight": [
+            150.06002807617188,
+            0.035945288836956024,
+            3.887873489816229e-08,
+            0.001662992755882442,
+            37.01136064529419,
+            12.39029312133789,
+            1.7332315742969513
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.bias": [
+            4.494993209838867,
+            7.26089856470935e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_2.weight": [
+            371.8371276855469,
+            4.321225787862204e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_2.bias": [
+            18.276121139526367,
+            4.4989837988396175e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.weight": [
+            345.605224609375,
+            0.03407154232263565,
+            4.3782666381275703e-10,
+            0.0003911056846845895,
+            36.921026825904846,
+            10.450882583856583,
+            0.3846832402050495
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.bias": [
+            451.203369140625,
+            9.641864380682819e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.weight": [
+            309.93695068359375,
+            0.03238235041499138,
+            1.3557992950552489e-08,
+            0.0002642640902195126,
+            28.25758469104767,
+            9.755863904953003,
+            0.32440926507115364
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.bias": [
+            4.744466781616211,
+            5.530935595743358e-05
+          ],
+          "trunk.encoder.ln.weight": [
+            749.3098754882812,
+            1.603780583536718e-05
+          ],
+          "trunk.encoder.ln.bias": [
+            24.21683692932129,
+            8.484971090183535e-07
+          ]
+        },
+        "restore": {
+          "raw": [
+            253,
+            422,
+            437,
+            443
+          ],
+          "all": [
+            463,
+            464,
+            9,
+            113
+          ],
+          "aux": [
+            277,
+            425,
+            432,
+            441
+          ],
+          "r0": [
+            263,
+            435,
+            435,
+            441
+          ],
+          "token": [
+            252,
+            421,
+            435,
+            443
+          ],
+          "matrix": [
+            464,
+            465,
+            10,
+            124
+          ],
+          "vector": [
+            277,
+            426,
+            433,
+            442
+          ],
+          "r1": [
+            371,
+            443,
+            369,
+            420
+          ],
+          "r2": [
+            420,
+            454,
+            290,
+            404
+          ],
+          "r3": [
+            419,
+            430,
+            180,
+            399
+          ],
+          "project": [
+            253,
+            421,
+            434,
+            440
+          ],
+          "random": [
+            252,
+            422,
+            438,
+            444
+          ],
+          "left": [
+            398,
+            449,
+            357,
+            430
+          ],
+          "left_random": [
+            276,
+            426,
+            428,
+            439
+          ]
+        },
+        "missing": {
+          "trunk.conv_proj.weight": [
+            0.025754790753126144,
+            185.11404991149902,
+            43.493850111961365
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_weight": [
+            0.003619376104325056,
+            287.56136655807495,
+            18.494759887456894
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.weight": [
+            0.001089352066628635,
+            16.43210405111313,
+            5.301862172782421
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.weight": [
+            0.0028217241633683443,
+            192.49807262420654,
+            22.912599503993988
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.weight": [
+            0.001923965523019433,
+            133.8573613166809,
+            28.875137627124786
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_weight": [
+            0.0014627485070377588,
+            105.84202241897583,
+            8.519192278385162
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.weight": [
+            0.0006412662332877517,
+            38.180001854896545,
+            9.538221016526222
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.weight": [
+            0.0016202250262722373,
+            129.6010513305664,
+            14.04240107536316
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.weight": [
+            0.0006670214934274554,
+            23.473461866378784,
+            6.9528893530368805
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_weight": [
+            0.0021707192063331604,
+            122.85379576683044,
+            12.867859244346619
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.weight": [
+            0.0004834235878661275,
+            18.2185221016407,
+            6.007937997579575
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.weight": [
+            0.0019453993299975991,
+            173.27735137939453,
+            24.651160955429077
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.weight": [
+            0.0008561868453398347,
+            28.776630461215973,
+            9.522514522075653
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_weight": [
+            0.0019444790668785572,
+            156.23629903793335,
+            10.783650070428848
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.weight": [
+            0.0006404519081115723,
+            21.582990407943726,
+            6.211997538805008
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.weight": [
+            0.002907960908487439,
+            248.67047119140625,
+            18.655904829502106
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.weight": [
+            0.0012231427244842052,
+            30.53294140100479,
+            8.120033219456673
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_weight": [
+            0.001884494093246758,
+            133.7599687576294,
+            14.310839474201202
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.weight": [
+            0.0007215588120743632,
+            21.921854555606842,
+            4.490912646055222
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.weight": [
+            0.002933808835223317,
+            222.10394763946533,
+            16.934832394123077
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.weight": [
+            0.0010601733811199665,
+            32.23694145679474,
+            7.544621393084526
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_weight": [
+            0.0014447602443397045,
+            122.43223810195923,
+            6.1908067017793655
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.weight": [
+            0.0011014549527317286,
+            33.55925977230072,
+            4.407924026250839
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.weight": [
+            0.003615270834416151,
+            249.2063479423523,
+            12.45506152510643
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.weight": [
+            0.00228982069529593,
+            36.52546048164368,
+            6.410788655281067
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_weight": [
+            0.0022291461937129498,
+            125.99825763702393,
+            7.262508854269981
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.weight": [
+            0.0012380123371258378,
+            24.412424623966217,
+            3.2350877225399017
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.weight": [
+            0.004645999986678362,
+            235.53407764434814,
+            13.451252341270447
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.weight": [
+            0.0016625078860670328,
+            32.968321323394775,
+            5.064389944076538
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_weight": [
+            0.002270626602694392,
+            84.0253369808197,
+            7.138645589351654
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.weight": [
+            0.0008599178399890661,
+            18.966479539871216,
+            2.423469625413418
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.weight": [
+            0.0038760104216635227,
+            148.89132022857666,
+            11.11003652215004
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.weight": [
+            0.0008232229156419635,
+            19.67955732345581,
+            2.923426628112793
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_weight": [
+            0.0024860966950654984,
+            86.44116687774658,
+            3.085568279027939
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.weight": [
+            0.0008749300031922758,
+            16.537953794002533,
+            1.7313621863722801
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.weight": [
+            0.0030605958309024572,
+            87.18747735023499,
+            9.066538333892822
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.weight": [
+            0.0005686669610440731,
+            10.468321204185486,
+            1.4500751197338104
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_weight": [
+            0.0021927724592387676,
+            52.97629117965698,
+            3.440793961286545
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.weight": [
+            0.000769619015045464,
+            14.171154022216797,
+            1.5731722936034203
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.weight": [
+            0.001382890623062849,
+            32.24796223640442,
+            3.3142871260643005
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.weight": [
+            0.00033595479908399284,
+            5.463533565402031,
+            0.7968498021364212
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_weight": [
+            0.0032576709054410458,
+            41.21750843524933,
+            4.299361824989319
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.weight": [
+            0.000892623676918447,
+            20.302102267742157,
+            1.559372566640377
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.weight": [
+            0.0013409598032012582,
+            19.485912799835205,
+            1.6026042252779007
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.weight": [
+            0.00020340998889878392,
+            4.465016707777977,
+            0.477173725143075
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_weight": [
+            0.003620999166741967,
+            36.13627779483795,
+            2.7585794776678085
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.weight": [
+            0.0005953888176009059,
+            16.62048876285553,
+            1.0333200581371784
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.weight": [
+            0.002171926898881793,
+            8.424132406711578,
+            0.8300679251551628
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.weight": [
+            0.0003940955502912402,
+            16.52225959300995,
+            0.9685093872249126
+          ]
+        }
+      }
+    },
+    {
+      "stage": 3,
+      "steps": 540,
+      "frozen": 20,
+      "loop": 29.959470639005303,
+      "boundary": 4.656802562996745,
+      "peak": 842740224,
+      "state": 8222028,
+      "seen": [
+        115,
+        216,
+        436
+      ],
+      "within": [
+        368,
+        415,
+        452
+      ],
+      "groups": [
+        [
+          122,
+          127,
+          251
+        ],
+        [
+          13,
+          230,
+          257
+        ],
+        [
+          5,
+          13,
+          482
+        ]
+      ],
+      "verify": {
+        "history_count": 2,
+        "signature_error": 5.960464477539062e-07,
+        "slope_error": 4.3062467369736623e-08,
+        "current_error": 2.5994953034569335e-07,
+        "previous_turn_error": 2.100325815490578e-07,
+        "active_rank": 8,
+        "prior_rank": 16,
+        "side": {
+          "kept": 784,
+          "possible": 784,
+          "xx": 0.6627610363738392,
+          "zz": 0.7080319449565198,
+          "change": 0.03744732648436336,
+          "before": 0.16771751895325698,
+          "proposed": 0.05800285890613767,
+          "actual": 0.05800285890613767,
+          "capped": 206.0,
+          "work": 11.037167569989652,
+          "final_work": 11.037167456358434,
+          "span_error": 4.1261046135332435e-07,
+          "slope_error": 1.3119586128595984e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      }
+    },
+    {
+      "stage": 4,
+      "steps": 540,
+      "frozen": 30,
+      "loop": 30.678873443976045,
+      "boundary": 5.422579539008439,
+      "peak": 854520320,
+      "state": 10962704,
+      "seen": [
+        45,
+        107,
+        294,
+        399
+      ],
+      "within": [
+        309,
+        375,
+        406,
+        423
+      ],
+      "groups": [
+        [
+          47,
+          36,
+          85,
+          332
+        ],
+        [
+          8,
+          118,
+          130,
+          244
+        ],
+        [
+          6,
+          21,
+          319,
+          154
+        ],
+        [
+          1,
+          18,
+          28,
+          453
+        ]
+      ],
+      "verify": {
+        "history_count": 3,
+        "signature_error": 5.364418029785156e-07,
+        "slope_error": 5.112526935135975e-08,
+        "current_error": 2.536335728109407e-07,
+        "previous_turn_error": 2.3189369358078693e-07,
+        "active_rank": 8,
+        "prior_rank": 24,
+        "side": {
+          "kept": 1176,
+          "possible": 1176,
+          "xx": 0.810495843312208,
+          "zz": 0.8836095816341079,
+          "change": 0.05881753352833233,
+          "before": 0.2769960484702545,
+          "proposed": 0.09482629463778564,
+          "actual": 0.09482629463778564,
+          "capped": 2956.0,
+          "work": 13.301605661854609,
+          "final_work": 13.301605466010557,
+          "span_error": 4.7451700879719283e-07,
+          "slope_error": 2.2031181856618787e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      }
+    },
+    {
+      "stage": 5,
+      "steps": 540,
+      "frozen": 40,
+      "loop": 31.121590035036206,
+      "boundary": 3.593636835925281,
+      "peak": 867168768,
+      "state": 13703380,
+      "seen": [
+        11,
+        37,
+        110,
+        179,
+        443
+      ],
+      "within": [
+        210,
+        295,
+        354,
+        393,
+        465
+      ],
+      "groups": [
+        [
+          19,
+          22,
+          43,
+          121,
+          295
+        ],
+        [
+          3,
+          43,
+          58,
+          116,
+          280
+        ],
+        [
+          0,
+          13,
+          120,
+          75,
+          292
+        ],
+        [
+          2,
+          22,
+          26,
+          200,
+          250
+        ],
+        [
+          0,
+          8,
+          8,
+          16,
+          468
+        ]
+      ],
+      "verify": {
+        "history_count": 4,
+        "signature_error": 5.364418029785156e-07,
+        "slope_error": 6.463247359533852e-08,
+        "current_error": 5.034523269387137e-07,
+        "previous_turn_error": 2.3905522539280355e-07,
+        "active_rank": 8,
+        "prior_rank": 32,
+        "side": {
+          "kept": 1568,
+          "possible": 1568,
+          "xx": 0.5612432535611818,
+          "zz": 0.6179354634229335,
+          "change": 0.04522008919910822,
+          "before": 0.22946316652755486,
+          "proposed": 0.07581585968237746,
+          "actual": 0.07581585968237746,
+          "capped": 8480.0,
+          "work": 9.46918774521491,
+          "final_work": 9.469187582694678,
+          "span_error": 5.567209200307843e-07,
+          "slope_error": 1.9613163715348492e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      },
+      "probe": {
+        "feature": [
+          [
+            0.989477813243866,
+            0.9928845763206482
+          ],
+          [
+            0.9854045510292053,
+            0.8929307460784912
+          ],
+          [
+            0.98714679479599,
+            0.8701555728912354
+          ],
+          [
+            0.9905391335487366,
+            0.870853841304779
+          ],
+          [
+            0.9857422113418579,
+            0.8103222846984863
+          ],
+          [
+            0.9820865988731384,
+            0.826522171497345
+          ],
+          [
+            0.979938268661499,
+            0.8077967762947083
+          ],
+          [
+            0.9589841961860657,
+            0.7818294763565063
+          ],
+          [
+            0.9397261142730713,
+            0.7460358142852783
+          ],
+          [
+            0.8863493800163269,
+            0.6394842267036438
+          ],
+          [
+            0.6033710837364197,
+            0.6129310727119446
+          ],
+          [
+            0.5080968141555786,
+            0.5973506569862366
+          ],
+          [
+            0.20276954770088196,
+            0.5398440957069397
+          ],
+          [
+            0.20145483314990997,
+            0.571934163570404
+          ]
+        ],
+        "layer": {
+          "trunk.class_token": [
+            80.64151000976562,
+            3.919325536116958e-05
+          ],
+          "trunk.conv_proj.weight": [
+            165.20703125,
+            2.104430675506592,
+            0.0025804683100432158,
+            0.024168893694877625,
+            7166.125640869141,
+            5476.660217285156,
+            102.62001895904541
+          ],
+          "trunk.conv_proj.bias": [
+            81.9253158569336,
+            0.00015342759434133768
+          ],
+          "trunk.encoder.pos_embedding": [
+            2545.95751953125,
+            0.000357985554728657
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_1.weight": [
+            224.76486206054688,
+            0.0030144948977977037
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_1.bias": [
+            31.150800704956055,
+            0.0012266472913324833
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_weight": [
+            367.23529052734375,
+            0.12047237902879715,
+            2.807790906445007e-06,
+            0.0014162701554596424,
+            851.8918991088867,
+            203.37280678749084,
+            13.903252601623535
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_bias": [
+            103.5074462890625,
+            0.00039437689702026546
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.weight": [
+            137.01443481445312,
+            0.1110270544886589,
+            3.8617316022282466e-05,
+            0.004505732096731663,
+            647.1986961364746,
+            364.78056144714355,
+            25.15824842453003
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.bias": [
+            32.88999557495117,
+            0.0003305773716419935
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_2.weight": [
+            482.50531005859375,
+            8.467552106594667e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_2.bias": [
+            53.142295837402344,
+            7.797483704052866e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.weight": [
+            385.9612121582031,
+            0.17689207196235657,
+            9.259091484636883e-07,
+            0.0021141963079571724,
+            1353.7204666137695,
+            232.77892398834229,
+            13.405215382575989
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.bias": [
+            520.4087524414062,
+            8.7200831330847e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.weight": [
+            265.14453125,
+            0.25894197821617126,
+            1.6484418665640987e-06,
+            0.002958947326987982,
+            1727.274787902832,
+            414.35780906677246,
+            16.952305853366852
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.bias": [
+            47.55142593383789,
+            0.00019156743655912578
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_1.weight": [
+            208.7498779296875,
+            0.00022767843620385975
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_1.bias": [
+            27.28833770751953,
+            8.152265218086541e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_weight": [
+            396.7518005371094,
+            0.06569913774728775,
+            3.7168945254961727e-07,
+            0.0009984822245314717,
+            421.7121982574463,
+            43.790266036987305,
+            7.256062567234039
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_bias": [
+            99.7244644165039,
+            9.818425314733759e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.weight": [
+            85.94577026367188,
+            0.07566434144973755,
+            5.984590643492993e-06,
+            0.0030639534816145897,
+            523.3554840087891,
+            189.42371273040771,
+            18.065683007240295
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.bias": [
+            19.591148376464844,
+            0.00021218963956926018
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_2.weight": [
+            317.31268310546875,
+            5.5298329243669286e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_2.bias": [
+            17.178407669067383,
+            5.392373714130372e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.weight": [
+            377.14935302734375,
+            0.14401288330554962,
+            3.086909714511421e-07,
+            0.0014407257549464703,
+            889.9417877197266,
+            110.35798215866089,
+            7.915160536766052
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.bias": [
+            361.68316650390625,
+            8.480114047415555e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.weight": [
+            296.1639404296875,
+            0.10742971301078796,
+            2.3389230818793294e-07,
+            0.0009625358507037163,
+            659.7765693664551,
+            282.40430068969727,
+            4.993082731962204
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.bias": [
+            11.339031219482422,
+            0.00026485021226108074
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_1.weight": [
+            230.67550659179688,
+            0.00012878880079369992
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_1.bias": [
+            24.1771297454834,
+            6.000840221531689e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_weight": [
+            366.3921203613281,
+            0.09336581081151962,
+            2.8042177291354164e-07,
+            0.0014576079556718469,
+            580.0586738586426,
+            64.96405029296875,
+            8.378396153450012
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_bias": [
+            100.92304229736328,
+            0.00010377151920692995
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.weight": [
+            68.3389892578125,
+            0.07655872404575348,
+            2.023910155912745e-06,
+            0.0032698442228138447,
+            551.5274276733398,
+            220.26060009002686,
+            22.144196033477783
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.bias": [
+            11.070536613464355,
+            0.00035060348454862833
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_2.weight": [
+            338.5232849121094,
+            6.950815441086888e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_2.bias": [
+            11.369924545288086,
+            6.71171146677807e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.weight": [
+            340.6274108886719,
+            0.2123962789773941,
+            2.0748848328366876e-07,
+            0.0024489874485880136,
+            1134.1310653686523,
+            98.32464742660522,
+            15.750832319259644
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.bias": [
+            336.11468505859375,
+            0.00013628811575472355
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.weight": [
+            293.8852844238281,
+            0.15965043008327484,
+            3.953870759687561e-07,
+            0.0017736350418999791,
+            942.3571243286133,
+            467.99939346313477,
+            7.200154423713684
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.bias": [
+            6.064070701599121,
+            0.0006611653370782733
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_1.weight": [
+            304.9385986328125,
+            6.92508983775042e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_1.bias": [
+            19.949033737182617,
+            5.871798930456862e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_weight": [
+            331.7760314941406,
+            0.12979744374752045,
+            2.550453359617677e-07,
+            0.0018010791391134262,
+            819.2716026306152,
+            86.84322500228882,
+            11.030061721801758
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_bias": [
+            54.107791900634766,
+            0.0001710664655547589
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.weight": [
+            84.64097595214844,
+            0.0975445955991745,
+            1.8128482679458102e-06,
+            0.004646189510822296,
+            695.5089340209961,
+            328.6675491333008,
+            24.32467520236969
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.bias": [
+            7.34339714050293,
+            0.0004415774019435048
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_2.weight": [
+            326.30133056640625,
+            3.776836456381716e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_2.bias": [
+            14.12120532989502,
+            5.7548750191926956e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.weight": [
+            335.6359558105469,
+            0.2839564085006714,
+            1.3141462318344566e-07,
+            0.002895887941122055,
+            1567.9835052490234,
+            139.29244422912598,
+            18.45224177837372
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.bias": [
+            328.7629699707031,
+            0.0001287385675823316
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.weight": [
+            292.2693786621094,
+            0.20512798428535461,
+            4.230105332680978e-07,
+            0.0021217819303274155,
+            1226.9120864868164,
+            699.3811988830566,
+            8.26548171043396
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.bias": [
+            4.607125282287598,
+            0.0005741911008954048
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_1.weight": [
+            311.82928466796875,
+            4.3715852370951325e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_1.bias": [
+            21.105731964111328,
+            4.428466490935534e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_weight": [
+            319.2254638671875,
+            0.1443929523229599,
+            1.289846380814197e-07,
+            0.0022603613324463367,
+            908.4877471923828,
+            143.7184600830078,
+            9.877977073192596
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_bias": [
+            70.21564483642578,
+            9.97444149106741e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.weight": [
+            86.74514770507812,
+            0.10578717291355133,
+            1.1975787401752314e-06,
+            0.004395848140120506,
+            808.5131721496582,
+            434.84041595458984,
+            25.309115886688232
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.bias": [
+            8.28842544555664,
+            0.00030025490559637547
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_2.weight": [
+            323.0158386230469,
+            2.5351646399940364e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_2.bias": [
+            12.511744499206543,
+            3.4716456866590306e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.weight": [
+            342.0644226074219,
+            0.2830946743488312,
+            8.08441456001674e-08,
+            0.002898409031331539,
+            1690.550437927246,
+            105.16397762298584,
+            16.260588943958282
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.bias": [
+            347.975830078125,
+            9.595345909474418e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.weight": [
+            322.3196716308594,
+            0.1744077056646347,
+            1.8648188415681943e-07,
+            0.001823062775656581,
+            1256.192512512207,
+            588.900520324707,
+            11.098751962184906
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.bias": [
+            5.344620227813721,
+            0.00040409789653494954
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_1.weight": [
+            289.257568359375,
+            7.741079025436193e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_1.bias": [
+            16.767948150634766,
+            3.5023353120777756e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_weight": [
+            316.1001281738281,
+            0.13356664776802063,
+            8.700273212980392e-08,
+            0.001786380773410201,
+            1104.8648223876953,
+            139.68305110931396,
+            21.19581526517868
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_bias": [
+            70.39813232421875,
+            0.00010437329183332622
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.weight": [
+            84.32496643066406,
+            0.1371093988418579,
+            2.1541370642808033e-06,
+            0.006119913887232542,
+            1244.398796081543,
+            688.1077690124512,
+            41.266371965408325
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.bias": [
+            8.087165832519531,
+            0.0004022144712507725
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_2.weight": [
+            329.12744140625,
+            8.412280294578522e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_2.bias": [
+            14.720627784729004,
+            6.475114787463099e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.weight": [
+            341.30126953125,
+            0.35239866375923157,
+            1.0613999279485142e-07,
+            0.003709421493113041,
+            2783.725326538086,
+            224.79251289367676,
+            20.775045216083527
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.bias": [
+            331.0940246582031,
+            0.00012310130114201456
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.weight": [
+            360.69659423828125,
+            0.3434554934501648,
+            1.1334038845234318e-06,
+            0.004029972478747368,
+            2802.847366333008,
+            2056.06339263916,
+            32.7397141456604
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.bias": [
+            4.722105979919434,
+            0.0006443983293138444
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_1.weight": [
+            279.62451171875,
+            0.0002505467855371535
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_1.bias": [
+            21.195024490356445,
+            7.088011625455692e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_weight": [
+            301.4546203613281,
+            0.19694945216178894,
+            1.2944408922521689e-07,
+            0.002838598098605871,
+            1327.0294036865234,
+            211.14323234558105,
+            23.696568250656128
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_bias": [
+            75.09117126464844,
+            0.00015244838141370565
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.weight": [
+            93.36753845214844,
+            0.1656237542629242,
+            4.3113681158502004e-07,
+            0.006235496141016483,
+            1386.7184448242188,
+            668.7549781799316,
+            46.32485389709473
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.bias": [
+            6.89217472076416,
+            0.00037549674743786454
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_2.weight": [
+            332.4660339355469,
+            0.00018305466801393777
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_2.bias": [
+            16.599029541015625,
+            6.198966730153188e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.weight": [
+            332.69976806640625,
+            0.4414222240447998,
+            9.223684571679769e-08,
+            0.004530585370957851,
+            3920.0317993164062,
+            359.44766998291016,
+            47.0122332572937
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.bias": [
+            303.47894287109375,
+            0.00013364574988372624
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.weight": [
+            446.02801513671875,
+            0.265842080116272,
+            2.807192913678591e-07,
+            0.0027340780943632126,
+            2384.0076446533203,
+            1364.9507369995117,
+            23.823339581489563
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.bias": [
+            4.06977653503418,
+            0.0005562030710279942
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_1.weight": [
+            264.405029296875,
+            0.00016789200890343636
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_1.bias": [
+            21.595836639404297,
+            6.42255981802009e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_weight": [
+            314.23974609375,
+            0.18857963383197784,
+            7.005913005286857e-08,
+            0.0028987382538616657,
+            1332.4483108520508,
+            112.77320289611816,
+            18.056529104709625
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_bias": [
+            80.3798599243164,
+            0.0001402003108523786
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.weight": [
+            85.37619018554688,
+            0.1412423998117447,
+            2.552987439230492e-07,
+            0.0069150798954069614,
+            1159.3636627197266,
+            441.8585891723633,
+            38.93322563171387
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.bias": [
+            4.361227989196777,
+            0.0003317964728921652
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_2.weight": [
+            472.1067810058594,
+            6.962837505852804e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_2.bias": [
+            24.50994873046875,
+            2.9405549867078662e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.weight": [
+            300.9288330078125,
+            0.31839442253112793,
+            5.146060999550173e-08,
+            0.0031592133454978466,
+            2731.928985595703,
+            171.27038383483887,
+            20.822567224502563
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.bias": [
+            289.99102783203125,
+            6.252324965316802e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.weight": [
+            514.9371948242188,
+            0.11658808588981628,
+            4.954450361083218e-08,
+            0.001222320832312107,
+            968.3644142150879,
+            313.16697120666504,
+            10.976444363594055
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.bias": [
+            4.018667221069336,
+            0.0003078581648878753
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_1.weight": [
+            294.57763671875,
+            0.0004843650967814028
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_1.bias": [
+            21.0123291015625,
+            5.2489733207039535e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_weight": [
+            302.65924072265625,
+            0.24813741445541382,
+            6.524599882595794e-08,
+            0.004213415086269379,
+            2015.6817016601562,
+            164.19189834594727,
+            31.77553141117096
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_bias": [
+            76.54347229003906,
+            0.00010686213499866426
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.weight": [
+            91.51837158203125,
+            0.19413474202156067,
+            7.244168500619708e-07,
+            0.007272327784448862,
+            1546.454086303711,
+            631.9338493347168,
+            36.5969123840332
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.bias": [
+            2.610506057739258,
+            0.0002484252618160099
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_2.weight": [
+            903.63623046875,
+            7.605255632370245e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_2.bias": [
+            39.0667839050293,
+            1.315304689342156e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.weight": [
+            332.9532470703125,
+            0.23316791653633118,
+            2.7676930969278146e-08,
+            0.0026803966611623764,
+            1622.7786254882812,
+            114.30108547210693,
+            12.064277708530426
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.bias": [
+            314.7869873046875,
+            3.118116001132876e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.weight": [
+            601.6783447265625,
+            0.09998014569282532,
+            3.9171052179654e-08,
+            0.0011491553159430623,
+            743.7427635192871,
+            272.30945777893066,
+            6.379538595676422
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.bias": [
+            4.013971328735352,
+            0.0002856430655810982
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_1.weight": [
+            280.0581359863281,
+            0.00028232010663487017
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_1.bias": [
+            21.35789680480957,
+            7.264834130182862e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_weight": [
+            285.02423095703125,
+            0.2696727514266968,
+            8.291272024507634e-08,
+            0.003320896765217185,
+            2599.1016540527344,
+            253.33688926696777,
+            26.01283574104309
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_bias": [
+            80.06977844238281,
+            0.0001473632437409833
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.weight": [
+            101.78692626953125,
+            0.22532737255096436,
+            7.521454108427861e-07,
+            0.010083245113492012,
+            1617.7822723388672,
+            359.8659152984619,
+            46.88531231880188
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.bias": [
+            3.045254707336426,
+            0.00031727697933092713
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_2.weight": [
+            728.985595703125,
+            1.6457059246022254e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_2.bias": [
+            25.382770538330078,
+            9.447613592783455e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.weight": [
+            316.23345947265625,
+            0.120869942009449,
+            1.0089100221932767e-08,
+            0.0013416636502370238,
+            845.2221794128418,
+            107.80375146865845,
+            10.719131052494049
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.bias": [
+            311.32464599609375,
+            2.090127600240521e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.weight": [
+            427.4765930175781,
+            0.0856514573097229,
+            9.087904828675164e-08,
+            0.0010226067388430238,
+            407.050537109375,
+            210.89152336120605,
+            3.379504457116127
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.bias": [
+            6.0660505294799805,
+            0.00024237806792370975
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_1.weight": [
+            257.5460205078125,
+            6.986624066485092e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_1.bias": [
+            20.83493995666504,
+            7.772409298922867e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_weight": [
+            255.68310546875,
+            0.34248170256614685,
+            5.044290674049989e-08,
+            0.00536389322951436,
+            1809.2572402954102,
+            384.66201400756836,
+            30.09300720691681
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_bias": [
+            75.82656860351562,
+            0.00014308473328128457
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.weight": [
+            124.37763977050781,
+            0.29617685079574585,
+            3.144315542158438e-06,
+            0.012084433808922768,
+            1849.2485656738281,
+            487.10934829711914,
+            77.41138124465942
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.bias": [
+            4.296135425567627,
+            0.000269419455435127
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_2.weight": [
+            497.3419494628906,
+            5.768601113231853e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_2.bias": [
+            22.961566925048828,
+            8.628589057479985e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.weight": [
+            329.87689208984375,
+            0.08484457433223724,
+            6.144721620415794e-09,
+            0.0009214368183165789,
+            454.00498390197754,
+            52.174715995788574,
+            6.109063297510147
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.bias": [
+            393.6408386230469,
+            2.096753814839758e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.weight": [
+            388.36212158203125,
+            0.06440708786249161,
+            1.4866648712086317e-07,
+            0.0006699988152831793,
+            349.0251407623291,
+            161.60994243621826,
+            4.742172926664352
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.bias": [
+            4.20463752746582,
+            0.00025427169748581946
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_1.weight": [
+            235.3626708984375,
+            8.526987221557647e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_1.bias": [
+            21.079023361206055,
+            0.00012775017239619046
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_weight": [
+            260.5091247558594,
+            0.31680768728256226,
+            3.0518926052991446e-08,
+            0.004375241696834564,
+            1407.817024230957,
+            559.3427085876465,
+            18.168357849121094
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_bias": [
+            90.67413330078125,
+            0.00017015465709846467
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.weight": [
+            150.06002807617188,
+            0.19001862406730652,
+            2.3379077447316376e-06,
+            0.00773549173027277,
+            582.7070465087891,
+            53.996628284454346,
+            31.59723424911499
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.bias": [
+            4.494993209838867,
+            0.00023085621069185436
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_2.weight": [
+            371.8371276855469,
+            1.977396459551528e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_2.bias": [
+            18.276121139526367,
+            8.552196050004568e-06
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.weight": [
+            345.605224609375,
+            0.08894436061382294,
+            4.293900346397095e-09,
+            0.0010415615979582071,
+            148.7719488143921,
+            27.73693537712097,
+            1.2015363946557045
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.bias": [
+            451.203369140625,
+            2.1471110812854022e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.weight": [
+            309.93695068359375,
+            0.10947167873382568,
+            6.108995762588165e-07,
+            0.0009873397648334503,
+            108.81517887115479,
+            39.95979630947113,
+            1.5486768335103989
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.bias": [
+            4.744466781616211,
+            0.0002413155307294801
+          ],
+          "trunk.encoder.ln.weight": [
+            749.3098754882812,
+            0.00012180283374618739
+          ],
+          "trunk.encoder.ln.bias": [
+            24.21683692932129,
+            2.2336189431371167e-06
+          ]
+        },
+        "restore": {
+          "raw": [
+            11,
+            210,
+            443,
+            465
+          ],
+          "all": [
+            463,
+            464,
+            2,
+            81
+          ],
+          "aux": [
+            26,
+            281,
+            413,
+            453
+          ],
+          "r0": [
+            13,
+            227,
+            443,
+            458
+          ],
+          "token": [
+            11,
+            210,
+            442,
+            463
+          ],
+          "matrix": [
+            460,
+            464,
+            5,
+            86
+          ],
+          "vector": [
+            27,
+            282,
+            415,
+            450
+          ],
+          "r1": [
+            133,
+            392,
+            318,
+            385
+          ],
+          "r2": [
+            355,
+            417,
+            67,
+            277
+          ],
+          "r3": [
+            246,
+            341,
+            83,
+            338
+          ],
+          "project": [
+            12,
+            214,
+            441,
+            464
+          ],
+          "random": [
+            11,
+            211,
+            442,
+            465
+          ],
+          "left": [
+            255,
+            401,
+            260,
+            428
+          ],
+          "left_random": [
+            15,
+            239,
+            445,
+            465
+          ]
+        },
+        "missing": {
+          "trunk.conv_proj.weight": [
+            0.07945498824119568,
+            255.08497428894043,
+            69.37800860404968
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_weight": [
+            0.012053467333316803,
+            506.2166442871094,
+            31.70102822780609
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.weight": [
+            0.0036887768656015396,
+            34.67878341674805,
+            11.061738967895508
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.weight": [
+            0.009127764962613583,
+            439.2821350097656,
+            41.431421756744385
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.weight": [
+            0.005855077877640724,
+            237.37506484985352,
+            51.993929862976074
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_weight": [
+            0.004453208763152361,
+            234.87186336517334,
+            16.41629421710968
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.weight": [
+            0.0016538884956389666,
+            55.05744552612305,
+            13.858550429344177
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.weight": [
+            0.005142510868608952,
+            345.2905616760254,
+            32.975422859191895
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.weight": [
+            0.0022659096866846085,
+            52.45306134223938,
+            15.674408912658691
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_weight": [
+            0.006366363726556301,
+            298.7698783874512,
+            29.888735055923462
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.weight": [
+            0.0015890998765826225,
+            41.21298170089722,
+            13.991155087947845
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.weight": [
+            0.005862791556864977,
+            498.14587020874023,
+            59.34868097305298
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.weight": [
+            0.0029966519214212894,
+            56.365849018096924,
+            22.931447625160217
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_weight": [
+            0.006421899423003197,
+            464.2222728729248,
+            28.847853183746338
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.weight": [
+            0.0020372504368424416,
+            43.72067594528198,
+            14.908128499984741
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.weight": [
+            0.009316342882812023,
+            807.4749908447266,
+            63.113771200180054
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.weight": [
+            0.004334534518420696,
+            75.7909951210022,
+            20.44832158088684
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_weight": [
+            0.005516582168638706,
+            448.82464599609375,
+            43.89156699180603
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.weight": [
+            0.0027235294692218304,
+            66.34275245666504,
+            14.615447103977203
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.weight": [
+            0.010077123530209064,
+            993.4682273864746,
+            74.08309412002563
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.weight": [
+            0.003979806788265705,
+            120.36028099060059,
+            29.262985229492188
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_weight": [
+            0.004844955168664455,
+            689.627498626709,
+            35.54759478569031
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.weight": [
+            0.0037233794573694468,
+            99.65014457702637,
+            14.741759419441223
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.weight": [
+            0.01402539573609829,
+            1715.209976196289,
+            88.90786933898926
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.weight": [
+            0.009387463331222534,
+            139.13994026184082,
+            34.07626283168793
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_weight": [
+            0.006917081773281097,
+            625.8355941772461,
+            38.83486580848694
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.weight": [
+            0.004234889056533575,
+            109.49187278747559,
+            24.727028727531433
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.weight": [
+            0.016507867723703384,
+            2417.496437072754,
+            127.03732109069824
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.weight": [
+            0.006906023249030113,
+            140.0747423171997,
+            52.59666657447815
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_weight": [
+            0.006696970667690039,
+            691.4782638549805,
+            75.22045230865479
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.weight": [
+            0.0030111349187791348,
+            95.58221387863159,
+            24.955634117126465
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.weight": [
+            0.011086338199675083,
+            1834.7092742919922,
+            106.12954568862915
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.weight": [
+            0.002606312744319439,
+            119.38840007781982,
+            25.098779320716858
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_weight": [
+            0.007476429454982281,
+            1037.0331687927246,
+            44.3761510848999
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.weight": [
+            0.004045476205646992,
+            183.63014316558838,
+            35.954065442085266
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.weight": [
+            0.007959039881825447,
+            860.7360305786133,
+            88.17209768295288
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.weight": [
+            0.0019246074371039867,
+            110.25007438659668,
+            23.493995666503906
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_weight": [
+            0.008536232635378838,
+            1059.4080352783203,
+            77.71138620376587
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.weight": [
+            0.005547490902245045,
+            258.30850410461426,
+            43.41976261138916
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.weight": [
+            0.0040214951150119305,
+            341.7615261077881,
+            35.54981231689453
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.weight": [
+            0.00170920230448246,
+            39.18148970603943,
+            7.0189467668533325
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_weight": [
+            0.010138597339391708,
+            433.7337169647217,
+            84.87393474578857
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.weight": [
+            0.004611298907548189,
+            516.6420383453369,
+            52.6554388999939
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.weight": [
+            0.0029713015537708998,
+            156.20131397247314,
+            15.691619396209717
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.weight": [
+            0.0012597338063642383,
+            95.91200637817383,
+            6.559564709663391
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_weight": [
+            0.009158832021057606,
+            192.01980209350586,
+            29.55670976638794
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.weight": [
+            0.002565363422036171,
+            357.3692283630371,
+            26.58833336830139
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.weight": [
+            0.003420256543904543,
+            19.26458203792572,
+            4.553422749042511
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.weight": [
+            0.0014178641140460968,
+            60.15010976791382,
+            3.304748624563217
+          ]
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "steps": 540,
+      "frozen": 50,
+      "loop": 26.863385607488453,
+      "boundary": 4.309869157150388,
+      "peak": 879818240,
+      "state": 16444056,
+      "seen": [
+        5,
+        8,
+        40,
+        101,
+        274,
+        437
+      ],
+      "within": [
+        143,
+        225,
+        268,
+        363,
+        435,
+        457
+      ],
+      "groups": [
+        [
+          8,
+          14,
+          35,
+          47,
+          103,
+          293
+        ],
+        [
+          10,
+          17,
+          28,
+          59,
+          154,
+          232
+        ],
+        [
+          15,
+          8,
+          64,
+          42,
+          151,
+          220
+        ],
+        [
+          0,
+          5,
+          15,
+          117,
+          93,
+          270
+        ],
+        [
+          1,
+          5,
+          11,
+          17,
+          288,
+          178
+        ],
+        [
+          2,
+          1,
+          3,
+          10,
+          13,
+          471
+        ]
+      ],
+      "verify": {
+        "history_count": 5,
+        "signature_error": 6.556510925292969e-07,
+        "slope_error": 5.9094109161605957e-08,
+        "current_error": 6.004157171446423e-07,
+        "previous_turn_error": 2.338882580943391e-07,
+        "active_rank": 8,
+        "prior_rank": 40,
+        "side": {
+          "kept": 1960,
+          "possible": 1960,
+          "xx": 0.5097414778286848,
+          "zz": 0.5579697580994227,
+          "change": 0.042848962589767774,
+          "before": 0.24473638873665052,
+          "proposed": 0.08064668569701049,
+          "actual": 0.08064668569701049,
+          "capped": 11045.0,
+          "work": 8.697298668228346,
+          "final_work": 8.697298513084892,
+          "span_error": 5.874395583305159e-07,
+          "slope_error": 1.431061349421725e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      }
+    },
+    {
+      "stage": 7,
+      "steps": 540,
+      "frozen": 60,
+      "loop": 28.89768331963569,
+      "boundary": 4.558110857382417,
+      "peak": 893236736,
+      "state": 19184732,
+      "seen": [
+        9,
+        16,
+        23,
+        51,
+        183,
+        258,
+        422
+      ],
+      "within": [
+        144,
+        142,
+        223,
+        275,
+        399,
+        432,
+        444
+      ],
+      "groups": [
+        [
+          12,
+          12,
+          23,
+          42,
+          47,
+          84,
+          280
+        ],
+        [
+          4,
+          22,
+          9,
+          28,
+          77,
+          75,
+          285
+        ],
+        [
+          6,
+          11,
+          40,
+          19,
+          79,
+          71,
+          274
+        ],
+        [
+          1,
+          8,
+          6,
+          59,
+          76,
+          80,
+          270
+        ],
+        [
+          1,
+          11,
+          6,
+          15,
+          195,
+          96,
+          176
+        ],
+        [
+          2,
+          9,
+          4,
+          12,
+          18,
+          278,
+          177
+        ],
+        [
+          0,
+          0,
+          3,
+          7,
+          9,
+          18,
+          463
+        ]
+      ],
+      "verify": {
+        "history_count": 6,
+        "signature_error": 7.748603820800781e-07,
+        "slope_error": 4.399380060249314e-08,
+        "current_error": 3.415972855691507e-07,
+        "previous_turn_error": 2.3155074302394496e-07,
+        "active_rank": 8,
+        "prior_rank": 48,
+        "side": {
+          "kept": 2352,
+          "possible": 2352,
+          "xx": 0.5942327398432563,
+          "zz": 0.6489856573449113,
+          "change": 0.05223574243173767,
+          "before": 0.3274463858054877,
+          "proposed": 0.10922754766766218,
+          "actual": 0.10922754766766218,
+          "capped": 12351.0,
+          "work": 9.983521004433968,
+          "final_work": 9.983520822389028,
+          "span_error": 6.978668238843966e-07,
+          "slope_error": 1.8358394981987658e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      }
+    },
+    {
+      "stage": 8,
+      "steps": 540,
+      "frozen": 70,
+      "loop": 32.39951000828296,
+      "boundary": 5.999441931024194,
+      "peak": 906213888,
+      "state": 21925408,
+      "seen": [
+        1,
+        10,
+        3,
+        24,
+        60,
+        152,
+        313,
+        449
+      ],
+      "within": [
+        107,
+        102,
+        143,
+        229,
+        404,
+        408,
+        431,
+        468
+      ],
+      "groups": [
+        [
+          2,
+          3,
+          6,
+          13,
+          21,
+          25,
+          127,
+          303
+        ],
+        [
+          2,
+          15,
+          5,
+          10,
+          31,
+          32,
+          80,
+          325
+        ],
+        [
+          1,
+          2,
+          4,
+          8,
+          27,
+          31,
+          97,
+          330
+        ],
+        [
+          0,
+          4,
+          4,
+          32,
+          69,
+          22,
+          129,
+          240
+        ],
+        [
+          1,
+          1,
+          3,
+          4,
+          64,
+          16,
+          53,
+          358
+        ],
+        [
+          5,
+          7,
+          1,
+          4,
+          11,
+          162,
+          82,
+          228
+        ],
+        [
+          1,
+          1,
+          8,
+          5,
+          4,
+          25,
+          336,
+          120
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          14,
+          475
+        ]
+      ],
+      "verify": {
+        "history_count": 7,
+        "signature_error": 7.152557373046875e-07,
+        "slope_error": 6.178134981382755e-08,
+        "current_error": 7.180016723395966e-07,
+        "previous_turn_error": 2.7582453299146437e-07,
+        "active_rank": 8,
+        "prior_rank": 56,
+        "side": {
+          "kept": 2744,
+          "possible": 2744,
+          "xx": 0.5570877974520816,
+          "zz": 0.6023610100103685,
+          "change": 0.0476722863423866,
+          "before": 0.3230537486926814,
+          "proposed": 0.10568848783684184,
+          "actual": 0.10568848783684184,
+          "capped": 12802.0,
+          "work": 9.485327434751884,
+          "final_work": 9.485327204396906,
+          "span_error": 1.0675797739168047e-06,
+          "slope_error": 2.4339522042282624e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      }
+    },
+    {
+      "stage": 9,
+      "steps": 540,
+      "frozen": 80,
+      "loop": 29.99464695714414,
+      "boundary": 3.417070941068232,
+      "peak": 917353984,
+      "state": 24666084,
+      "seen": [
+        0,
+        9,
+        3,
+        20,
+        39,
+        111,
+        222,
+        307,
+        442
+      ],
+      "within": [
+        77,
+        71,
+        133,
+        202,
+        362,
+        377,
+        406,
+        448,
+        467
+      ],
+      "groups": [
+        [
+          1,
+          8,
+          6,
+          4,
+          15,
+          12,
+          29,
+          93,
+          332
+        ],
+        [
+          6,
+          15,
+          12,
+          19,
+          27,
+          33,
+          43,
+          124,
+          221
+        ],
+        [
+          3,
+          4,
+          9,
+          9,
+          23,
+          45,
+          49,
+          146,
+          212
+        ],
+        [
+          2,
+          4,
+          10,
+          25,
+          34,
+          22,
+          26,
+          62,
+          315
+        ],
+        [
+          2,
+          10,
+          5,
+          3,
+          44,
+          17,
+          31,
+          223,
+          165
+        ],
+        [
+          0,
+          2,
+          2,
+          6,
+          7,
+          116,
+          49,
+          89,
+          229
+        ],
+        [
+          6,
+          3,
+          6,
+          10,
+          12,
+          26,
+          234,
+          31,
+          172
+        ],
+        [
+          1,
+          1,
+          3,
+          4,
+          4,
+          7,
+          12,
+          321,
+          147
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          6,
+          9,
+          7,
+          8,
+          466
+        ]
+      ],
+      "verify": {
+        "history_count": 8,
+        "signature_error": 5.960464477539062e-07,
+        "slope_error": 7.888115050036504e-08,
+        "current_error": 4.526642953806004e-07,
+        "previous_turn_error": 2.1667989358320483e-07,
+        "active_rank": 8,
+        "prior_rank": 64,
+        "side": {
+          "kept": 3136,
+          "possible": 3136,
+          "xx": 0.5959503118357122,
+          "zz": 0.6498588583991249,
+          "change": 0.05299658723892507,
+          "before": 0.37398299226459863,
+          "proposed": 0.120893444807479,
+          "actual": 0.120893444807479,
+          "capped": 12850.0,
+          "work": 10.020894143186492,
+          "final_work": 10.020893918485672,
+          "span_error": 9.332366062153596e-07,
+          "slope_error": 1.8895501341376075e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      }
+    },
+    {
+      "stage": 10,
+      "steps": 540,
+      "frozen": 90,
+      "loop": 23.894250781275332,
+      "boundary": 1.2625008821487427e-05,
+      "peak": 952096768,
+      "state": 24666084,
+      "seen": [
+        0,
+        5,
+        7,
+        30,
+        28,
+        53,
+        158,
+        189,
+        307,
+        409
+      ],
+      "within": [
+        71,
+        85,
+        168,
+        247,
+        333,
+        375,
+        367,
+        418,
+        443,
+        439
+      ],
+      "groups": [
+        [
+          2,
+          8,
+          6,
+          9,
+          17,
+          8,
+          18,
+          70,
+          139,
+          223
+        ],
+        [
+          9,
+          9,
+          8,
+          28,
+          34,
+          12,
+          14,
+          101,
+          82,
+          203
+        ],
+        [
+          2,
+          0,
+          7,
+          11,
+          21,
+          9,
+          23,
+          68,
+          55,
+          304
+        ],
+        [
+          0,
+          2,
+          3,
+          36,
+          30,
+          18,
+          33,
+          26,
+          132,
+          220
+        ],
+        [
+          1,
+          6,
+          2,
+          10,
+          30,
+          12,
+          14,
+          127,
+          59,
+          239
+        ],
+        [
+          1,
+          2,
+          2,
+          4,
+          9,
+          56,
+          47,
+          54,
+          98,
+          227
+        ],
+        [
+          3,
+          2,
+          3,
+          8,
+          12,
+          5,
+          176,
+          18,
+          86,
+          187
+        ],
+        [
+          2,
+          2,
+          4,
+          6,
+          3,
+          5,
+          7,
+          205,
+          104,
+          162
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          12,
+          11,
+          319,
+          135
+        ],
+        [
+          0,
+          4,
+          0,
+          3,
+          4,
+          0,
+          2,
+          11,
+          21,
+          455
+        ]
+      ],
+      "verify": {
+        "history_count": 9,
+        "signature_error": 4.76837158203125e-07,
+        "slope_error": 5.813597070414289e-08,
+        "current_error": 8.158336868291372e-07,
+        "previous_turn_error": 2.2633606988620159e-07,
+        "active_rank": 8,
+        "prior_rank": 72,
+        "side": {
+          "kept": 3528,
+          "possible": 3528,
+          "xx": 0.7537250288747908,
+          "zz": 0.8222505355446525,
+          "change": 0.06752506307840042,
+          "before": 0.49059822261747155,
+          "proposed": 0.15195462550313116,
+          "actual": 0.15195462550313116,
+          "capped": 12959.0,
+          "work": 12.753974043026751,
+          "final_work": 12.753973688577247,
+          "span_error": 1.1447403949205182e-06,
+          "slope_error": 2.962692349228746e-07,
+          "matching_error": 0.0,
+          "objective_error": 0.0
+        }
+      },
+      "probe": {
+        "feature": [
+          [
+            0.9878575205802917,
+            0.9935063719749451
+          ],
+          [
+            0.9662445187568665,
+            0.8628147840499878
+          ],
+          [
+            0.9705399870872498,
+            0.8478191494941711
+          ],
+          [
+            0.9804593920707703,
+            0.8294962644577026
+          ],
+          [
+            0.9688710570335388,
+            0.7400594353675842
+          ],
+          [
+            0.9588708877563477,
+            0.7438055872917175
+          ],
+          [
+            0.9527491927146912,
+            0.7401140332221985
+          ],
+          [
+            0.9210270047187805,
+            0.7380778193473816
+          ],
+          [
+            0.8806458711624146,
+            0.7565386891365051
+          ],
+          [
+            0.7904823422431946,
+            0.6952522397041321
+          ],
+          [
+            0.4223015308380127,
+            0.6399242281913757
+          ],
+          [
+            0.3167628347873688,
+            0.6314176321029663
+          ],
+          [
+            0.0880933329463005,
+            0.5848593711853027
+          ],
+          [
+            0.09286363422870636,
+            0.5950175523757935
+          ]
+        ],
+        "layer": {
+          "trunk.class_token": [
+            80.64151000976562,
+            0.00012070604861946777
+          ],
+          "trunk.conv_proj.weight": [
+            165.20703125,
+            5.27936315536499,
+            0.0074967797845602036,
+            0.05561681091785431,
+            6423.100677490234,
+            4842.398284912109,
+            93.39230298995972
+          ],
+          "trunk.conv_proj.bias": [
+            81.9253158569336,
+            0.0003321088443044573
+          ],
+          "trunk.encoder.pos_embedding": [
+            2545.95751953125,
+            0.0007616731454618275
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_1.weight": [
+            224.76486206054688,
+            0.008731208741664886
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_1.bias": [
+            31.150800704956055,
+            0.004032133612781763
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_weight": [
+            367.23529052734375,
+            0.2280641794204712,
+            9.033332389662974e-06,
+            0.002740088850259781,
+            1486.7841415405273,
+            417.4567651748657,
+            22.498874843120575
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_bias": [
+            103.5074462890625,
+            0.0009410794591531157
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.weight": [
+            137.01443481445312,
+            0.32133617997169495,
+            0.00013244572619441897,
+            0.012517130933701992,
+            703.1025695800781,
+            383.0323295593262,
+            26.791353464126587
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.bias": [
+            32.88999557495117,
+            0.0007618636009283364
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_2.weight": [
+            482.50531005859375,
+            0.0003405948227737099
+          ],
+          "trunk.encoder.layers.encoder_layer_0.ln_2.bias": [
+            53.142295837402344,
+            0.0002607103670015931
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.weight": [
+            385.9612121582031,
+            0.3883444666862488,
+            8.098685611912515e-06,
+            0.004596654325723648,
+            1308.6433639526367,
+            174.47324562072754,
+            13.775039374828339
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.bias": [
+            520.4087524414062,
+            0.00028755038511008024
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.weight": [
+            265.14453125,
+            0.5373530983924866,
+            1.6806354324216954e-05,
+            0.006057842168956995,
+            1700.7721557617188,
+            401.52354621887207,
+            16.286473035812378
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.bias": [
+            47.55142593383789,
+            0.0005516704404726624
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_1.weight": [
+            208.7498779296875,
+            0.0005947406170889735
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_1.bias": [
+            27.28833770751953,
+            0.00023601908469572663
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_weight": [
+            396.7518005371094,
+            0.13032066822052002,
+            3.418273308852804e-06,
+            0.0018465296598151326,
+            401.5157165527344,
+            39.06106352806091,
+            5.768109053373337
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_bias": [
+            99.7244644165039,
+            0.00026126179727725685
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.weight": [
+            85.94577026367188,
+            0.1741136759519577,
+            3.2498861401109025e-05,
+            0.006977287121117115,
+            479.10137939453125,
+            154.98112773895264,
+            16.852733254432678
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.bias": [
+            19.591148376464844,
+            0.0005262551130726933
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_2.weight": [
+            317.31268310546875,
+            0.00016021252667997032
+          ],
+          "trunk.encoder.layers.encoder_layer_1.ln_2.bias": [
+            17.178407669067383,
+            0.00010952659795293584
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.weight": [
+            377.14935302734375,
+            0.29296448826789856,
+            3.888027549692197e-06,
+            0.0030226176604628563,
+            810.3751945495605,
+            77.68816375732422,
+            8.948623299598694
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.bias": [
+            361.68316650390625,
+            0.00021362199913710356
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.weight": [
+            296.1639404296875,
+            0.21521738171577454,
+            3.6476576497079805e-06,
+            0.002172560431063175,
+            604.5435676574707,
+            212.1520700454712,
+            4.611913740634918
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.bias": [
+            11.339031219482422,
+            0.0006237669731490314
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_1.weight": [
+            230.67550659179688,
+            0.00026821112260222435
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_1.bias": [
+            24.1771297454834,
+            0.00015663834346923977
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_weight": [
+            366.3921203613281,
+            0.17840677499771118,
+            6.089778253226541e-06,
+            0.002704241778701544,
+            559.8402481079102,
+            60.92164897918701,
+            8.411535799503326
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_bias": [
+            100.92304229736328,
+            0.00026642545708455145
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.weight": [
+            68.3389892578125,
+            0.16032004356384277,
+            1.7155573004856706e-05,
+            0.006474517285823822,
+            495.16977310180664,
+            159.51562404632568,
+            20.55050790309906
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.bias": [
+            11.070536613464355,
+            0.0008066823938861489
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_2.weight": [
+            338.5232849121094,
+            0.00013373720867093652
+          ],
+          "trunk.encoder.layers.encoder_layer_2.ln_2.bias": [
+            11.369924545288086,
+            0.00017162071890197694
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.weight": [
+            340.6274108886719,
+            0.4297733008861542,
+            4.093463758181315e-06,
+            0.004662031307816505,
+            1111.7835006713867,
+            91.74685335159302,
+            11.328201234340668
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.bias": [
+            336.11468505859375,
+            0.0003216335899196565
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.weight": [
+            293.8852844238281,
+            0.31789183616638184,
+            6.447884516092017e-06,
+            0.0033949795179069042,
+            883.6769027709961,
+            370.54696464538574,
+            6.955244719982147
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.bias": [
+            6.064070701599121,
+            0.001563732628710568
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_1.weight": [
+            304.9385986328125,
+            0.0001709438511170447
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_1.bias": [
+            19.949033737182617,
+            0.00016558553033974022
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_weight": [
+            331.7760314941406,
+            0.2522006928920746,
+            5.167268227523891e-06,
+            0.0033330838195979595,
+            829.9302749633789,
+            70.06448268890381,
+            13.697011828422546
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_bias": [
+            54.107791900634766,
+            0.00040767944301478565
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.weight": [
+            84.64097595214844,
+            0.21279290318489075,
+            1.608893035154324e-05,
+            0.009729607030749321,
+            690.4000854492188,
+            268.00029373168945,
+            25.66014051437378
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.bias": [
+            7.34339714050293,
+            0.0011130424682050943
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_2.weight": [
+            326.30133056640625,
+            0.00013822343316860497
+          ],
+          "trunk.encoder.layers.encoder_layer_3.ln_2.bias": [
+            14.12120532989502,
+            0.00012436603719834238
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.weight": [
+            335.6359558105469,
+            0.5862280130386353,
+            4.14851547247963e-06,
+            0.006522887386381626,
+            1648.7386093139648,
+            134.7898063659668,
+            16.509262323379517
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.bias": [
+            328.7629699707031,
+            0.0003070157836191356
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.weight": [
+            292.2693786621094,
+            0.41360482573509216,
+            7.228242793644313e-06,
+            0.004395401570945978,
+            1168.0098419189453,
+            559.7846641540527,
+            7.719416379928589
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.bias": [
+            4.607125282287598,
+            0.0013912084978073835
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_1.weight": [
+            311.82928466796875,
+            0.0001131246899603866
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_1.bias": [
+            21.105731964111328,
+            0.00010252468200633302
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_weight": [
+            319.2254638671875,
+            0.3064233362674713,
+            4.404396349855233e-06,
+            0.004568103700876236,
+            940.2344131469727,
+            103.32586336135864,
+            12.242678344249725
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_bias": [
+            70.21564483642578,
+            0.00025959202321246266
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.weight": [
+            86.74514770507812,
+            0.2255128026008606,
+            1.6408950614277273e-05,
+            0.008912794291973114,
+            739.8662605285645,
+            314.1207904815674,
+            26.6288321018219
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.bias": [
+            8.28842544555664,
+            0.0008420735248364508
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_2.weight": [
+            323.0158386230469,
+            8.21771245682612e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_4.ln_2.bias": [
+            12.511744499206543,
+            0.00012491850065998733
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.weight": [
+            342.0644226074219,
+            0.6090238094329834,
+            2.940857484645676e-06,
+            0.006065906956791878,
+            1861.5256652832031,
+            120.06738805770874,
+            19.22679626941681
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.bias": [
+            347.975830078125,
+            0.0002699396573007107
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.weight": [
+            322.3196716308594,
+            0.37896421551704407,
+            5.449144282465568e-06,
+            0.0038219999987632036,
+            1318.7437362670898,
+            509.28659439086914,
+            11.812458515167236
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.bias": [
+            5.344620227813721,
+            0.0011258614249527454
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_1.weight": [
+            289.257568359375,
+            0.00017277468577958643
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_1.bias": [
+            16.767948150634766,
+            9.68936801655218e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_weight": [
+            316.1001281738281,
+            0.2939532697200775,
+            3.958769411838148e-06,
+            0.003836661111563444,
+            1109.4786376953125,
+            99.9168610572815,
+            15.963786125183105
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_bias": [
+            70.39813232421875,
+            0.0002907209564000368
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.weight": [
+            84.32496643066406,
+            0.30130475759506226,
+            2.4483699235133827e-05,
+            0.011879811063408852,
+            1184.8930969238281,
+            412.72243881225586,
+            50.8386173248291
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.bias": [
+            8.087165832519531,
+            0.001054387423209846
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_2.weight": [
+            329.12744140625,
+            0.00013702773139812052
+          ],
+          "trunk.encoder.layers.encoder_layer_5.ln_2.bias": [
+            14.720627784729004,
+            0.00017047027358785272
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.weight": [
+            341.30126953125,
+            0.8267520666122437,
+            2.919214466601261e-06,
+            0.009189184755086899,
+            3124.235076904297,
+            240.87730312347412,
+            25.59446918964386
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.bias": [
+            331.0940246582031,
+            0.0002788700512610376
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.weight": [
+            360.69659423828125,
+            0.7590424418449402,
+            1.3750448488281108e-05,
+            0.008628033101558685,
+            2504.3518676757812,
+            1355.909553527832,
+            27.534565925598145
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.bias": [
+            4.722105979919434,
+            0.00124544114805758
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_1.weight": [
+            279.62451171875,
+            0.0015115910209715366
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_1.bias": [
+            21.195024490356445,
+            0.0001942004746524617
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_weight": [
+            301.4546203613281,
+            0.42571884393692017,
+            3.965099494962487e-06,
+            0.00626136502251029,
+            1440.3183975219727,
+            92.20130157470703,
+            17.992605924606323
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_bias": [
+            75.09117126464844,
+            0.0003695735358633101
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.weight": [
+            93.36753845214844,
+            0.3709108233451843,
+            2.2481686755781993e-05,
+            0.014378206804394722,
+            1309.991355895996,
+            364.8598880767822,
+            36.86760663986206
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.bias": [
+            6.89217472076416,
+            0.0008374388562515378
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_2.weight": [
+            332.4660339355469,
+            0.00027699879137799144
+          ],
+          "trunk.encoder.layers.encoder_layer_6.ln_2.bias": [
+            16.599029541015625,
+            0.00014117253886070102
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.weight": [
+            332.69976806640625,
+            1.0395671129226685,
+            2.7263131414656527e-06,
+            0.010528622195124626,
+            3820.3963012695312,
+            166.1763105392456,
+            29.00084137916565
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.bias": [
+            303.47894287109375,
+            0.0002847533905878663
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.weight": [
+            446.02801513671875,
+            0.6191882491111755,
+            4.5640745156561024e-06,
+            0.006205110810697079,
+            2131.9273834228516,
+            729.4028511047363,
+            20.505058884620667
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.bias": [
+            4.06977653503418,
+            0.0010270733619108796
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_1.weight": [
+            264.405029296875,
+            0.0006128591485321522
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_1.bias": [
+            21.595836639404297,
+            0.00010714652307797223
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_weight": [
+            314.23974609375,
+            0.4368591904640198,
+            3.7870811411266914e-06,
+            0.0066581834107637405,
+            1531.884407043457,
+            115.93617916107178,
+            23.549755692481995
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_bias": [
+            80.3798599243164,
+            0.0002430957683827728
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.weight": [
+            85.37619018554688,
+            0.3553426265716553,
+            1.9707400497281924e-05,
+            0.01737380027770996,
+            1197.0063552856445,
+            257.5901393890381,
+            50.57799291610718
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.bias": [
+            4.361227989196777,
+            0.0006704010884277523
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_2.weight": [
+            472.1067810058594,
+            4.469824125408195e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.ln_2.bias": [
+            24.50994873046875,
+            5.781898653367534e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.weight": [
+            300.9288330078125,
+            0.7625095248222351,
+            1.8180163579017972e-06,
+            0.00792116578668356,
+            2707.729263305664,
+            126.04945039749146,
+            20.9018315076828
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.bias": [
+            289.99102783203125,
+            0.0001437859609723091
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.weight": [
+            514.9371948242188,
+            0.2849447429180145,
+            2.26952488446841e-06,
+            0.003256184048950672,
+            1035.5627212524414,
+            198.05413627624512,
+            9.979991793632507
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.bias": [
+            4.018667221069336,
+            0.0007497075712308288
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_1.weight": [
+            294.57763671875,
+            0.0004948161076754332
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_1.bias": [
+            21.0123291015625,
+            0.00012929043441545218
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_weight": [
+            302.65924072265625,
+            0.6080830097198486,
+            3.4831437005777843e-06,
+            0.008928263559937477,
+            2355.167449951172,
+            144.59290409088135,
+            32.78960299491882
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_bias": [
+            76.54347229003906,
+            0.0002454882487654686
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.weight": [
+            91.51837158203125,
+            0.5092896223068237,
+            1.5861241990933195e-05,
+            0.021901631727814674,
+            1732.921615600586,
+            354.6974620819092,
+            49.34499406814575
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.bias": [
+            2.610506057739258,
+            0.0007253908552229404
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_2.weight": [
+            903.63623046875,
+            2.2273788999882527e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.ln_2.bias": [
+            39.0667839050293,
+            2.5847650249488652e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.weight": [
+            332.9532470703125,
+            0.5379087328910828,
+            9.260981528314005e-07,
+            0.00606159120798111,
+            1796.9708557128906,
+            70.4267852306366,
+            16.855229198932648
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.bias": [
+            314.7869873046875,
+            8.296927262563258e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.weight": [
+            601.6783447265625,
+            0.2456587702035904,
+            1.5735238321212819e-06,
+            0.0025862553156912327,
+            842.2848281860352,
+            103.22724151611328,
+            7.724031686782837
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.bias": [
+            4.013971328735352,
+            0.0007877920288592577
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_1.weight": [
+            280.0581359863281,
+            0.0012294624466449022
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_1.bias": [
+            21.35789680480957,
+            0.00019415572751313448
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_weight": [
+            285.02423095703125,
+            0.7229763865470886,
+            6.207351816556184e-06,
+            0.009186161682009697,
+            2534.466110229492,
+            240.49545669555664,
+            34.8175106048584
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_bias": [
+            80.06977844238281,
+            0.00039150548400357366
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.weight": [
+            101.78692626953125,
+            0.7453223466873169,
+            2.4903394660213962e-05,
+            0.032690323889255524,
+            2070.153518676758,
+            206.1083631515503,
+            79.3602466583252
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.bias": [
+            3.045254707336426,
+            0.0008307390380650759
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_2.weight": [
+            728.985595703125,
+            3.668646968435496e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.ln_2.bias": [
+            25.382770538330078,
+            3.0053022783249617e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.weight": [
+            316.23345947265625,
+            0.2567756772041321,
+            4.724316227111558e-07,
+            0.002695063129067421,
+            770.6905822753906,
+            33.94746708869934,
+            8.063398659229279
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.bias": [
+            311.32464599609375,
+            6.058435974409804e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.weight": [
+            427.4765930175781,
+            0.17751312255859375,
+            1.052816287483438e-06,
+            0.0017610634677112103,
+            367.9991035461426,
+            74.80739068984985,
+            3.580507218837738
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.bias": [
+            6.0660505294799805,
+            0.0006975613068789244
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_1.weight": [
+            257.5460205078125,
+            0.000134387519210577
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_1.bias": [
+            20.83493995666504,
+            0.00014387423289008439
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_weight": [
+            255.68310546875,
+            0.8574120998382568,
+            5.484470420924481e-06,
+            0.011967556551098824,
+            2444.9166870117188,
+            482.778018951416,
+            42.4192898273468
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_bias": [
+            75.82656860351562,
+            0.00029060617089271545
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.weight": [
+            124.37763977050781,
+            1.0071600675582886,
+            3.561267658369616e-05,
+            0.041680239140987396,
+            2280.6380767822266,
+            234.63834381103516,
+            94.03563117980957
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.bias": [
+            4.296135425567627,
+            0.0006825793534517288
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_2.weight": [
+            497.3419494628906,
+            1.7116699382313527e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.ln_2.bias": [
+            22.961566925048828,
+            1.8323975382372737e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.weight": [
+            329.87689208984375,
+            0.18828429281711578,
+            2.6821484766514914e-07,
+            0.0020220139995217323,
+            600.1398506164551,
+            23.176867365837097,
+            7.486068964004517
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.bias": [
+            393.6408386230469,
+            5.147453703102656e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.weight": [
+            388.36212158203125,
+            0.1503956913948059,
+            7.272033144545276e-07,
+            0.0015494955005124211,
+            332.02172088623047,
+            95.06117963790894,
+            4.185886323451996
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.bias": [
+            4.20463752746582,
+            0.0006696765776723623
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_1.weight": [
+            235.3626708984375,
+            0.0004692740913014859
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_1.bias": [
+            21.079023361206055,
+            0.0003068795194849372
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_weight": [
+            260.5091247558594,
+            0.7053164839744568,
+            1.1962390544795198e-06,
+            0.009342738427221775,
+            1763.9454345703125,
+            648.9142608642578,
+            31.58030414581299
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_bias": [
+            90.67413330078125,
+            0.00040198423084802926
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.weight": [
+            150.06002807617188,
+            0.6559481620788574,
+            3.445807669777423e-05,
+            0.025669310241937637,
+            1142.5405960083008,
+            64.1104826927185,
+            47.81226301193237
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.bias": [
+            4.494993209838867,
+            0.0005426990101113915
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_2.weight": [
+            371.8371276855469,
+            7.394797285087407e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.ln_2.bias": [
+            18.276121139526367,
+            2.8094667868572287e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.weight": [
+            345.605224609375,
+            0.16227540373802185,
+            3.4700815376709215e-07,
+            0.0017452032770961523,
+            178.02776908874512,
+            30.689059495925903,
+            1.7252657040953636
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.bias": [
+            451.203369140625,
+            5.090229387860745e-05
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.weight": [
+            309.93695068359375,
+            0.21705704927444458,
+            6.251736067497404e-06,
+            0.0020433180034160614,
+            138.31008911132812,
+            41.2855464220047,
+            1.7739402949810028
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.bias": [
+            4.744466781616211,
+            0.0006324970163404942
+          ],
+          "trunk.encoder.ln.weight": [
+            749.3098754882812,
+            0.0005025197751820087
+          ],
+          "trunk.encoder.ln.bias": [
+            24.21683692932129,
+            5.100509042677004e-06
+          ]
+        },
+        "restore": {
+          "raw": [
+            0,
+            71,
+            409,
+            439
+          ],
+          "all": [
+            460,
+            464,
+            1,
+            73
+          ],
+          "aux": [
+            3,
+            115,
+            374,
+            430
+          ],
+          "r0": [
+            1,
+            88,
+            401,
+            434
+          ],
+          "token": [
+            0,
+            70,
+            407,
+            439
+          ],
+          "matrix": [
+            451,
+            461,
+            3,
+            86
+          ],
+          "vector": [
+            3,
+            113,
+            377,
+            432
+          ],
+          "r1": [
+            27,
+            210,
+            151,
+            296
+          ],
+          "r2": [
+            239,
+            385,
+            62,
+            221
+          ],
+          "r3": [
+            90,
+            280,
+            74,
+            240
+          ],
+          "project": [
+            0,
+            69,
+            413,
+            438
+          ],
+          "random": [
+            0,
+            69,
+            411,
+            438
+          ],
+          "left": [
+            88,
+            319,
+            248,
+            400
+          ],
+          "left_random": [
+            0,
+            85,
+            404,
+            435
+          ]
+        },
+        "missing": {
+          "trunk.conv_proj.weight": [
+            0.25352194905281067,
+            217.6491289138794,
+            74.4122953414917
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.in_proj_weight": [
+            0.023079272359609604,
+            928.0458488464355,
+            56.60223579406738
+          ],
+          "trunk.encoder.layers.encoder_layer_0.self_attention.out_proj.weight": [
+            0.014123288914561272,
+            43.568803548812866,
+            14.851502180099487
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.0.weight": [
+            0.0221964493393898,
+            465.48030853271484,
+            44.13408422470093
+          ],
+          "trunk.encoder.layers.encoder_layer_0.mlp.3.weight": [
+            0.01223850529640913,
+            218.7137689590454,
+            49.137836933135986
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.in_proj_weight": [
+            0.009323518723249435,
+            208.08214569091797,
+            16.114981055259705
+          ],
+          "trunk.encoder.layers.encoder_layer_1.self_attention.out_proj.weight": [
+            0.004480522125959396,
+            46.886292934417725,
+            15.321139812469482
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.0.weight": [
+            0.011130882427096367,
+            272.15266036987305,
+            29.210716724395752
+          ],
+          "trunk.encoder.layers.encoder_layer_1.mlp.3.weight": [
+            0.004257310181856155,
+            44.96004581451416,
+            16.264286637306213
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.in_proj_weight": [
+            0.012287136167287827,
+            265.7337760925293,
+            29.562766313552856
+          ],
+          "trunk.encoder.layers.encoder_layer_2.self_attention.out_proj.weight": [
+            0.0031941565684974194,
+            31.741416454315186,
+            14.344069600105286
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.0.weight": [
+            0.01168172899633646,
+            417.0200729370117,
+            54.30030679702759
+          ],
+          "trunk.encoder.layers.encoder_layer_2.mlp.3.weight": [
+            0.00591544434428215,
+            50.27288484573364,
+            22.014816641807556
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.in_proj_weight": [
+            0.012310300022363663,
+            434.8388137817383,
+            31.465125799179077
+          ],
+          "trunk.encoder.layers.encoder_layer_3.self_attention.out_proj.weight": [
+            0.004085058346390724,
+            37.5874240398407,
+            17.206068515777588
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.0.weight": [
+            0.019931333139538765,
+            792.1172256469727,
+            67.67953109741211
+          ],
+          "trunk.encoder.layers.encoder_layer_3.mlp.3.weight": [
+            0.008347666822373867,
+            61.84782934188843,
+            25.112844228744507
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.in_proj_weight": [
+            0.010812092572450638,
+            434.2277412414551,
+            51.80444622039795
+          ],
+          "trunk.encoder.layers.encoder_layer_4.self_attention.out_proj.weight": [
+            0.004952873568981886,
+            47.03105401992798,
+            16.888569712638855
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.0.weight": [
+            0.022301962599158287,
+            957.3537826538086,
+            76.9515585899353
+          ],
+          "trunk.encoder.layers.encoder_layer_4.mlp.3.weight": [
+            0.007598999887704849,
+            94.2919864654541,
+            29.936721086502075
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.in_proj_weight": [
+            0.009749794378876686,
+            551.2861061096191,
+            46.322304010391235
+          ],
+          "trunk.encoder.layers.encoder_layer_5.self_attention.out_proj.weight": [
+            0.007371318526566029,
+            78.54194688796997,
+            26.395859479904175
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.0.weight": [
+            0.031080633401870728,
+            1563.2036743164062,
+            129.45129108428955
+          ],
+          "trunk.encoder.layers.encoder_layer_5.mlp.3.weight": [
+            0.01760205626487732,
+            140.20487022399902,
+            47.30801033973694
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.in_proj_weight": [
+            0.01219057384878397,
+            561.1368980407715,
+            60.172000885009766
+          ],
+          "trunk.encoder.layers.encoder_layer_6.self_attention.out_proj.weight": [
+            0.007970651611685753,
+            82.19796752929688,
+            39.103471517562866
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.0.weight": [
+            0.03512945398688316,
+            1893.9489440917969,
+            173.4914903640747
+          ],
+          "trunk.encoder.layers.encoder_layer_6.mlp.3.weight": [
+            0.014026496559381485,
+            123.49326801300049,
+            54.523385524749756
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.in_proj_weight": [
+            0.01181632187217474,
+            468.5986518859863,
+            77.02905750274658
+          ],
+          "trunk.encoder.layers.encoder_layer_7.self_attention.out_proj.weight": [
+            0.007317421957850456,
+            65.51724004745483,
+            30.93734383583069
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.0.weight": [
+            0.022461211308836937,
+            1413.4617919921875,
+            118.32442951202393
+          ],
+          "trunk.encoder.layers.encoder_layer_7.mlp.3.weight": [
+            0.005559701472520828,
+            77.04694938659668,
+            32.203189849853516
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.in_proj_weight": [
+            0.014007681049406528,
+            623.6677169799805,
+            65.85964632034302
+          ],
+          "trunk.encoder.layers.encoder_layer_8.self_attention.out_proj.weight": [
+            0.00966642890125513,
+            105.73388481140137,
+            62.5961389541626
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.0.weight": [
+            0.014249092899262905,
+            567.0908050537109,
+            77.63401079177856
+          ],
+          "trunk.encoder.layers.encoder_layer_8.mlp.3.weight": [
+            0.004135795868933201,
+            84.46823215484619,
+            28.379802465438843
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.in_proj_weight": [
+            0.016575589776039124,
+            410.780330657959,
+            84.49446678161621
+          ],
+          "trunk.encoder.layers.encoder_layer_9.self_attention.out_proj.weight": [
+            0.01786896586418152,
+            269.74632263183594,
+            74.27183818817139
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.0.weight": [
+            0.007258734665811062,
+            164.09112167358398,
+            28.749056577682495
+          ],
+          "trunk.encoder.layers.encoder_layer_9.mlp.3.weight": [
+            0.0032356628216803074,
+            35.85647416114807,
+            13.056824505329132
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.in_proj_weight": [
+            0.019520757719874382,
+            185.83401012420654,
+            98.70440721511841
+          ],
+          "trunk.encoder.layers.encoder_layer_10.self_attention.out_proj.weight": [
+            0.018954642117023468,
+            593.884708404541,
+            82.88896799087524
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.0.weight": [
+            0.005222025327384472,
+            114.13781118392944,
+            29.008378267288208
+          ],
+          "trunk.encoder.layers.encoder_layer_10.mlp.3.weight": [
+            0.0027526910416781902,
+            91.32938766479492,
+            7.551872134208679
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.in_proj_weight": [
+            0.01634412258863449,
+            101.08208799362183,
+            45.05853343009949
+          ],
+          "trunk.encoder.layers.encoder_layer_11.self_attention.out_proj.weight": [
+            0.010331373661756516,
+            747.8549308776855,
+            47.15791082382202
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.0.weight": [
+            0.0048199063166975975,
+            16.613176703453064,
+            7.129934459924698
+          ],
+          "trunk.encoder.layers.encoder_layer_11.mlp.3.weight": [
+            0.00280975759960711,
+            82.31358289718628,
+            4.948681533336639
+          ]
+        }
+      }
+    }
+  ]
+}
