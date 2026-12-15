@@ -6,10 +6,12 @@ from verify import test
 from outside import Envelope,EnvelopeStep,anchor,test_limits
 from two_sides import Bilateral,BilateralStep,test_pair
 from budget import Budget,SharedStep,test_budget
+from signed import Prices,SignedStep,test_signed
 
 outside_rules = ("radial","spectral","matched")
 side_rules = ("side","now","side_length")
 budget_rules = ("energy","work","pooled","raw")
+sign_rules = ("signed","unsigned","signed_pool","signed_neutral","work_pool")
 
 
 def apply(g,x,v,d,opt):
@@ -85,6 +87,8 @@ class Update(MultiStep):
 
 def create(phase,arm,net,bank,seed,stage):
     opt=phase["arms"][str(arm)]
+    if opt["rule"] in sign_rules:
+        return SignedStep(net,seed,bank.left,Prices(net,bank,seed,stage,opt))
     if opt["rule"] in budget_rules:
         return SharedStep(net,seed,bank.left,Budget(net,bank,seed,stage,opt))
     if opt["rule"] in side_rules:
@@ -104,7 +108,7 @@ def leave(phase,arm,net,bank,stage,opt,seed):
 
 
 def validate(phase,prior):
-    result={**test(),**test_limits(),**test_pair(),**test_budget()}
+    result={**test(),**test_limits(),**test_pair(),**test_budget(),**test_signed()}
     for name,spec in phase["arms"].items():
         if spec["rule"] in ("previous","reference"):
             continue

@@ -60,8 +60,14 @@ def load(n):
                 else:
                     keys+=["work_error","excess_error","distance_error","matching_error"]
                 assert max(v[k] for k in keys)<1e-4
-                if spec and spec["rule"] in ("energy","work","pooled","raw"):
+                if "allocation" in v:
                     assert v["allocation"]["error"]<1e-4
+                    if "all_price" in v["allocation"]:
+                        z=v["allocation"]
+                        assert z["kept"]>0 and 0<=z["outward"]<=z["all_price"]+1e-6
+                        assert abs(z["mean_progress"]-1)<1e-4
+                        if spec["rule"]=="signed_neutral":
+                            assert z["new_scale"]==1
                 if "outside" in v:
                     z=v["outside"]
                     assert z["count"] and max(z[k] for k in ("span_error","norm_error","increase_error","floor_error"))<1e-4

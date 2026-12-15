@@ -43,10 +43,15 @@ class Budget(AllExits):
         self.spec=spec
         self.totals=self.v[0].new_zeros(10,dtype=torch.float64)
 
+    def price(self,i,x,memory):
+        return exposure(x,memory[0],self.v[i])
+
+    def solve(self,work,risk):
+        return allocate(work,risk,self.spec["rule"])
+
 
 class SharedStep(MultiStep):
     def kernel(self):
-        rule=self.rule.spec["rule"]
         candidates=[]
         records=[]
         progress=[]
@@ -59,7 +64,7 @@ class SharedStep(MultiStep):
             candidates.append((weights,x))
             records.append(diag)
             progress.append((-dot(g,x)).clamp_min(0).flatten())
-            price.append(exposure(x,memory[0],self.rule.v[i]).flatten())
+            price.append(self.rule.price(i,x,memory).flatten())
         fc=self.net.fc
         w=fc.weight[-10:]
         before=w.clone()
@@ -69,7 +74,7 @@ class SharedStep(MultiStep):
         progress.append(wnew)
         price.append(torch.zeros_like(wnew))
         work,risk=torch.cat(progress),torch.cat(price)
-        scale,realised,value,error=allocate(work,risk,rule)
+        scale,realised,value,error=self.rule.solve(work,risk)
         weights=work[:-1].sum().clamp_min(1e-24)
         measured=torch.stack([work.sum(),wnew[0],work@scale,(work[:-1]@scale[:-1])/weights,
                               scale[-1],risk[:-1].mean(),scale[:-1].std(unbiased=False),realised,value,error]).double()
