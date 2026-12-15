@@ -59,23 +59,23 @@ def dense_check():
 
 
 class Tiny(nn.Module):
-    def __init__(self,k):
+    def __init__(self,k,width=20):
         super().__init__()
-        self.blocks = nn.ModuleList([nn.Linear(16,16,bias=False) for _ in range(20)])
+        self.blocks = nn.ModuleList([nn.Linear(16,16,bias=False) for _ in range(width)])
         self.fc = nn.Linear(16,10*(k+1))
 
     def forward(self,x):
         return self.fc(torch.stack([p(x) for p in self.blocks]).mean(0))
 
 
-def tiny_bank(k):
+def tiny_bank(k,width):
     def space(*shape):
         return basis(torch.randn(*shape,8,device="cuda"))
-    v = [torch.cat([space(20,16) for _ in range(k)],-1),
+    v = [torch.cat([space(width,16) for _ in range(k)],-1),
          torch.cat([space(16) for _ in range(k)],-1)]
-    u = space(k,20,16)
-    t = torch.randn(k,20,8,16,device="cuda")*.002
-    d = torch.randn(20,16,k*8,device="cuda")*.002 if k>1 else torch.zeros_like(v[0])
+    u = space(k,width,16)
+    t = torch.randn(k,width,8,16,device="cuda")*.002
+    d = torch.randn(width,16,k*8,device="cuda")*.002 if k>1 else torch.zeros_like(v[0])
     return History(k-1,[state(u,u,t)],v,[d])
 
 
@@ -91,12 +91,12 @@ class Synthetic:
             yield torch.randn(128,16,device="cuda"),10+torch.arange(128,device="cuda")%10
 
 
-def shape_check():
+def shape_check(width):
     cfg["steps"] = [40,40]
     errors = []
     for k in (1,2,9):
-        net = Tiny(k).cuda()
-        bank = tiny_bank(k)
+        net = Tiny(k,width).cuda()
+        bank = tiny_bank(k,width)
         opt = MultiStep(net,25,bank.left,AllExits(net,bank,25,k))
         sig = opt.signatures()
         if k==1:
@@ -124,7 +124,7 @@ def shape_check():
             diff = max((a-b).abs().max().item() for a,b in zip(net.parameters(),other.parameters()))
             assert diff<1e-6
             bank = transition(net,Synthetic(),k,25,opt,bank)
-            assert bank.tasks==2 and bank.left[0][0].shape==(2,20,16,8)
+            assert bank.tasks==2 and bank.left[0][0].shape==(2,width,16,8)
             assert torch.count_nonzero(bank.debt[0][...,8:])==0
             assert torch.equal(bank.debt[0][...,:8],opt.rule.debt[0])
             assert torch.equal(bank.left[0][2][0],opt.history[0][2][0])
@@ -132,12 +132,28 @@ def shape_check():
     return diff,max(errors)
 
 
+def count_check(width):
+    from history import first_step
+    cfg["steps"] = [3,3]
+    net = Tiny(0,width).cuda()
+    opt = first_step(net,25)
+    for _ in range(3):
+        for p in net.parameters():
+            p.grad = torch.randn_like(p)*.01
+        opt.step()
+    _,stats = base.poly.finish()
+    assert stats["count"]==3*(width+1) and base.poly.calls==6
+    return stats["count"]
+
+
 if __name__=="__main__":
     lock_check()
     configure("official")
     torch.manual_seed(670105)
     dense = dense_check()
-    single,carry = shape_check()
+    counts = [count_check(m) for m in (20,49)]
+    checks = [shape_check(m) for m in (20,49)]
+    single,carry = [max(v) for v in zip(*checks)]
     from visions import initialize
     from history import auxiliaries
     coverage = []
@@ -155,7 +171,7 @@ if __name__=="__main__":
         coverage.append([sum(map(len,base.group_weights(net))),len(auxiliaries(net))])
         del net
     assert coverage==[[20,0],[49,2]]
-    result = dict(coverage=coverage,gate="pass",dense_max_error=dense,one_exit_max_change=single,
+    result = dict(coverage=coverage,counts=counts,gate="pass",dense_max_error=dense,one_exit_max_change=single,
                   signature_max_error=carry,exit_counts=[1,2,9],image_data_used=False)
-    base.write("check.json",result)
+    base.write("supplement.json" if Path("results/check.json").exists() else "check.json",result)
     print(result)

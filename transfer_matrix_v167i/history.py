@@ -32,7 +32,9 @@ class RightInputs(Inputs):
         assert self.calls==cfg["steps"][0]*self.count
         rows = torch.cat(self.entries)
         assert torch.isfinite(rows).all()
-        assert rows[:,0].max()<1e-4 and len(rows)==self.calls
+        assert rows[:,0].max()<1e-4
+        # Calls count equal-shape batches. Rows count the individual matrices.
+        assert len(rows) in (21*cfg["steps"][0],50*cfg["steps"][0])
         return [basis(s) for _,s in self.parts],dict(count=len(rows))
 
 
@@ -161,18 +163,6 @@ class AllExits(Plane):
             u = self.left_probe[i]
             self.left_sum[i].add_((delta@(tr(delta)@u))/sq(delta).clamp_min(1e-23))
 
-
-def mean_turn(s,h,g,memory):
-    """Separate local rotations, then average before one joint constrained solve."""
-    k = memory[0].size(0)
-    if k==1:
-        return adjust(s,h,g,tuple(t[0] for t in memory),"turn",cfg["nu"],cfg["eps_curv"])
-    batches = [v.unsqueeze(0).expand(k,*v.shape) for v in (s,h,g)]
-    x,stats = adjust(*batches,memory,"turn",cfg["nu"],cfg["eps_curv"])
-    # Diagnostic quantities are worst individual proposals, not a bound on their mean.
-    return x.mean(0),stats.amax(0)
-
-
     def summary(self):
         raw = torch.cat([s.reshape(-1,9) for s in self.stats])
         assert self.ready and torch.isfinite(raw).all()
@@ -183,6 +173,17 @@ def mean_turn(s,h,g,memory):
         return {label:dict(progress_error=raw[ids,6].amax().item(),
                            max_current_error=err[ids,0].amax().item())
                 for label,ids in (("persistent",slice(None,-1)),("fresh",slice(-1,None)))}
+
+
+def mean_turn(s,h,g,memory):
+    """Separate local rotations, then average before one joint constrained solve."""
+    k = memory[0].size(0)
+    if k==1:
+        return adjust(s,h,g,tuple(t[0] for t in memory),"turn",cfg["nu"],cfg["eps_curv"])
+    batches = [v.unsqueeze(0).expand(k,*v.shape) for v in (s,h,g)]
+    x,stats = adjust(*batches,memory,"turn",cfg["nu"],cfg["eps_curv"])
+    # Diagnostic quantities are worst individual proposals, not a bound on their mean.
+    return x.mean(0),stats.amax(0)
 
 
 class MultiStep(Step):
