@@ -36,3 +36,14 @@ DEVICE=6 SLOT=10 ROUND=0 JOB=train bash start.sh
 ## 附加保持分析
 
 `python3 -B cohort.py` 从每条原始记录构建 [固定任务组分析](cohort.py)。`cohort-N.csv` 与 `cohort-means-N.csv` 按 T1–5、T6–9、T1–9 取均值，`near` 表示学完到下一阶段，`far` 表示再往后至终点。`latest_loss_min` 和 `latest_loss_max` 是终点组内正确且联合预测在最新组的重合比例的上下界，分母为相应任务组的全部样本。程序没有使用任何逐图输出。
+
+在所有阶段完成后，按下列顺序补充运行
+
+```bash
+python3 -B bounds.py
+python3 -B screen.py
+python3 -B decision.py
+python3 -B retention.py
+```
+
+[界的复算](bounds.py)使用有左侧测量的阶段和各组留存表。[候选选择](screen.py)只使用 A、C、D、E 两条开发流的配对差。若存在新复核配置，检查候选编号、归因对照和方法设定是否对应。[判定](decision.py)分别给出各架构相对三个参照的结果和各类序、各训练种子的边际均值。新复核仅在配置带有 `confirmation` 标记时执行。[终点图](retention.py)还将候选的百类变化分解为前五组、接下来四组与最后一组的贡献，分别按 0.5、0.4、0.1 加权。三项逐对相加为百类变化。`delta_within` 与 `less_competition` 相加为旧九组变化。峰值变化减去旧九组变化为平均遗忘变化。
