@@ -55,11 +55,13 @@ def load(n):
                 assert v["history_count"]==i-1 and v["prior_rank"]==8*(i-1)
                 keys = ["signature_error","previous_turn_error"]
                 spec = None if n==0 else phase["arms"][str(a)]
-                if not spec or spec["rule"] in ("previous","radial","spectral","matched","side","now","side_length"):
+                if not spec or spec["rule"] not in ("ball","length","instant"):
                     keys+=["slope_error","current_error"]
                 else:
                     keys+=["work_error","excess_error","distance_error","matching_error"]
                 assert max(v[k] for k in keys)<1e-4
+                if spec and spec["rule"] in ("energy","work","pooled","raw"):
+                    assert v["allocation"]["error"]<1e-4
                 if "outside" in v:
                     z=v["outside"]
                     assert z["count"] and max(z[k] for k in ("span_error","norm_error","increase_error","floor_error"))<1e-4
@@ -173,6 +175,8 @@ def analyze(n):
         for name,row in evidence(r):
             tables[name].append(dict(**key,**row))
         for stage in r["stages"]:
+            if "allocation" in stage.get("verify",{}):
+                tables["allocation"].append(dict(**key,stage=stage["stage"],**stage["verify"]["allocation"]))
             if "side" in stage.get("verify",{}):
                 tables["side"].append(dict(**key,stage=stage["stage"],**stage["verify"]["side"]))
             if "outside" in stage.get("verify",{}):

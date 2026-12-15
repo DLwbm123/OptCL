@@ -33,6 +33,16 @@ def paired(g,x,q,l,d,h,rule,cap):
     scale=cap*norm(x)
     rho=(scale/norm(z).clamp_min(1e-25)).clamp_max(1.)
     z=torch.where(valid,z*rho,0.)
+    n=norm(x).clamp_min(1e-20)
+    # A large component of the accumulated target can cancel under the
+    # right projector. Reorthogonalize a failing write before it is applied.
+    # For the length control, only the rescaled direction is ever written.
+    if rule!="side_length":
+        redo=norm(z@q)>=1e-4*n
+        z2=off(z,q)
+        z2=z2-reduced*(dot(g,z2)/den.clamp_min(1e-23))
+        z2=z2*(scale/norm(z2).clamp_min(1e-25)).clamp_max(1.)
+        z=torch.where(redo & valid,z2,z)
     trial=x+z
     if rule=="side_length":
         u=off(x,q)
@@ -40,7 +50,6 @@ def paired(g,x,q,l,d,h,rule,cap):
         shift=u*(factor-1.)
     else:
         shift=z
-    n=norm(x).clamp_min(1e-20)
     local=sq(excess)
     trial_left=sq(excess+tr(l)@z)
     actual_left=sq(excess+tr(l)@shift)
