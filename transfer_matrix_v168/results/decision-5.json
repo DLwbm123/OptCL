@@ -1,0 +1,66 @@
+{
+  "phase": 5,
+  "primary": 16,
+  "per_reference": {
+    "cnn": {
+      "0": {
+        "progress": true,
+        "old": true,
+        "aggregate": true,
+        "relaxed": true,
+        "early": true,
+        "early_local": true,
+        "retention": true
+      },
+      "18": {
+        "progress": true,
+        "old": false,
+        "aggregate": true,
+        "relaxed": false,
+        "early": false,
+        "early_local": false,
+        "retention": false
+      },
+      "99": {
+        "progress": false,
+        "old": true,
+        "aggregate": true,
+        "relaxed": false,
+        "early": true,
+        "early_local": true,
+        "retention": false
+      }
+    },
+    "transformer": {
+      "0": {
+        "progress": false,
+        "old": true,
+        "aggregate": true,
+        "relaxed": false,
+        "early": true,
+        "early_local": true,
+        "retention": false
+      },
+      "18": {
+        "progress": false,
+        "old": true,
+        "aggregate": true,
+        "relaxed": false,
+        "early": true,
+        "early_local": true,
+        "retention": false
+      },
+      "99": {
+        "progress": true,
+        "old": true,
+        "aggregate": true,
+        "relaxed": true,
+        "early": true,
+        "early_local": true,
+        "retention": true
+      }
+    }
+  },
+  "both_vs_external": false,
+  "both_long_vs_parent": false
+}

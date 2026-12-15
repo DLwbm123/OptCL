@@ -63,3 +63,5 @@ print(json.dumps(dict(training=False,device="cpu",symmetry=s.checks(),
     counterexample=s.counterexample(),finite=z.checks(),example=z.example()),indent=2))
 PY
 ```
+
+`python3 -B competition.py` 从每条复核记录的十个对角点、末组、前五组和旧九组复算组内正确率、竞争损失以及联合正确率。`competition-pairs-5.csv` 是相同模型、类序和训练种子的逐对变化。`lost` 为正值时，候选比参照多损失了相应百分点。`components-5.csv` 中的 `less_competition` 采用相反符号以便直接相加。
