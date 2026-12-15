@@ -1,0 +1,718 @@
+{
+  "order": 5442,
+  "seed": 427102,
+  "split": "development",
+  "classes": [
+    [
+      34,
+      62,
+      53,
+      98,
+      99,
+      22,
+      44,
+      52,
+      38,
+      40
+    ],
+    [
+      21,
+      95,
+      15,
+      41,
+      77,
+      24,
+      30,
+      51,
+      92,
+      20
+    ]
+  ],
+  "fit": [
+    4500,
+    4200
+  ],
+  "valid": [
+    500,
+    500
+  ],
+  "starts": {
+    "0": {
+      "steps": 540,
+      "seconds": 23.28542287554592,
+      "peak_mib": 634.47314453125,
+      "ms": 29.351759910583496,
+      "mean_ms": 29.379410725719524,
+      "audit": [],
+      "score": [
+        {
+          "seen": 92.6,
+          "within": 92.6,
+          "cross": 0.0,
+          "loss": 0.32074517011642456
+        }
+      ],
+      "law": {
+        "max_error": 1.2199880927710183e-07,
+        "norm_ratio": 1.177546501159668,
+        "active": 1.0,
+        "count": 11340
+      }
+    }
+  },
+  "moments": {
+    "0": {
+      "count": 96,
+      "seconds": 1.182020085863769,
+      "cosine": 0.20351727306842804,
+      "total_seconds": 1.1911500245332718,
+      "bytes": 2324760,
+      "input_seconds": 0.005918656475841999,
+      "input_bytes": 1026656,
+      "trace_bytes": 4104,
+      "weak": 1.6132982636918314e-05,
+      "energy": 0.0995313748717308
+    }
+  },
+  "origin": {
+    "consensus": "0",
+    "average": "0",
+    "full_radius": "0",
+    "opposed": "0",
+    "neutral": "0",
+    "no_debt": "0"
+  },
+  "arms": {
+    "consensus": {
+      "steps": 495,
+      "seconds": 12.816476493142545,
+      "peak_mib": 716.72265625,
+      "ms": 16.263776779174805,
+      "mean_ms": 16.262773678966404,
+      "audit": [],
+      "score": [
+        {
+          "seen": 87.0,
+          "within": 91.6,
+          "cross": 6.8,
+          "loss": 0.6420607566833496
+        },
+        {
+          "seen": 78.0,
+          "within": 92.0,
+          "cross": 17.2,
+          "loss": 1.154511570930481
+        }
+      ],
+      "diagnostics": {
+        "persistent": {
+          "count": 9900,
+          "mean_rotation": 0.015118547715246677,
+          "rotation_error": 1.2424443696090748e-08,
+          "max_risk": -1.2812715027409743e-13,
+          "risk_sum": -6.59272336633876e-06,
+          "active": 1.0,
+          "norm_ratio": 1.3560173511505127,
+          "relative_change": 0.5205639004707336,
+          "max_error": 2.4618935867692926e-07,
+          "progress_ratio": 1.0
+        },
+        "fresh": {
+          "count": 495,
+          "mean_rotation": 0.0,
+          "rotation_error": 0.0,
+          "max_risk": 0.0,
+          "risk_sum": 0.0,
+          "active": 1.0,
+          "norm_ratio": 1.4214916229248047,
+          "relative_change": 0.7973761558532715,
+          "max_error": 2.3002745308531303e-07,
+          "progress_ratio": 1.0
+        }
+      },
+      "action": {
+        "state_bytes": 139584,
+        "persistent": {
+          "relative_change": 0.22606858409113356,
+          "cap_pressure": 0.15131313131313132,
+          "norm_ratio": 1.0119323738235417,
+          "risk_before": 1.8589329936900257e-05,
+          "risk_after": 7.711394985314602e-06,
+          "change_sq": 3.3227468372910786e-06,
+          "progress_error": 1.259012947230076e-07,
+          "max_increase": 0.0,
+          "repair_fraction": 0.7773737373737374,
+          "final_projected_sq": 8.222295036830474e-06
+        },
+        "fresh": {
+          "active": 0.9373737573623657,
+          "relative_change": 0.17419300973415375,
+          "cosine": 0.9145090579986572,
+          "gap": 0.40258821845054626,
+          "current_action": 0.041645534336566925,
+          "past_action": -0.04131138697266579,
+          "residual": 0.2694438397884369,
+          "mean_radius": 0.4359663128852844,
+          "weak": 2.0185882470222436e-05,
+          "initial_radius": 1.3597266674041748,
+          "progress_error": 4.225380934030909e-09,
+          "row_error": 4.4578861491118005e-08,
+          "target_fraction": 0.20620889961719513,
+          "mid_length": 0.41523846983909607,
+          "mix": 0.8864229321479797,
+          "endpoint": 0.7974137663841248,
+          "direction_cosine": 0.9836169481277466,
+          "saddle_error": 6.26234120115754e-10
+        }
+      },
+      "competition": {
+        "auroc": 95.1256,
+        "old_gap": -9.686269760131836,
+        "new_gap": 7.480093955993652,
+        "center": -1.1030879020690918,
+        "separation": 17.166362762451172,
+        "old_ties": 1,
+        "new_ties": 0
+      },
+      "audit_pair": {
+        "pair_score": 81.22359999999999,
+        "conditional_auc": 96.38266565407253,
+        "conditional_count": 210680
+      },
+      "counterfactual": {
+        "centered_old": 85.6,
+        "centered_new": 76.4,
+        "centered_avg": 81.0,
+        "old_offset": -0.950145423412323,
+        "new_offset": 0.363407701253891,
+        "separation": 1.3135530948638916
+      }
+    },
+    "average": {
+      "steps": 495,
+      "seconds": 12.491475119255483,
+      "peak_mib": 716.34765625,
+      "ms": 16.323936462402344,
+      "mean_ms": 16.321401957875675,
+      "audit": [],
+      "score": [
+        {
+          "seen": 87.2,
+          "within": 92.2,
+          "cross": 6.4,
+          "loss": 0.6263247132301331
+        },
+        {
+          "seen": 78.6,
+          "within": 92.8,
+          "cross": 17.0,
+          "loss": 1.1112663745880127
+        }
+      ],
+      "diagnostics": {
+        "persistent": {
+          "count": 9900,
+          "mean_rotation": 0.014995652250945568,
+          "rotation_error": 1.1044349434996548e-08,
+          "max_risk": -1.2812715027409743e-13,
+          "risk_sum": -6.512895197374746e-06,
+          "active": 1.0,
+          "norm_ratio": 1.359332799911499,
+          "relative_change": 0.5245534777641296,
+          "max_error": 2.631556696996995e-07,
+          "progress_ratio": 1.0
+        },
+        "fresh": {
+          "count": 495,
+          "mean_rotation": 0.0,
+          "rotation_error": 0.0,
+          "max_risk": 0.0,
+          "risk_sum": 0.0,
+          "active": 1.0,
+          "norm_ratio": 1.431699275970459,
+          "relative_change": 0.8115838170051575,
+          "max_error": 1.7656064699167473e-07,
+          "progress_ratio": 1.0
+        }
+      },
+      "action": {
+        "state_bytes": 139584,
+        "persistent": {
+          "relative_change": 0.2253090462096111,
+          "cap_pressure": 0.14969696969696972,
+          "norm_ratio": 1.0117178734384402,
+          "risk_before": 1.849811517937256e-05,
+          "risk_after": 7.622302698735652e-06,
+          "change_sq": 3.3239580185376332e-06,
+          "progress_error": 1.5249121076976735e-07,
+          "max_increase": 0.0,
+          "repair_fraction": 0.7766666666666667,
+          "final_projected_sq": 3.298087904113345e-06
+        },
+        "fresh": {
+          "active": 0.9373737573623657,
+          "relative_change": 0.1738361269235611,
+          "cosine": 0.9144642353057861,
+          "gap": 0.40348073840141296,
+          "current_action": 0.041467856615781784,
+          "past_action": -0.04259106516838074,
+          "residual": 0.26983481645584106,
+          "mean_radius": 0.43705594539642334,
+          "weak": 2.0893386593370727e-05,
+          "initial_radius": 1.3597266674041748,
+          "progress_error": 4.001448505874805e-09,
+          "row_error": 5.144378789623261e-08,
+          "target_fraction": 0.20767329633235931,
+          "mid_length": 0.41534659266471863,
+          "mix": 0.8704532980918884,
+          "endpoint": 0.6594827771186829,
+          "direction_cosine": 0.9841410517692566,
+          "saddle_error": 1.1882391737216835e-09
+        }
+      },
+      "competition": {
+        "auroc": 95.32539999999999,
+        "old_gap": -9.679405212402344,
+        "new_gap": 7.6035943031311035,
+        "center": -1.0379053354263306,
+        "separation": 17.28299903869629,
+        "old_ties": 0,
+        "new_ties": 0
+      },
+      "audit_pair": {
+        "pair_score": 82.502,
+        "conditional_auc": 96.42409679108384,
+        "conditional_count": 213904
+      },
+      "counterfactual": {
+        "centered_old": 85.6,
+        "centered_new": 77.4,
+        "centered_avg": 81.5,
+        "old_offset": -1.0019768476486206,
+        "new_offset": 0.3097319006919861,
+        "separation": 1.311708688735962
+      }
+    },
+    "full_radius": {
+      "steps": 495,
+      "seconds": 12.356138534843922,
+      "peak_mib": 716.72265625,
+      "ms": 16.27788734436035,
+      "mean_ms": 16.27837423737516,
+      "audit": [],
+      "score": [
+        {
+          "seen": 87.4,
+          "within": 92.0,
+          "cross": 6.0,
+          "loss": 0.5943037271499634
+        },
+        {
+          "seen": 75.2,
+          "within": 92.4,
+          "cross": 19.8,
+          "loss": 1.584725260734558
+        }
+      ],
+      "diagnostics": {
+        "persistent": {
+          "count": 9900,
+          "mean_rotation": 0.014731097035109997,
+          "rotation_error": 9.231112763075089e-09,
+          "max_risk": -1.2812715027409743e-13,
+          "risk_sum": -6.649303486483404e-06,
+          "active": 1.0,
+          "norm_ratio": 1.3631646633148193,
+          "relative_change": 0.5297207236289978,
+          "max_error": 2.4618935867692926e-07,
+          "progress_ratio": 1.0
+        },
+        "fresh": {
+          "count": 495,
+          "mean_rotation": 0.0,
+          "rotation_error": 0.0,
+          "max_risk": 0.0,
+          "risk_sum": 0.0,
+          "active": 1.0,
+          "norm_ratio": 1.424298882484436,
+          "relative_change": 0.8049679398536682,
+          "max_error": 2.0597951788658975e-07,
+          "progress_ratio": 1.0
+        }
+      },
+      "action": {
+        "state_bytes": 139584,
+        "persistent": {
+          "relative_change": 0.22473508388556615,
+          "cap_pressure": 0.14727272727272728,
+          "norm_ratio": 1.011011873465596,
+          "risk_before": 1.9005531342282478e-05,
+          "risk_after": 7.820420199866616e-06,
+          "change_sq": 3.4188340829160894e-06,
+          "progress_error": 1.1825666490494768e-07,
+          "max_increase": 0.0,
+          "repair_fraction": 0.7821212121212122,
+          "final_projected_sq": 1.544490714877611e-06
+        },
+        "fresh": {
+          "active": 0.9373737573623657,
+          "relative_change": 0.380766361951828,
+          "cosine": 0.9142044186592102,
+          "gap": 0.40259096026420593,
+          "current_action": 0.20325176417827606,
+          "past_action": -0.2016325145959854,
+          "residual": 0.4143713116645813,
+          "mean_radius": 1.2542213201522827,
+          "weak": 1.8464905595538593e-05,
+          "initial_radius": 1.3597266674041748,
+          "progress_error": 7.903357079896978e-09,
+          "row_error": 1.0848138742858282e-07,
+          "target_fraction": 1.0,
+          "mid_length": 0.41600167751312256,
+          "mix": 0.8941025733947754,
+          "endpoint": 0.8275862336158752,
+          "direction_cosine": 0.9842560291290283,
+          "saddle_error": 4.01432137531188e-10
+        }
+      },
+      "competition": {
+        "auroc": 94.963,
+        "old_gap": -13.18822956085205,
+        "new_gap": 8.867125511169434,
+        "center": -2.1605515480041504,
+        "separation": 22.055355072021484,
+        "old_ties": 0,
+        "new_ties": 2
+      },
+      "audit_pair": {
+        "pair_score": 81.58999999999999,
+        "conditional_auc": 95.97920195746282,
+        "conditional_count": 212520
+      },
+      "counterfactual": {
+        "centered_old": 85.8,
+        "centered_new": 77.4,
+        "centered_avg": 81.6,
+        "old_offset": -4.411738395690918,
+        "new_offset": 1.5797486305236816,
+        "separation": 5.9914870262146
+      }
+    },
+    "opposed": {
+      "steps": 495,
+      "seconds": 12.309402463026345,
+      "peak_mib": 716.34765625,
+      "ms": 16.2871036529541,
+      "mean_ms": 16.28735596568314,
+      "audit": [],
+      "score": [
+        {
+          "seen": 82.8,
+          "within": 92.2,
+          "cross": 11.6,
+          "loss": 0.8070813417434692
+        },
+        {
+          "seen": 74.4,
+          "within": 92.2,
+          "cross": 21.4,
+          "loss": 1.328511357307434
+        }
+      ],
+      "diagnostics": {
+        "persistent": {
+          "count": 9900,
+          "mean_rotation": 0.014923789538443089,
+          "rotation_error": 1.1923794396295762e-08,
+          "max_risk": -1.2812715027409743e-13,
+          "risk_sum": -6.558160748681985e-06,
+          "active": 1.0,
+          "norm_ratio": 1.359476089477539,
+          "relative_change": 0.5247699022293091,
+          "max_error": 2.4618935867692926e-07,
+          "progress_ratio": 1.0
+        },
+        "fresh": {
+          "count": 495,
+          "mean_rotation": 0.0,
+          "rotation_error": 0.0,
+          "max_risk": 0.0,
+          "risk_sum": 0.0,
+          "active": 1.0,
+          "norm_ratio": 1.4247304201126099,
+          "relative_change": 0.8032628893852234,
+          "max_error": 1.987776698797461e-07,
+          "progress_ratio": 1.0
+        }
+      },
+      "action": {
+        "state_bytes": 139584,
+        "persistent": {
+          "relative_change": 0.22545162035359279,
+          "cap_pressure": 0.14808080808080806,
+          "norm_ratio": 1.0115321903036099,
+          "risk_before": 1.8676999127958657e-05,
+          "risk_after": 7.735160142683617e-06,
+          "change_sq": 3.3468094332406206e-06,
+          "progress_error": 1.2820561323678703e-07,
+          "max_increase": 0.0,
+          "repair_fraction": 0.771919191919192,
+          "final_projected_sq": 3.9186770663945936e-06
+        },
+        "fresh": {
+          "active": 0.9373737573623657,
+          "relative_change": 0.1807735711336136,
+          "cosine": 0.9141204953193665,
+          "gap": 0.40475380420684814,
+          "current_action": -0.041859038174152374,
+          "past_action": 0.04184417054057121,
+          "residual": 0.2697480618953705,
+          "mean_radius": 0.4372361898422241,
+          "weak": 1.898297118117111e-05,
+          "initial_radius": 1.3597266674041748,
+          "progress_error": 4.507118234187146e-09,
+          "row_error": 4.3866126731018085e-08,
+          "target_fraction": 0.207364022731781,
+          "mid_length": 0.41620734333992004,
+          "mix": 0.7749176621437073,
+          "endpoint": 0.4267241358757019,
+          "direction_cosine": 0.9838715195655823,
+          "saddle_error": 2.6815667464319404e-09
+        }
+      },
+      "competition": {
+        "auroc": 91.7628,
+        "old_gap": -7.75070333480835,
+        "new_gap": 6.891125202178955,
+        "center": -0.42978909611701965,
+        "separation": 14.641828536987305,
+        "old_ties": 0,
+        "new_ties": 1
+      },
+      "audit_pair": {
+        "pair_score": 79.5012,
+        "conditional_auc": 93.52158139666199,
+        "conditional_count": 212521
+      },
+      "counterfactual": {
+        "centered_old": 85.6,
+        "centered_new": 77.0,
+        "centered_avg": 81.3,
+        "old_offset": 0.9962236881256104,
+        "new_offset": -0.3488350510597229,
+        "separation": -1.3450586795806885
+      }
+    },
+    "neutral": {
+      "steps": 495,
+      "seconds": 12.104303266853094,
+      "peak_mib": 716.72265625,
+      "ms": 16.287935256958008,
+      "mean_ms": 16.2891108365403,
+      "audit": [],
+      "score": [
+        {
+          "seen": 86.0,
+          "within": 92.2,
+          "cross": 8.4,
+          "loss": 0.6981875896453857
+        },
+        {
+          "seen": 77.4,
+          "within": 92.6,
+          "cross": 18.6,
+          "loss": 1.1644914150238037
+        }
+      ],
+      "diagnostics": {
+        "persistent": {
+          "count": 9900,
+          "mean_rotation": 0.014973314478993416,
+          "rotation_error": 1.4359685884812734e-08,
+          "max_risk": -1.2812715027409743e-13,
+          "risk_sum": -6.720527380821295e-06,
+          "active": 1.0,
+          "norm_ratio": 1.3600159883499146,
+          "relative_change": 0.525499701499939,
+          "max_error": 2.477021041613625e-07,
+          "progress_ratio": 1.0
+        },
+        "fresh": {
+          "count": 495,
+          "mean_rotation": 0.0,
+          "rotation_error": 0.0,
+          "max_risk": 0.0,
+          "risk_sum": 0.0,
+          "active": 1.0,
+          "norm_ratio": 1.4333442449569702,
+          "relative_change": 0.8150106072425842,
+          "max_error": 1.9024136577172612e-07,
+          "progress_ratio": 1.0
+        }
+      },
+      "action": {
+        "state_bytes": 139584,
+        "persistent": {
+          "relative_change": 0.2261035465441569,
+          "cap_pressure": 0.1495959595959596,
+          "norm_ratio": 1.0116486226850085,
+          "risk_before": 1.869615940686864e-05,
+          "risk_after": 7.707374714901187e-06,
+          "change_sq": 3.356771669160465e-06,
+          "progress_error": 1.5153817400914704e-07,
+          "max_increase": 0.0,
+          "repair_fraction": 0.7717171717171717,
+          "final_projected_sq": 1.1499042784635094e-06
+        },
+        "fresh": {
+          "active": 0.9373737573623657,
+          "relative_change": 0.137681245803833,
+          "cosine": 0.9151713848114014,
+          "gap": 0.4020063579082489,
+          "current_action": 0.0,
+          "past_action": 0.0,
+          "residual": 0.25851088762283325,
+          "mean_radius": 0.25851088762283325,
+          "weak": 1.7036480659788305e-05,
+          "initial_radius": 1.3597266674041748,
+          "progress_error": 4.323642333048383e-09,
+          "row_error": 4.524995844690238e-08,
+          "target_fraction": 0.0,
+          "mid_length": 0.413687139749527,
+          "mix": 0.8718411922454834,
+          "endpoint": 0.6530172228813171,
+          "direction_cosine": 0.9835898280143738,
+          "saddle_error": 1.4933275727102568e-09
+        }
+      },
+      "competition": {
+        "auroc": 94.0758,
+        "old_gap": -8.690500259399414,
+        "new_gap": 7.22907829284668,
+        "center": -0.7307109832763672,
+        "separation": 15.919578552246094,
+        "old_ties": 0,
+        "new_ties": 0
+      },
+      "audit_pair": {
+        "pair_score": 81.5812,
+        "conditional_auc": 95.55384809996113,
+        "conditional_count": 213443
+      },
+      "counterfactual": {
+        "centered_old": 86.0,
+        "centered_new": 77.4,
+        "centered_avg": 81.7,
+        "old_offset": -0.0017288533272221684,
+        "new_offset": -0.001381577574647963,
+        "separation": 0.0003472757525742054
+      }
+    },
+    "no_debt": {
+      "steps": 495,
+      "seconds": 12.351576772518456,
+      "peak_mib": 716.34765625,
+      "ms": 16.339839935302734,
+      "mean_ms": 16.339873732733974,
+      "audit": [],
+      "score": [
+        {
+          "seen": 83.8,
+          "within": 90.2,
+          "cross": 9.4,
+          "loss": 0.8683096170425415
+        },
+        {
+          "seen": 79.4,
+          "within": 92.2,
+          "cross": 15.6,
+          "loss": 1.1422096490859985
+        }
+      ],
+      "diagnostics": {
+        "persistent": {
+          "count": 9900,
+          "mean_rotation": 0.01640108786523342,
+          "rotation_error": 1.0922143189873168e-08,
+          "max_risk": -1.2812715027409743e-13,
+          "risk_sum": -9.997320375987329e-06,
+          "active": 1.0,
+          "norm_ratio": 1.3687820434570312,
+          "relative_change": 0.5370911955833435,
+          "max_error": 2.1355475610107533e-07,
+          "progress_ratio": 1.0
+        },
+        "fresh": {
+          "count": 495,
+          "mean_rotation": 0.0,
+          "rotation_error": 0.0,
+          "max_risk": 0.0,
+          "risk_sum": 0.0,
+          "active": 1.0,
+          "norm_ratio": 1.4382420778274536,
+          "relative_change": 0.8242766261100769,
+          "max_error": 1.67941649920067e-07,
+          "progress_ratio": 1.0
+        }
+      },
+      "action": {
+        "state_bytes": 139584,
+        "persistent": {
+          "relative_change": 0.0,
+          "cap_pressure": 0.9965656565656565,
+          "norm_ratio": 1.0,
+          "risk_before": 0.005320748137509581,
+          "risk_after": 0.005320748137509581,
+          "change_sq": 0.0,
+          "progress_error": 0.0,
+          "max_increase": 0.0,
+          "repair_fraction": 0.3465656565656566,
+          "final_projected_sq": 0.1641768515110016
+        },
+        "fresh": {
+          "active": 0.9373737573623657,
+          "relative_change": 0.19328676164150238,
+          "cosine": 0.9007512331008911,
+          "gap": 0.4360910952091217,
+          "current_action": 0.04853745549917221,
+          "past_action": -0.0484960675239563,
+          "residual": 0.2732293903827667,
+          "mean_radius": 0.4521735608577728,
+          "weak": 1.6222228154991612e-05,
+          "initial_radius": 1.3597266674041748,
+          "progress_error": 5.689623883142758e-09,
+          "row_error": 5.398403146728015e-08,
+          "target_fraction": 0.22364331781864166,
+          "mid_length": 0.448628306388855,
+          "mix": 0.5232290029525757,
+          "endpoint": 0.37931033968925476,
+          "direction_cosine": 0.9861975312232971,
+          "saddle_error": 3.179342566994592e-09
+        }
+      },
+      "competition": {
+        "auroc": 94.60379999999999,
+        "old_gap": -9.143094062805176,
+        "new_gap": 8.869906425476074,
+        "center": -0.136593759059906,
+        "separation": 18.01300048828125,
+        "old_ties": 0,
+        "new_ties": 0
+      },
+      "audit_pair": {
+        "pair_score": 79.7498,
+        "conditional_auc": 95.89415663432912,
+        "conditional_count": 207911
+      },
+      "counterfactual": {
+        "centered_old": 83.0,
+        "centered_new": 78.4,
+        "centered_avg": 80.7,
+        "old_offset": -0.7820920944213867,
+        "new_offset": 0.5818573236465454,
+        "separation": 1.3639494180679321
+      }
+    }
+  },
+  "external": {}
+}

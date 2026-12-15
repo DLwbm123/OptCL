@@ -1,0 +1,259 @@
+{
+  "frozen": true,
+  "split": "development",
+  "dataset": "cifar100",
+  "pairs": [
+    [
+      5441,
+      427101
+    ],
+    [
+      5442,
+      427102
+    ],
+    [
+      5443,
+      427103
+    ],
+    [
+      5444,
+      427104
+    ],
+    [
+      5445,
+      427105
+    ],
+    [
+      5446,
+      427106
+    ],
+    [
+      5447,
+      427107
+    ],
+    [
+      5448,
+      427108
+    ],
+    [
+      5449,
+      427109
+    ],
+    [
+      5450,
+      427110
+    ],
+    [
+      5451,
+      427111
+    ],
+    [
+      5452,
+      427112
+    ],
+    [
+      5453,
+      427113
+    ],
+    [
+      5454,
+      427114
+    ],
+    [
+      5455,
+      427115
+    ],
+    [
+      5456,
+      427116
+    ],
+    [
+      5457,
+      427117
+    ],
+    [
+      5458,
+      427118
+    ],
+    [
+      5459,
+      427119
+    ],
+    [
+      5460,
+      427120
+    ],
+    [
+      5461,
+      427121
+    ],
+    [
+      5462,
+      427122
+    ],
+    [
+      5463,
+      427123
+    ],
+    [
+      5464,
+      427124
+    ]
+  ],
+  "steps": [
+    540,
+    495
+  ],
+  "epochs": 15,
+  "batch": 128,
+  "clip": 1,
+  "rate": 0.1,
+  "rank": 8,
+  "nu": 0.35,
+  "gamma": 1,
+  "nodes": 8,
+  "probe_batches": 6,
+  "relative_delta": 0.0005,
+  "eps_curv": 0.000001,
+  "arms": [
+    "consensus",
+    "average",
+    "full_radius",
+    "opposed",
+    "neutral",
+    "no_debt"
+  ],
+  "external": [],
+  "gate": {
+    "old": 0.5,
+    "new": -1,
+    "avg": 0,
+    "win": 13
+  },
+  "bounds": {
+    "seconds": 72000,
+    "stop_bytes": 4000000000,
+    "records": 100000000,
+    "limit": 50000000000
+  },
+  "check_steps": [
+    1,
+    25,
+    150,
+    495
+  ],
+  "microbatch": 8,
+  "extra_nodes": 16,
+  "study": "Worst-case agreement of two affine gradient traces",
+  "primary": "consensus",
+  "reference": "fogo",
+  "speed": "graph",
+  "parent": "transfer_matrix_v166g",
+  "rho": 0.85,
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 651209
+  },
+  "omega_seed": 12937,
+  "random_seed": 33343,
+  "secondary": [
+    "muon",
+    "adam"
+  ],
+  "previous": "adaptive",
+  "fit": [
+    4500,
+    4200
+  ],
+  "valid": [
+    500,
+    500
+  ],
+  "input_size": 96,
+  "series": "transfer_matrix_v167",
+  "figure_label": "v167d",
+  "comparisons": [
+    [
+      "consensus",
+      "fogo"
+    ],
+    [
+      "consensus",
+      "adaptive"
+    ],
+    [
+      "consensus",
+      "muon"
+    ],
+    [
+      "consensus",
+      "adam"
+    ],
+    [
+      "consensus",
+      "average"
+    ],
+    [
+      "consensus",
+      "full_radius"
+    ],
+    [
+      "consensus",
+      "opposed"
+    ],
+    [
+      "consensus",
+      "neutral"
+    ],
+    [
+      "consensus",
+      "no_debt"
+    ],
+    [
+      "consensus",
+      "retain"
+    ],
+    [
+      "consensus",
+      "shared"
+    ],
+    [
+      "adaptive",
+      "fogo"
+    ],
+    [
+      "average",
+      "adaptive"
+    ],
+    [
+      "full_radius",
+      "adaptive"
+    ],
+    [
+      "opposed",
+      "adaptive"
+    ],
+    [
+      "neutral",
+      "adaptive"
+    ],
+    [
+      "no_debt",
+      "adaptive"
+    ]
+  ],
+  "origin_dir": "transfer_matrix_v167",
+  "reuse": true,
+  "cache": false,
+  "lambda": 1,
+  "cap": 0.35,
+  "other_controls": [
+    "retain",
+    "shared"
+  ],
+  "rerun_first": true,
+  "window": 32,
+  "weak": 0.0001,
+  "relax": 0.015625,
+  "trace_seed": 75329
+}
