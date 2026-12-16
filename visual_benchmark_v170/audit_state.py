@@ -1,0 +1,57 @@
+"""An independent double-precision evaluation of the same boundary invariant.
+Nothing below writes to model parameters or optimizer history.
+"""
+import math
+import sys
+import torch
+from stepper import Update
+from backend import flat,tr
+
+
+class Boundary(Update):
+    @torch.no_grad()
+    def signatures(self):
+        raw=super().signatures()
+        exact=[]
+        labels=[]
+        scales=[]
+
+        def append(kind,z,v):
+            exact.append(z-v)
+            scales.append(torch.maximum(z.abs().amax(),v.abs().amax()))
+            labels.append([i,kind])
+
+        for i,ps in enumerate(self.groups):
+            w=torch.stack([flat(p).double() for p in ps])
+            _,y,t,_,_=self.history[i]
+            append("history",t.double(),tr(y.double())@w)
+            append("right",self.debt[i].double(),w@self.v[i].double())
+            if self.coords:
+                l,f,_=self.coords[i]
+                append("left",f.double(),tr(l.double())@w.unsqueeze(0))
+        assert not self.fresh and len(raw)==len(exact)
+        if not hasattr(self,"raw_start"):
+            self.raw_start=raw
+            self.labels=labels
+            self.entry=scales
+        else:
+            assert labels==self.labels
+            a=torch.stack([(x-y).abs().amax().double() for x,y in zip(raw,self.raw_start,strict=True)])
+            b=torch.stack([(x-y).abs().amax() for x,y in zip(exact,self.sig,strict=True)])
+            c=torch.stack([torch.maximum(x,y) for x,y in zip(scales,self.entry,strict=True)])
+            d=torch.stack([((x.double()-u.double())-(y-v)).abs().amax()
+                           for x,u,y,v in zip(raw,self.raw_start,exact,self.sig,strict=True)])
+            table=torch.stack((a,b,c,d),1).tolist()
+            assert all(math.isfinite(q) for z in table for q in z)
+            self.residual=dict(raw=max(z[0] for z in table),checked=max(z[1] for z in table),
+                               components=[label+values for label,values in zip(labels,table,strict=True)])
+            peak=max(self.residual["components"],key=lambda z:max(z[2],z[3]))
+            print("residual",self.stage+1,*peak,file=sys.__stdout__,flush=True)
+        return exact
+
+    def verify(self,n):
+        report=super().verify(n)
+        if self.stage:
+            assert self.residual["checked"]==report["signature"]
+            report["boundary_precision"]=self.residual
+        return report

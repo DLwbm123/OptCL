@@ -8,6 +8,8 @@
 python3 -B lock_rule.py
 python3 -B analyze.py
 python3 -B retention.py
+python3 -B curves.py
+python3 -B response.py
 python3 -B sensitivity.py
 python3 -B table.py
 python3 -B pacs_table.py
@@ -22,6 +24,16 @@ python3 -B pacs_table.py
 - `check-*.json` 来自合成输入，验证训练框架的前反向、状态交接、私有行、验证恢复和 CL 模块可运行。这些数值没有参与方法选择或计分。
 
 [配对差的补充分析](sensitivity.py)在首批结果后加入，不参与预设选择。逐对核对早期变化和终点的算术关系。PACS 每次整组去掉一个域序或一个训练种子，CIFAR 每次去掉一个种子。保留其余配对的均值范围，用于查看结论是否被一个顺序或种子左右。这个范围不能用作置信区间。`sensitivity.csv` 还给出每对差的范围和样本标准差。`omissions.csv` 中记录每种删除方式的均值。
+
+[保持曲线](results/early.svg)和[源表](results/early.csv)固定观察任务序列的前半部分。PACS 和 CIFAR-10 取前两组，CIFAR-100 取前五组。每个点都先在这一组任务中等权平均，然后跨配对取均值。终点和 `early` 子集独立复核。上排与下排的纵轴刻度不同，不能用线段的斜率直接比较数据集。
+
+## 路径修正与下一任务的保持
+
+在首批配对后补充[响应检查](response.py)，仅作诊断。它从每条轨迹中重新计算第 $t-1$ 组在训练完第 $t$ 组后相对首学的准确率变化。对 $t=2,\ldots,T$ 等权平均，再取候选减去 FOGO，得到 `change_gap`。正值表示过渡后相对保留更多。这和[固定旧组分析](retention.py)的 `first_change` 独立核对。所有过渡都参与，最后一组没有下一个任务，不能作为待保持组。
+
+[分阶段记录](results/response-phases.csv)还给出候选的[路径修正](../transfer_matrix_v169/path_zh.md)在热身之后实际执行的统计。按矩阵与步计数，`left` 和 `right` 是对应侧正部触发的频率，先对各旧组平均。这里仅指新增路径项，两侧另有基础更新。`touched` 为修正范数超过原步范数万分之一的比例，`capped` 为触及半径上限的比例。`rms` 是各次修正平方范数总和与提议平方范数总和之比的平方根。`reduction` 是对同一状态下的原提议和修正提议分别计算路径罚项后，总罚项的相对下降。以上均以百分数记录。`work_error_ppb` 是修正前后总一阶下降量的相对差乘以十亿，不能代表逐步误差上界。
+
+[条件均值](results/response.csv)先在每条轨迹内部加总，再对各轨迹的比率等权平均，一阶差异只报各轨迹最大值。任务增量统计包含验证回退之前实际执行的全部步，准确率取恢复后模型。局部代理量的下降不等价于分类正确率的提高。没有独立开关该项的正式测试对照，不能仅凭这些观测归因。
 
 ## PACS 记忆表
 

@@ -103,8 +103,12 @@ class Matrix:
             layout=groups,[],vectors,[]
         assert set(sum(groups,[])+vectors+[p for p,_ in layout[1]+layout[3]])==set(self.net.parameters())
         self.seed=state.job[3]
-        self.update=Update(self.net,layout,book,stage,self.seed+cfg["sketch_stride"]*max(0,stage-1),
-                           state.rule,stage+1<task.n_chunks)
+        cls=Update
+        if state.job[0]==3:
+            from audit_state import Boundary
+            cls=Boundary
+        self.update=cls(self.net,layout,book,stage,self.seed+cfg["sketch_stride"]*max(0,stage-1),
+                        state.rule,stage+1<task.n_chunks)
         self.best=float("inf")
         self.saved=None
         self.calls=0
