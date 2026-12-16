@@ -13,3 +13,9 @@
 - [PACS](https://github.com/CruiseResearchGroup/FOGO/blob/59a769f53c781c7ce5351551b1a4e948f6ca1619/continual_learning/domain_il_pacs/train.py#L308-L320)的 FOGO 会依据顺序和持续学习模块使用上游预设。项目方法在所有顺序、方法和数据集上共用同一个编号与基础步长。官方模型与数据读取逻辑在[协议](protocol_zh.md)中说明。
 - [CIFAR-100 Task-IL](https://github.com/CruiseResearchGroup/FOGO/blob/59a769f53c781c7ce5351551b1a4e948f6ca1619/continual_learning/task_il_cifar100/train.py)使用当前类别掩码。从第二任务起执行上游关于一维参数梯度清零的规定。每个任务单独依赖本任务验证损失减小步长并恢复最佳权重，两方达到早停的轮次可能不同。该组均无回放，评估提供任务编号。
 - 同一个图像样本在随机训练中不承诺每步完全相同。随机采样和状态演化可以在训练途中分开。脚本核验同一对的设备、顺序、训练种子、任务规模和计步。一致的是设计与配置，不对随机流完全一致、优化器计算量相等或原论文成绩复现作额外保证。
+
+## 分数核对
+
+1. 百类共享头的[首条 FOGO](results/run-66.json)在 10 × 50 轮后 AP 为 9.74%，与[论文 v2 表 6](https://arxiv.org/html/2606.10406v2#A6.SS2)的五次均值 20.94% 相差较大。已核对 100 个类别的覆盖，十个阶段各训练 5,000 张、测试 1,000 张，完整 20,000 步。使用全类别损失、500 的缓冲区和无随机增强的变换。原厂配置提供相应模型分支，[代码清单](https://github.com/CruiseResearchGroup/FOGO/tree/59a769f53c781c7ce5351551b1a4e948f6ca1619/continual_learning)没有单独的表 6 启动脚本。学习率细节、种子与原文实验能否逐项对齐未知。这项应标作协议重建。
+2. `cl/avg_acc` 来自记录各任务终点时计算的分任务均值。另一个 `final/acc_full` 来自最后一次边界处理后对合并数据的单独前向。百类共享头首对中，FOGO 的两项分别为 9.74%、9.96%，项目为 4.69%、4.68%。这点读出差异解释不了与论文数值的距离。保持预定 AP 口径，无需在两次读出间挑选。
+3. 对 [AlexNet 任务增量](https://github.com/CruiseResearchGroup/FOGO/blob/59a769f53c781c7ce5351551b1a4e948f6ca1619/continual_learning/task_il_cifar100/models/__init__.py#L211)，作者关闭 BN 运行统计。按任务分批测试与合并测试不保证等价。主指标始终为按已知组掩码得到的十个任务准确率的均值，训练循环的全类别遗忘也不能与它配成一组。

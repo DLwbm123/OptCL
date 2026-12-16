@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ttl des" viewBox="0 0 1590 404">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ttl des" viewBox="0 0 1590 755">
 <title id="ttl">Continual learning on PACS Domain-IL</title>
 <desc id="des">Matched four-domain task streams. Memory sums the shared method and optimizer handoff.</desc>
-<rect width="1590" height="404" fill="white"/>
+<rect width="1590" height="755" fill="white"/>
 <g font-family="Arial,Helvetica,sans-serif">
 <text x="41" y="47" fill="#14293c" font-size="30" font-weight="700" text-anchor="start">PACS Domain-IL   /   Continual learning methods and matrix optimizers</text>
 <text x="41" y="83" fill="#4a6174" font-size="19" font-weight="400" text-anchor="start">Interim results from complete pairs only    ·    ImageNet-pretrained ResNet-18    ·    Mean ± sample SD when available</text>
@@ -20,21 +20,75 @@
 <text x="45" y="199" fill="#14293c" font-size="20" font-weight="700" text-anchor="start">None</text>
 <text x="188" y="199" fill="#14293c" font-size="21" font-weight="700" text-anchor="start">FOGO</text>
 <text x="355" y="199" fill="#14293c" font-size="19" font-weight="400" text-anchor="start">codebook state</text>
-<text x="750" y="199" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="750" y="199" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">3</text>
 <text x="894" y="199" fill="#14293c" font-size="20" font-weight="700" text-anchor="middle">2.10</text>
-<text x="1074" y="199" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">23.51</text>
-<text x="1256" y="199" fill="#14293c" font-size="20" font-weight="700" text-anchor="middle">91.49</text>
-<text x="1459" y="199" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">4.83</text>
+<text x="1074" y="199" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">25.14</text>
+<text x="1256" y="199" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">90.13 ± 3.22</text>
+<text x="1459" y="199" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">6.62 ± 3.94</text>
 <text x="45" y="254" fill="#14293c" font-size="20" font-weight="700" text-anchor="start">None</text>
 <text x="188" y="254" fill="#086144" font-size="21" font-weight="700" text-anchor="start">v169</text>
 <text x="355" y="254" fill="#14293c" font-size="19" font-weight="400" text-anchor="start">low-rank state</text>
-<text x="750" y="254" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="750" y="254" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">3</text>
 <text x="894" y="254" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">7.06</text>
-<text x="1074" y="254" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">9.93</text>
-<text x="1256" y="254" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">91.40</text>
-<text x="1459" y="254" fill="#086144" font-size="20" font-weight="700" text-anchor="middle">4.76</text>
-<path d="M32 280H1558" stroke="#14293c" stroke-width="2"/>
-<text x="41" y="316" fill="#4a6174" font-size="18" font-weight="400" text-anchor="start">State includes the shared CL tensors and the largest optimizer handoff to a subsequent task. It excludes the model and temporary buffers.</text>
-<text x="41" y="350" fill="#4a6174" font-size="18" font-weight="400" text-anchor="start">Time includes training-loop evaluation and varies with GPU sharing. AP is the final mean over four domains. AF uses the first three domains.</text>
-<text x="41" y="383" fill="#4a6174" font-size="18" font-weight="400" text-anchor="start">Bold marks the better mean within a pair of rows. The table reports local reruns and uses a different memory definition from the paper.</text>
+<text x="1074" y="254" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">8.75</text>
+<text x="1256" y="254" fill="#086144" font-size="20" font-weight="700" text-anchor="middle">91.31 ± 0.36</text>
+<text x="1459" y="254" fill="#086144" font-size="20" font-weight="700" text-anchor="middle">4.84 ± 0.20</text>
+<path d="M32 280H1558" stroke="#14293c" stroke-width="1"/>
+<rect x="32" y="336" width="1526" height="54" fill="#edf8f2"/>
+<text x="45" y="316" fill="#14293c" font-size="20" font-weight="700" text-anchor="start">ER</text>
+<text x="188" y="316" fill="#14293c" font-size="21" font-weight="700" text-anchor="start">FOGO</text>
+<text x="355" y="316" fill="#14293c" font-size="19" font-weight="400" text-anchor="start">Buffer + codebook state</text>
+<text x="750" y="316" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="894" y="316" fill="#14293c" font-size="20" font-weight="700" text-anchor="middle">59.51</text>
+<text x="1074" y="316" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">18.20</text>
+<text x="1256" y="316" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">91.91</text>
+<text x="1459" y="316" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">5.20</text>
+<text x="45" y="371" fill="#14293c" font-size="20" font-weight="700" text-anchor="start">ER</text>
+<text x="188" y="371" fill="#086144" font-size="21" font-weight="700" text-anchor="start">v169</text>
+<text x="355" y="371" fill="#14293c" font-size="19" font-weight="400" text-anchor="start">Buffer + low-rank state</text>
+<text x="750" y="371" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="894" y="371" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">64.49</text>
+<text x="1074" y="371" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">7.87</text>
+<text x="1256" y="371" fill="#086144" font-size="20" font-weight="700" text-anchor="middle">92.49</text>
+<text x="1459" y="371" fill="#086144" font-size="20" font-weight="700" text-anchor="middle">3.20</text>
+<path d="M32 397H1558" stroke="#14293c" stroke-width="1"/>
+<rect x="32" y="453" width="1526" height="54" fill="#edf8f2"/>
+<text x="45" y="433" fill="#14293c" font-size="20" font-weight="700" text-anchor="start">EWC</text>
+<text x="188" y="433" fill="#14293c" font-size="21" font-weight="700" text-anchor="start">FOGO</text>
+<text x="355" y="433" fill="#14293c" font-size="19" font-weight="400" text-anchor="start">Fisher &amp; weights + codebook state</text>
+<text x="750" y="433" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="894" y="433" fill="#14293c" font-size="20" font-weight="700" text-anchor="middle">87.39</text>
+<text x="1074" y="433" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">30.87</text>
+<text x="1256" y="433" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">90.86</text>
+<text x="1459" y="433" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">5.35</text>
+<text x="45" y="488" fill="#14293c" font-size="20" font-weight="700" text-anchor="start">EWC</text>
+<text x="188" y="488" fill="#086144" font-size="21" font-weight="700" text-anchor="start">v169</text>
+<text x="355" y="488" fill="#14293c" font-size="19" font-weight="400" text-anchor="start">Fisher &amp; weights + low-rank state</text>
+<text x="750" y="488" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="894" y="488" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">92.36</text>
+<text x="1074" y="488" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">16.42</text>
+<text x="1256" y="488" fill="#086144" font-size="20" font-weight="700" text-anchor="middle">91.29</text>
+<text x="1459" y="488" fill="#086144" font-size="20" font-weight="700" text-anchor="middle">5.00</text>
+<path d="M32 514H1558" stroke="#14293c" stroke-width="1"/>
+<rect x="32" y="570" width="1526" height="54" fill="#edf8f2"/>
+<text x="45" y="550" fill="#14293c" font-size="20" font-weight="700" text-anchor="start">DER++</text>
+<text x="188" y="550" fill="#14293c" font-size="21" font-weight="700" text-anchor="start">FOGO</text>
+<text x="355" y="550" fill="#14293c" font-size="19" font-weight="400" text-anchor="start">Buffer &amp; logits + codebook state</text>
+<text x="750" y="550" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">2</text>
+<text x="894" y="550" fill="#14293c" font-size="20" font-weight="700" text-anchor="middle">59.51</text>
+<text x="1074" y="550" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">26.09</text>
+<text x="1256" y="550" fill="#14293c" font-size="20" font-weight="700" text-anchor="middle">93.75 ± 0.16</text>
+<text x="1459" y="550" fill="#14293c" font-size="20" font-weight="400" text-anchor="middle">3.18 ± 0.16</text>
+<text x="45" y="605" fill="#14293c" font-size="20" font-weight="700" text-anchor="start">DER++</text>
+<text x="188" y="605" fill="#086144" font-size="21" font-weight="700" text-anchor="start">v169</text>
+<text x="355" y="605" fill="#14293c" font-size="19" font-weight="400" text-anchor="start">Buffer &amp; logits + low-rank state</text>
+<text x="750" y="605" fill="#4a6174" font-size="19" font-weight="400" text-anchor="middle">2</text>
+<text x="894" y="605" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">64.49</text>
+<text x="1074" y="605" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">10.23</text>
+<text x="1256" y="605" fill="#086144" font-size="20" font-weight="400" text-anchor="middle">93.73 ± 0.26</text>
+<text x="1459" y="605" fill="#086144" font-size="20" font-weight="700" text-anchor="middle">1.95 ± 0.07</text>
+<path d="M32 631H1558" stroke="#14293c" stroke-width="2"/>
+<text x="41" y="667" fill="#4a6174" font-size="18" font-weight="400" text-anchor="start">State includes the shared CL tensors and the largest optimizer handoff to a subsequent task. It excludes the model and temporary buffers.</text>
+<text x="41" y="701" fill="#4a6174" font-size="18" font-weight="400" text-anchor="start">Time includes training-loop evaluation and varies with GPU sharing. AP is the final mean over four domains. AF uses the first three domains.</text>
+<text x="41" y="734" fill="#4a6174" font-size="18" font-weight="400" text-anchor="start">Bold marks the better mean within a pair of rows. The table reports local reruns and uses a different memory definition from the paper.</text>
 </g></svg>

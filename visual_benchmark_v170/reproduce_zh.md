@@ -8,6 +8,7 @@
 python3 -B lock_rule.py
 python3 -B analyze.py
 python3 -B retention.py
+python3 -B sensitivity.py
 python3 -B table.py
 python3 -B pacs_table.py
 ```
@@ -19,6 +20,8 @@ python3 -B pacs_table.py
 - 时间为作者训练循环的分阶段计时，加上交接。包含循环内的评估，独立任务末评估不在该项内。每个进程独立计时，GPU 并发程度不同。`state_mb` 以实际交给下一任务的最大张量字节数除以一百万，FOGO 统计导出的记忆对象，项目候选统计低秩状态。模型、本任务的梯度与动量、公共回放和正则模块不在此项内。`peak_mib` 以进程训练阶段已分配显存峰值除以 1,048,576。
 - `retention.py` 从整数正确数复算。分别固定旧任务与最早一半任务，取各自刚学完、再学一个任务、全部学完的正确率。`retention-contrasts.csv` 中终点差等于同组首学差、首次切换时变化的差、后续变化的差三项之和。另列 PACS 的顺序和种子边际。用于解释保持能力，不用于筛选候选。
 - `check-*.json` 来自合成输入，验证训练框架的前反向、状态交接、私有行、验证恢复和 CL 模块可运行。这些数值没有参与方法选择或计分。
+
+[配对差的补充分析](sensitivity.py)在首批结果后加入，不参与预设选择。逐对核对早期变化和终点的算术关系。PACS 每次整组去掉一个域序或一个训练种子，CIFAR 每次去掉一个种子。保留其余配对的均值范围，用于查看结论是否被一个顺序或种子左右。这个范围不能用作置信区间。`sensitivity.csv` 还给出每对差的范围和样本标准差。`omissions.csv` 中记录每种删除方式的均值。
 
 ## PACS 记忆表
 
