@@ -22,7 +22,7 @@ def save(out, name, rows):
             writer.writerow({k: round(v, 7) if isinstance(v, float) else v for k, v in row.items()})
 
 
-def check_stage(s, b, rate, batches, arm):
+def check_stage(s, b, rate, batches, arm, history_check=None):
     assert s["steps"] == s["epochs"]*batches and s["peak"] > 0
     assert s["secs"] > 0 and s["exit_s"] >= 0
     if b == 2:
@@ -44,11 +44,14 @@ def check_stage(s, b, rate, batches, arm):
                        for i, (j, v) in enumerate(s["lr"]))
         assert s["checks"]["steps"] == s["steps"] and s["checks"]["blocks"] == (6 if b == 2 else 22)
         assert s["continuity_only"] and s["history"] == 4*s["checks"]["blocks"]
-        assert s["optimizer_history"] == 0
+        if history_check is None:
+            assert s["optimizer_history"] == 0
+        else:
+            history_check(s)
         assert s["checks"]["mean"]["gradient_work"] > 0
 
 
-def score(record, plan, row, cells, bench, role, device, kind="formal"):
+def score(record, plan, row, cells, bench, role, device, kind="formal", history_check=None):
     job = record["job"]
     b, r, order, seed, arm = job
     assert b == bench and r == (0 if b == 2 else 3) and order == 0
@@ -69,7 +72,7 @@ def score(record, plan, row, cells, bench, role, device, kind="formal"):
     accuracy = []
     for t, stage in enumerate(z, 1):
         assert stage["stage"] == t
-        check_stage(stage, b, plan["rate"], math.ceil(train/batch), arm)
+        check_stage(stage, b, plan["rate"], math.ceil(train/batch), arm, history_check)
         a = stage["masked"] if b == 2 else stage["all"]
         assert len(a) == len(stage["all"]) == t
         assert all(0 <= v <= 1 and abs(v*holdout-round(v*holdout)) < 1e-3 for v in a+stage["all"])
@@ -95,7 +98,7 @@ def score(record, plan, row, cells, bench, role, device, kind="formal"):
     return dict(**tag, **values)
 
 
-def compare(folder, bench, pairs, kind, prefix="", candidate="rms"):
+def compare(folder, bench, pairs, kind, prefix="", candidate="rms", history_check=None):
     plan = read(folder/"plan.json")
     out = folder/"results"
     assert plan["frozen"] and 0 < plan["tolerance"] <= 2.5
@@ -108,7 +111,7 @@ def compare(folder, bench, pairs, kind, prefix="", candidate="rms"):
         if kind == "development":
             assert gpu0 == gpu1
         ref = score(old, plan, i, cells, bench, "FOGO", gpu0, kind)
-        cur = score(new, plan, j, cells, bench, candidate, gpu1, kind)
+        cur = score(new, plan, j, cells, bench, candidate, gpu1, kind, history_check)
         runs.extend([ref, cur])
         d = {k: cur[k]-ref[k] for k in measures}
         n = len(old["stages"])
