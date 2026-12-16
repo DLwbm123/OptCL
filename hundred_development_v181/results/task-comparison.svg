@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="780" viewBox="0 0 1360 780">
+<title>CIFAR-100   任务增量   ·   AlexNet，无回放，统一步幅 与 FOGO 的配对比较</title>
+<rect width="1360" height="780" fill="white"/>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft Yahei, sans-serif">
+<text x="38" y="53" font-size="34" font-weight="700" fill="#132f45" text-anchor="start">CIFAR-100   任务增量   ·   AlexNet，无回放</text>
+<text x="39" y="94" font-size="20" font-weight="450" fill="#47637a" text-anchor="start">训练集留出   /   相同种子配对   /   2 对中 0 对 AP 提高   /   表内为均值 ± 样本标准差</text>
+<rect x="32.00" y="120.00" width="1296.00" height="49.00" fill="#e8f1f8"/>
+<text x="49" y="152" font-size="21" font-weight="700" fill="#132f45" text-anchor="start">优化器</text>
+<text x="305" y="152" font-size="21" font-weight="700" fill="#132f45" text-anchor="middle">最终 AP ↑</text>
+<text x="535" y="152" font-size="21" font-weight="700" fill="#132f45" text-anchor="middle">遗忘 AF ↓</text>
+<text x="765" y="152" font-size="21" font-weight="700" fill="#132f45" text-anchor="middle">旧组终点 ↑</text>
+<text x="990" y="152" font-size="21" font-weight="700" fill="#132f45" text-anchor="middle">新组首学 ↑</text>
+<text x="1213" y="152" font-size="21" font-weight="700" fill="#132f45" text-anchor="middle">末组终点 ↑</text>
+<text x="49" y="207" font-size="20" font-weight="500" fill="#132f45" text-anchor="start">FOGO</text>
+<text x="305" y="207" font-size="21" font-weight="400" fill="#132f45" text-anchor="middle">69.24 ± 0.99</text>
+<text x="535" y="207" font-size="21" font-weight="400" fill="#132f45" text-anchor="middle">4.80 ± 0.25</text>
+<text x="765" y="207" font-size="21" font-weight="400" fill="#132f45" text-anchor="middle">68.44 ± 1.41</text>
+<text x="990" y="207" font-size="21" font-weight="400" fill="#132f45" text-anchor="middle">73.45 ± 0.81</text>
+<text x="1213" y="207" font-size="21" font-weight="400" fill="#132f45" text-anchor="middle">76.40 ± 2.83</text>
+<text x="49" y="262" font-size="20" font-weight="650" fill="#132f45" text-anchor="start">统一步幅</text>
+<text x="305" y="262" font-size="21" font-weight="600" fill="#132f45" text-anchor="middle">48.79 ± 0.07</text>
+<text x="535" y="262" font-size="21" font-weight="600" fill="#132f45" text-anchor="middle">28.90 ± 0.42</text>
+<text x="765" y="262" font-size="21" font-weight="600" fill="#132f45" text-anchor="middle">45.70 ± 0.52</text>
+<text x="990" y="262" font-size="21" font-weight="600" fill="#132f45" text-anchor="middle">74.80 ± 0.45</text>
+<text x="1213" y="262" font-size="21" font-weight="600" fill="#132f45" text-anchor="middle">76.60 ± 3.96</text>
+<rect x="32.00" y="280.00" width="1296.00" height="54.00" fill="#f4f7f9"/>
+<text x="49" y="317" font-size="20" font-weight="650" fill="#132f45" text-anchor="start">配对差</text>
+<text x="305" y="317" font-size="21" font-weight="600" fill="#b64627" text-anchor="middle">−20.45 ± 0.92</text>
+<text x="535" y="317" font-size="21" font-weight="600" fill="#b64627" text-anchor="middle">+24.10 ± 0.68</text>
+<text x="765" y="317" font-size="21" font-weight="600" fill="#b64627" text-anchor="middle">−22.74 ± 0.90</text>
+<text x="990" y="317" font-size="21" font-weight="600" fill="#087564" text-anchor="middle">+1.35 ± 0.35</text>
+<text x="1213" y="317" font-size="21" font-weight="600" fill="#087564" text-anchor="middle">+0.20 ± 1.13</text>
+<line x1="32" y1="334" x2="1328" y2="334" stroke="#ccd8e0" stroke-width="1"/>
+<text x="38" y="385" font-size="26" font-weight="700" fill="#132f45" text-anchor="start">每组相对 FOGO 的正确率变化</text>
+<text x="38" y="418" font-size="19" font-weight="400" fill="#47637a" text-anchor="start">浅色为刚学完时，深色为整条序列结束时。所有组使用同一纵轴。</text>
+<text x="1320" y="413" font-size="18" font-weight="500" fill="#47637a" text-anchor="end">绿条提高     橙条下降</text>
+<line x1="55" y1="485.2391304347826" x2="1310" y2="485.2391304347826" stroke="#798f9e" stroke-width="1.4"/>
+<text x="36" y="491.2391304347826" font-size="17" font-weight="500" fill="#47637a" text-anchor="middle">0</text>
+<rect x="68.75" y="484.85" width="48.75" height="0.38" fill="#8fcfc1"/>
+<text x="93.125" y="476.85434782608695" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+0.10</text>
+<rect x="123.50" y="485.24" width="48.75" height="155.84" fill="#b64627"/>
+<text x="147.875" y="661.0760869565217" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−40.50</text>
+<text x="120.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 1 组</text>
+<rect x="193.75" y="482.16" width="48.75" height="3.08" fill="#8fcfc1"/>
+<text x="218.125" y="474.1608695652174" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+0.80</text>
+<rect x="248.50" y="485.24" width="48.75" height="126.21" fill="#b64627"/>
+<text x="272.875" y="631.4478260869565" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−32.80</text>
+<text x="245.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 2 组</text>
+<rect x="318.75" y="485.24" width="48.75" height="2.31" fill="#edaf9a"/>
+<text x="343.125" y="507.54782608695655" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−0.60</text>
+<rect x="373.50" y="485.24" width="48.75" height="121.98" fill="#b64627"/>
+<text x="397.875" y="627.2152173913043" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−31.70</text>
+<text x="370.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 3 组</text>
+<rect x="443.75" y="479.47" width="48.75" height="5.77" fill="#8fcfc1"/>
+<text x="468.125" y="471.4673913043478" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+1.50</text>
+<rect x="498.50" y="485.24" width="48.75" height="115.82" fill="#b64627"/>
+<text x="522.875" y="621.0586956521739" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−30.10</text>
+<text x="495.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 4 组</text>
+<rect x="568.75" y="484.08" width="48.75" height="1.15" fill="#8fcfc1"/>
+<text x="593.125" y="476.08478260869566" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+0.30</text>
+<rect x="623.50" y="485.24" width="48.75" height="110.05" fill="#b64627"/>
+<text x="647.875" y="615.2869565217392" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−28.60</text>
+<text x="620.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 5 组</text>
+<rect x="693.75" y="476.00" width="48.75" height="9.23" fill="#8fcfc1"/>
+<text x="718.125" y="468.004347826087" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+2.40</text>
+<rect x="748.50" y="485.24" width="48.75" height="76.19" fill="#b64627"/>
+<text x="772.875" y="581.4260869565218" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−19.80</text>
+<text x="745.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 6 组</text>
+<rect x="818.75" y="478.70" width="48.75" height="6.54" fill="#8fcfc1"/>
+<text x="843.125" y="470.6978260869565" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+1.70</text>
+<rect x="873.50" y="485.24" width="48.75" height="55.02" fill="#b64627"/>
+<text x="897.875" y="560.2630434782609" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−14.30</text>
+<text x="870.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 7 组</text>
+<rect x="943.75" y="474.47" width="48.75" height="10.77" fill="#8fcfc1"/>
+<text x="968.125" y="466.46521739130435" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+2.80</text>
+<rect x="998.50" y="485.24" width="48.75" height="17.70" fill="#b64627"/>
+<text x="1022.875" y="522.9391304347826" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−4.60</text>
+<text x="995.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 8 组</text>
+<rect x="1068.75" y="468.69" width="48.75" height="16.55" fill="#8fcfc1"/>
+<text x="1093.125" y="460.6934782608696" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+4.30</text>
+<rect x="1123.50" y="485.24" width="48.75" height="8.85" fill="#b64627"/>
+<text x="1147.875" y="514.0891304347826" font-size="16" font-weight="550" fill="#b64627" text-anchor="middle">−2.30</text>
+<text x="1120.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 9 组</text>
+<rect x="1193.75" y="484.47" width="48.75" height="0.77" fill="#8fcfc1"/>
+<text x="1218.125" y="476.46956521739133" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+0.20</text>
+<rect x="1248.50" y="484.47" width="48.75" height="0.77" fill="#087564"/>
+<text x="1272.875" y="476.46956521739133" font-size="16" font-weight="550" fill="#087564" text-anchor="middle">+0.20</text>
+<text x="1245.5" y="696" font-size="18" font-weight="500" fill="#47637a" text-anchor="middle">第 10 组</text>
+<line x1="32" y1="714" x2="1328" y2="714" stroke="#ccd8e0" stroke-width="1"/>
+<text x="38" y="751" font-size="18" font-weight="400" fill="#47637a" text-anchor="start">准确率以 % 表示，遗忘和差值以百分点表示。配对差为统一步幅减 FOGO。AF 取旧组的任务终点峰值减最终值。</text>
+</g>
+</svg>
