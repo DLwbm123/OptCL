@@ -4,7 +4,9 @@
 
 **v170 视觉持续学习正式结果**　[完整报告](visual_benchmark_v170/report_zh.md) · [CIFAR 逐任务图](visual_benchmark_v170/results/cifar.svg) · [PACS 分组表](visual_benchmark_v170/results/pacs-table.svg) · [配对汇总](visual_benchmark_v170/results/comparison.svg) · [协议差异](visual_benchmark_v170/boundary_zh.md)。38 对均已复算。v169 4 号相对同机 FOGO，在 CIFAR-10 类增量、CIFAR-100 任务增量与百类共享头重建上 AP 分别低 12.67、9.37 和 1.46 点。PACS 的 24 对中有 20 对同时提高准确率、减少遗忘。现有结果不支持跨场景优势。
 
-**v176 CIFAR-10 训练集留出复核**　[四次配对和同幅度普通梯度对照](matrix_scale_v176/report_zh.md) · [v175 因素诊断](matrix_velocity_v175/report_zh.md)。新种子上固定步幅的谱更新 AP 为 41.53%，FOGO 为 36.19%，等幅普通梯度为 41.98%。保持收益复现，首学与末组仍落后，未能将 AP 增益归给谱处理。新配置未在官方测试上重新打分。
+**v175–v179 CIFAR-10 训练集留出复核**　[综合结论](matrix_concordance_v179/cifar_zh.md) · [保持与首学对照图](matrix_concordance_v179/results/comparison.svg) · [四次配对和同幅度普通梯度对照](matrix_scale_v176/report_zh.md) · [v175 因素诊断](matrix_velocity_v175/report_zh.md)。新种子上固定步幅的谱更新 AP 为 41.53%，FOGO 为 36.19%，等幅普通梯度为 41.98%。旧四组多保留 7.00 点，首学低 2.11 点。未能将 AP 增益归给谱处理。保留统一步幅作为迁移候选。此处数值均来自训练集留出。
+
+[v177 历史方向分配](matrix_capacity_v177/report_zh.md)、[v178 最后 32 步读出](matrix_endpoint_v178/report_zh.md)和 [v179 相邻梯度回归](matrix_concordance_v179/report_zh.md)均未通过各自的预设判据。相邻梯度有反向变化，用它调整后续步幅会进一步削弱新类学习。
 
 **v173 CIFAR-10 切换诊断**　[同一状态的配对读出](matrix_displacement_v173/report_zh.md)。两颗训练种子、四次切换，上一组准确率在 32 步后从 95.41% 降到 19.43%。减半累计矩阵位移会牺牲新组，等长改变首个奇异方向也没有通过判据。[v174 均值方向干预](matrix_mean_v174/report_zh.md)能消除固定方向上的矩阵响应变化，但旧类准确率没有改善。
 
