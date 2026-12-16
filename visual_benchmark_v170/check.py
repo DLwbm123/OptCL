@@ -13,12 +13,12 @@ class RandomStream:
         self.module=module
         self.n_chunks=2
         self.level=0
-        size=[224,32,32][b]
-        self._task_schedule=[["photo","sketch"],[[0,1],[2,3]],[list(range(10)),list(range(10,20))]][b]
+        size=[224,32,32,32][b]
+        self._task_schedule=[["photo","sketch"],[[0,1],[2,3]],[list(range(10)),list(range(10,20))]][min(2,b)]
         self._train_datasets=[]
         for i in range(2):
             x=torch.randn(64,3,size,size)
-            y=torch.arange(64)%[7,2,10][b]+[0,2,10][b]*i
+            y=torch.arange(64)%[7,2,10,10][b]+[0,2,10,10][b]*i
             ds=torch.utils.data.TensorDataset(x,y)
             self._train_datasets.append(torch.utils.data.Subset(ds,[j%64 for j in range(768)]))
 
@@ -35,9 +35,9 @@ class RandomStream:
 
 def smoke(n):
     b,reg,arm=[(0,0,1),(1,3,1),(2,0,1),(0,0,0),(1,3,0),(2,0,0),(0,2,1),(0,3,0),(0,1,0),
-               (0,3,1),(1,3,1),(2,0,1)][n]
+               (0,3,1),(1,3,1),(2,0,1),(3,3,1),(3,3,0)][n]
     job=[b,reg,0,1,arm]
-    state=Run(job,"joint" if n<9 else "path")
+    state=Run(job,"joint" if n<9 or n>=12 else "path")
     configure("development")
     conf,mod,runner=init(job,state.logger())
     conf.n_epochs=2

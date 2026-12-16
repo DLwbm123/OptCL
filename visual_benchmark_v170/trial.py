@@ -175,7 +175,7 @@ class Run:
             return task
         runner.TASKS[cfg.task]=make
         runner.main(cfg)
-        assert self.final is not None and len(self.stages)==[4,5,10][b]
+        assert self.final is not None and len(self.stages)==[4,5,10,10][b]
         assert all(t.get("history",0)>0 and t["peak"]>0 for t in self.stages)
         if b!=2:
             assert all(t["epochs"]==cfg.n_epochs for t in self.stages)
@@ -186,7 +186,9 @@ class Run:
 def main():
     plan=json.loads(Path("plan.json").read_text())
     idx=int(os.environ["ROW"])
-    job=plan["jobs"][idx]
+    if idx>=66:
+        plan=json.loads(Path("supplement.json").read_text())
+    job=plan["jobs"][idx-plan.get("start_id",0)]
     assert plan["frozen"] and plan["source"]=="59a769f53c781c7ce5351551b1a4e948f6ca1619"
     rule="reference"
     if job[-1]:

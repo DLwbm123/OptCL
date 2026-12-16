@@ -14,7 +14,7 @@ import torchvision
 from PIL import Image
 
 root=Path(__file__).resolve().parent
-repos=["domain_il_pacs","class_il_cifar10","task_il_cifar100"]
+repos=["domain_il_pacs","class_il_cifar10","task_il_cifar100","task_il_cifar100"]
 styles=[
     "",
     "--er-enable true --er-buffer-size 100 --er-replay-batch-size 32 --er-alpha 1.0",
@@ -34,6 +34,11 @@ def settings(b,reg,order,seed):
     if b==1:
         assert reg==3
         return f"--seed {seed} --optimizer fogo --task-order main --disable-wandb".split()
+    if b==3:
+        assert reg==3
+        return (f"--seed {seed} --benchmark class_incremental --task CIFAR100 --model RESNET18 "
+                "--n-epochs 50 --batch-size 128 --task-il-train False --no-aug True "
+                "--derpp-enable True --disable-wandb").split()
     assert b==2 and not reg
     return (f"--seed {seed} --benchmark class_incremental --task CIFAR100 --model ALEXNET "
             "--n-epochs 200 --batch-size 64 --task-il-train True --gpm-schedule True --pc-valid 0.05 "
@@ -106,13 +111,13 @@ def init(job,logger):
     cfg.GPU=True
     cfg.device="cuda:0"
     assert cfg.disable_wandb and cfg.seed==seed and cfg.optimizer=="fogo"
-    assert cfg.n_epochs==[15,20,200][b] and cfg.batch_size==[32,128,64][b]
-    assert cfg.lr==[5e-5,.002,.001][b] and cfg.clip_grad_norm==[1.,2.,0.][b]
+    assert cfg.n_epochs==[15,20,200,50][b] and cfg.batch_size==[32,128,64,128][b]
+    assert cfg.lr==[5e-5,.002,.001,.005][b] and cfg.clip_grad_norm==[1.,2.,0.,0.][b]
     assert [cfg.er["enable"],cfg.ewc["enable"],cfg.der_plus_plus["enable"]]==[reg==1,reg==2,reg==3]
     if reg==3:
         opt=cfg.der_plus_plus
         assert [opt[k] for k in ["buffer_size","replay_batch_size","alpha","beta","temperature"]]==(
-            [100,32,.1,.5,1.] if b==0 else [200,16,.25,.25,2.])
+            [100,32,.1,.5,1.] if b==0 else [200,16,.25,.25,2.] if b==1 else [500,32,.1,.5,2.])
     if reg==2:
         assert cfg.ewc["lambda"]==5000 and cfg.ewc["mode"]=="online" and cfg.ewc["n_samples"]==1024
     if reg==1:
@@ -124,9 +129,14 @@ def init(job,logger):
         assert cfg.task=="CIFAR10" and cfg.task_order=="main"
         task.datasets.CIFAR10=cached_dataset(task.datasets.CIFAR10)
     else:
-        assert cfg.task_il_train and cfg.no_aug and cfg.gpm_schedule and cfg.freeze_norm
-        assert cfg.fogo["lt_grad_cov"] and cfg.fogo["lt_act_decay"]==.9
-        assert cfg.fogo['frozen_budget_ratio']==.5 and cfg.fogo["update_scale"]==.02
+        assert cfg.no_aug
+        if b==2:
+            assert cfg.task_il_train and cfg.gpm_schedule and cfg.freeze_norm
+            assert cfg.fogo["lt_grad_cov"] and cfg.fogo["lt_act_decay"]==.9
+            assert cfg.fogo['frozen_budget_ratio']==.5 and cfg.fogo["update_scale"]==.02
+        else:
+            assert not cfg.task_il_train and not cfg.gpm_schedule and not cfg.fogo.get("lt_grad_cov",False)
+            assert cfg.pc_valid==0 and cfg.model=="RESNET18"
         # The pinned upstream parser sets no_aug but the dataset ignores it.
         task.get_train_transform=task.get_test_transform
         task.datasets.CIFAR100=cached_dataset(task.datasets.CIFAR100)
@@ -150,10 +160,13 @@ def describe(ds,job):
     elif b==1:
         assert sizes==[10000]*5 and counts==[2000]*5
         assert [list(map(int,r)) for r in names]==[list(range(i,i+2)) for i in range(0,10,2)]
-    else:
+    elif b==2:
         assert sizes==[4750]*10 and counts==[1000]*10
         for train,val in zip(ds._train_datasets,ds._valid_datasets):
             assert len(val)==250 and not set(train.indices).intersection(val.indices)
         assert sorted(int(v) for r in names for v in r)==list(range(100))
-    assert ds.n_chunks==[4,5,10][b]
+    else:
+        assert sizes==[5000]*10 and counts==[1000]*10
+        assert sorted(int(v) for r in names for v in r)==list(range(100))
+    assert ds.n_chunks==[4,5,10,10][b]
     return dict(train=sizes,tests=counts,sequence=names if b==0 else [sorted(map(int,z)) for z in names])

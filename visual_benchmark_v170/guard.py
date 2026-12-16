@@ -24,7 +24,10 @@ assert len(set(queue))==len(queue)
 if not checks:
     plan=json.loads(Path("plan.json").read_text())
     assert plan["frozen"] and len(plan["jobs"])<=limits["runs"]
-    assert all(plan["devices"][r]==device for r in queue)
+    if min(queue)>=66:
+        plan=json.loads(Path("supplement.json").read_text())
+        assert plan["frozen"] and plan["start_id"]==limits["runs"] and len(plan["jobs"])==plan["runs"]==10
+    assert all(plan["devices"][r-plan.get("start_id",0)]==device for r in queue)
     assert all(Path(f"results/check-{k}.json").exists() for k in plan["checks"])
 exitfile=Path(lane+".exit")
 exitfile.write_text("running")
@@ -44,7 +47,7 @@ def run(r):
         dest=Path(f"results/{entry}-{r}.json")
         if dest.exists():
             record=json.loads(dest.read_text())
-            assert record["ok"] if checks else record["job"]==plan["jobs"][r]
+            assert record["ok"] if checks else record["job"]==plan["jobs"][r-plan.get("start_id",0)]
             return 0
         assert healthy()
         free=int(sp.check_output(["nvidia-smi","-i",str(device),"--query-gpu=memory.free",
