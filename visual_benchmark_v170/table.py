@@ -10,7 +10,14 @@ read=lambda name:list(csv.DictReader((out/(name+".csv")).open()))
 def render():
     rows=read("summary")
     groups=list(zip(rows[::2],rows[1::2],strict=True))
-    height=303+len(groups)*112
+    draw(groups)
+    finished=[g for g in groups if g[0]["bench"] in ("PACS","CIFAR-10")]
+    if len(finished)==5 and sum(int(a["n"]) for a,_ in finished)==29:
+        draw(finished,short=True)
+
+
+def draw(groups,short=False):
+    height=(271 if short else 303)+len(groups)*112
     ink="#182a3f"
     gray="#47617b"
     green="#00634e"
@@ -27,9 +34,10 @@ def render():
 
     def line(y,c,width=1):
         put(f'<path d="M36 {y}H1524" stroke="{c}" stroke-width="{width}"/>')
-    txt(36,56,"Continual vision  /  matched optimizer comparisons",34,ink,True)
+    txt(36,56,"PACS and CIFAR-10  /  matched optimizer comparisons" if short else
+        "Continual vision  /  matched optimizer comparisons",34,ink,True)
     total=sum(int(r["n"]) for r,_ in groups)
-    txt(36,91,f"{total} complete pairs out of 38   ·   mean ± sample SD   ·   bold indicates a better paired mean within a setting",19,gray)
+    txt(36,91,f"{total} complete pairs out of {29 if short else 38}   ·   mean ± sample SD   ·   bold indicates a better paired mean within a setting",19,gray)
     put('<rect x="36" y="111" width="1488" height="51" fill="#e5eff7"/>')
     columns=[(52,"Benchmark"),(336,"CL"),(450,"Optimizer"),(620,"Pairs"),(738,"AP (%) ↑"),
              (937,"AF (pt) ↓"),(1100,"Old ↑"),(1208,"Last ↑"),(1334,"Time (m)"),(1463,"State (MB)")]
@@ -63,11 +71,15 @@ def render():
                 txt(columns[j+4][0],y,val,19,green if wins else ink,wins,"middle")
     y=162+len(groups)*112
     line(y,ink,2)
-    txt(36,y+35,"AP averages task accuracies at the end. Old excludes the final task. Task-IL uses the known task ID and endpoint forgetting.",18,gray)
-    txt(36,y+67,"AF definitions differ across datasets. State counts optimizer tensors passed between tasks. Shared-GPU times include in-loop evaluation.",18,gray)
-    txt(36,y+99,"* CIFAR-100 Class-IL is supplementary. The authors did not release a dedicated launcher. See the numerical audit for retries.",18,gray)
+    if short:
+        txt(36,y+35,"AP is the mean final accuracy. Old excludes the last task. AF covers three old domains on PACS and all five groups on CIFAR-10.",18,gray)
+        txt(36,y+67,"PACS uses ImageNet pretraining. CIFAR-10 starts from scratch. State covers optimizer handoffs. Shared-GPU times include evaluation.",18,gray)
+    else:
+        txt(36,y+35,"AP averages task accuracies at the end. Old excludes the final task. Task-IL uses the known task ID and endpoint forgetting.",18,gray)
+        txt(36,y+67,"AF definitions differ across datasets. State counts optimizer tensors passed between tasks. Shared-GPU times include in-loop evaluation.",18,gray)
+        txt(36,y+99,"* CIFAR-100 Class-IL is supplementary. The authors did not release a dedicated launcher. See the numerical audit for retries.",18,gray)
     put("</g></svg>")
-    (out/"comparison.svg").write_text("\n".join(svg)+"\n")
+    (out/("pacs-cifar10.svg" if short else "comparison.svg")).write_text("\n".join(svg)+"\n")
 
 
 if __name__=="__main__":

@@ -105,10 +105,17 @@ class Matrix:
         assert set(sum(groups,[])+vectors+[p for p,_ in layout[1]+layout[3]])==set(self.net.parameters())
         self.seed=state.job[3]
         cls=Update
+        self.check_restore=False
         if state.job[0]==3:
             from audit_state import Boundary,Accurate
             repairs=json.loads(Path(__file__).with_name("recovery.json").read_text())
             cls=Accurate if self.seed in repairs["accumulate64_seeds"] else Boundary
+        if self.private:
+            repairs=json.loads(Path(__file__).with_name("task_recovery.json").read_text())
+            if self.seed in repairs["audit_seeds"]:
+                from audit_state import Observed,Accurate
+                cls=Accurate if self.seed in repairs["accumulate64_seeds"] else Observed
+                self.check_restore=True
         self.update=cls(self.net,layout,book,stage,self.seed+cfg["sketch_stride"]*max(0,stage-1),
                         state.rule,stage+1<task.n_chunks)
         self.best=float("inf")
@@ -148,6 +155,8 @@ class Matrix:
             values.extend(part[1] for part in x.coords)
             if x.temporal:
                 values.extend(x.prior.sums)
+            if self.check_restore:
+                values.extend(x.totals.values())
         return values
 
     @torch.no_grad()
@@ -157,16 +166,27 @@ class Matrix:
             self.best=loss
             self.best_step=self.calls
             self.saved=[t.clone() for t in self.coordinates()]
+            if self.check_restore:
+                self.saved_model=[p.detach().clone() for p in self.model.parameters()]
 
     def finish(self):
         if self.private:
             assert self.saved is not None and 0<self.best_step<=self.calls
             with torch.no_grad():
                 self.net.read()
+                if self.check_restore:
+                    assert all(torch.equal(a,b) for a,b in zip(self.saved_model,self.model.parameters(),strict=True))
+                    self.saved_model=None
                 for src,dst in zip(self.saved,self.coordinates(),strict=True):
                     dst.copy_(src)
+                    if self.check_restore:
+                        assert torch.equal(src,dst)
+                if self.check_restore:
+                    print("restored",self.stage+1,self.best_step,self.calls,file=sys.__stdout__,flush=True)
             self.saved=None
         checks=self.update.verify(self.calls)
+        if self.check_restore:
+            checks["restored_step"]=self.best_step
         if self.stage+1<self.task.n_chunks:
             module=Exit(self.model,self.net.rows if self.private else None,self.task._train_datasets[self.stage])
             python=random.getstate()

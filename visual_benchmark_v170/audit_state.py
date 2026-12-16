@@ -13,21 +13,25 @@ class Boundary(Update):
         exact=[]
         labels=[]
         scales=[]
+        states=[]
 
         def append(kind,z,v):
-            exact.append(z-v)
+            states.append(z)
+            exact.append(z.double()-v)
             scales.append(torch.maximum(z.abs().amax(),v.abs().amax()))
             labels.append([i,kind])
 
         for i,ps in enumerate(self.groups):
             w=torch.stack([flat(p).double() for p in ps])
             _,y,t,_,_=self.history[i]
-            append("history",t.double(),tr(y.double())@w)
-            append("right",self.debt[i].double(),w@self.v[i].double())
+            append("history",t,tr(y.double())@w)
+            append("right",self.debt[i],w@self.v[i].double())
             if self.coords:
                 l,f,_=self.coords[i]
-                append("left",f.double(),tr(l.double())@w.unsqueeze(0))
-        assert not self.fresh and len(raw)==len(exact)
+                append("left",f,tr(l.double())@w.unsqueeze(0))
+        for i,(p,n) in enumerate(self.fresh,len(self.groups)):
+            append("fresh",self.debt[i],p[-n:].double()@self.v[i].double())
+        assert len(raw)==len(exact)
         if not hasattr(self,"raw_start"):
             self.raw_start=raw
             self.labels=labels
@@ -47,6 +51,13 @@ class Boundary(Update):
             print("residual",self.stage+1,*peak,file=sys.__stdout__,flush=True)
             checked=max(self.residual["components"],key=lambda z:z[3])
             print("checked",self.stage+1,*checked,file=sys.__stdout__,flush=True)
+            if self.fresh and hasattr(self,"totals"):
+                err=torch.stack([(self.totals[id(z)]-z.double()+finish-start).abs().amax()
+                                 for z,finish,start in zip(states,exact,self.sig,strict=True)])
+                self.residual["independent_sum_error"]=err.amax().item()
+                assert math.isfinite(self.residual["independent_sum_error"])
+                print("sum_error",self.stage+1,self.residual["independent_sum_error"],
+                      file=sys.__stdout__,flush=True)
         return exact
 
     def verify(self,n):
@@ -64,7 +75,7 @@ class Accurate(Boundary):
         self.totals={}
         if self.stage:
             values=self.debt+[t[2] for t in self.history]+[t[1] for t in self.coords]
-            assert len(values)==3*len(self.groups)
+            assert len(values)==3*len(self.groups)+len(self.fresh)
             assert all(x.dtype==torch.float32 and not x.requires_grad for x in values)
             self.totals={id(x):x.double() for x in values}
             assert len(self.totals)==len(values)
@@ -78,4 +89,17 @@ class Accurate(Boundary):
         report=super().verify(n)
         report["accumulation_bits"]=64
         report["temporary_bytes"]=sum(z.numel()*z.element_size() for z in self.totals.values())
+        return report
+
+
+class Observed(Accurate):
+    """Collect a parallel FP64 sum without using it to change any FP32 update."""
+    def accumulate(self,state,increment):
+        self.totals[id(state)].add_(increment)
+        state.add_(increment)
+
+    def verify(self,n):
+        report=super().verify(n)
+        report["accumulation_bits"]=32
+        report["observer_only"]=True
         return report

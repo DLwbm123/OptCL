@@ -20,4 +20,4 @@
 2. `cl/avg_acc` 来自记录各任务终点时计算的分任务均值。另一个 `final/acc_full` 来自最后一次边界处理后对合并数据的单独前向。百类共享头首对中，FOGO 的两项分别为 9.74%、9.96%，项目为 4.69%、4.68%。这点读出差异解释不了与论文数值的距离。保持预定 AP 口径，无需在两次读出间挑选。
 3. 对 [AlexNet 任务增量](https://github.com/CruiseResearchGroup/FOGO/blob/59a769f53c781c7ce5351551b1a4e948f6ca1619/continual_learning/task_il_cifar100/models/__init__.py#L211)，作者关闭 BN 运行统计。按任务分批测试与合并测试不保证等价。主指标始终为按已知组掩码得到的十个任务准确率的均值，训练循环的全类别遗忘也不能与它配成一组。
 4. 对 CIFAR-10 核对了作者的[启动脚本](https://github.com/CruiseResearchGroup/FOGO/blob/59a769f53c781c7ce5351551b1a4e948f6ca1619/continual_learning/class_il_cifar10/scripts/run_class_il.sh)和[汇总程序](https://github.com/CruiseResearchGroup/FOGO/blob/59a769f53c781c7ce5351551b1a4e948f6ca1619/continual_learning/class_il_cifar10/summarize.py)。前者声明对应图 3 及表 10，后者取末次 `avg_acc`、`forgetting`。本轮保留日志打印前的小数精度。论文 v2 [表 10](https://arxiv.org/html/2606.10406v2#A7.SS1)的完整 FOGO 为 46.35% AP、48.27 点 AF。作者公开配置与论文附录的回放参数有差异，见[主协议](protocol_zh.md)。不将两者视为相同测量，不用论文分数替换同机配对。
-5. 补充清单中的浮点异常、失败重试与各阶段核对值见[数值记录](numerics_zh.md)。对照及三项主实验均不使用补充清单的精度修复。
+5. CIFAR-100 两种设置中的浮点异常、验证恢复、失败重试与各阶段核对值见[数值记录](numerics_zh.md)。对照、PACS 和 CIFAR-10 均未启用额外的精度修复。

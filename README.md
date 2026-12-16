@@ -2,7 +2,7 @@
 
 本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 
-**v170 对照 FOGO 的视觉实验**　[PACS 四域完整结果](visual_benchmark_v170/pacs_zh.md) · [配对表](visual_benchmark_v170/results/comparison.svg) · [三组设置](visual_benchmark_v170/protocol_zh.md) · [实验边界](visual_benchmark_v170/boundary_zh.md)。三组统一使用开发阶段选出的 v169 4 号。PACS 的 24 对中有 20 对同时提高准确率、减少遗忘。CIFAR-10 的 5 对均落后，平均 AP 低 12.67 点。CIFAR-100 仍在运行，任务增量与类增量分别计分。
+**v170 对照 FOGO 的视觉实验**　[PACS 和 CIFAR-10 完整结果](visual_benchmark_v170/pacs_cifar10_zh.md) · [PACS 逐域分析](visual_benchmark_v170/pacs_zh.md) · [配对表](visual_benchmark_v170/results/comparison.svg) · [三组设置](visual_benchmark_v170/protocol_zh.md) · [实验边界](visual_benchmark_v170/boundary_zh.md)。三组统一使用开发阶段选出的 v169 4 号。PACS 的 24 对中有 20 对同时提高准确率、减少遗忘。CIFAR-10 的 5 对均落后，平均 AP 低 12.67 点。CIFAR-100 仍在运行，任务增量与类增量分别计分。
 
 **v169 矩阵内部的路径约束**　[开发复核与早期任务曲线](transfer_matrix_v169/report_zh.md) · [数学推导](transfer_matrix_v169/path_zh.md) · [选择与对照](transfer_matrix_v169/selection_zh.md)。104 条轨迹，四种场景对两位参照通过 2/8 项。十任务的旧类均优于 FOGO、低于 v168。DeiT 相对 v168 在再学一组时多损失 11.75 点，之后仅追回 6.01 点。
 

@@ -11,8 +11,12 @@ read=lambda p:json.loads(p.read_text())
 plan=read(here/"plan.json")
 extension=read(here/"supplement.json")
 repair=read(here/"recovery.json")
+task_repair=read(here/"task_recovery.json")
 assert repair["limit"]==1e-4 and (repair["bench"],repair["optimizer"])==(3,1)
 assert {z["seed"] for z in repair["failed_attempts"] if z["boundary_bits"]==64}==set(repair["accumulate64_seeds"])
+assert task_repair["limit"]==1e-4 and (task_repair["bench"],task_repair["optimizer"])==(2,1)
+assert {z["seed"] for z in task_repair["failed_attempts"]}==set(task_repair["audit_seeds"])
+assert {z["seed"] for z in task_repair["failed_attempts"] if z["boundary_bits"]==64}==set(task_repair["accumulate64_seeds"])
 assert extension["start_id"]==len(plan["jobs"]) and extension["frozen"]
 for field in ("jobs","devices"):
     plan[field]=plan[field]+extension[field]
@@ -37,16 +41,25 @@ def boundary(row,stage,checks):
     signature=checks["signature"]
     bits=checks.get("accumulation_bits",32)
     extra=checks.get("temporary_bytes",0)
-    seed=plan["jobs"][row][3]
-    assert bits==(64 if seed in repair["accumulate64_seeds"] else 32)
-    assert (extra>0)==(bits==64)
-    tag=dict(row=row,stage=stage,accumulation_bits=bits,temporary_bytes=extra)
+    b,_,_,seed,_=plan["jobs"][row]
+    active=repair if b==3 else task_repair
+    assert bits==(64 if seed in active["accumulate64_seeds"] else 32)
+    watched=b==2 and seed in task_repair["audit_seeds"]
+    assert (extra>0)==(bits==64 or watched)
+    tag=dict(bench=bench[b],row=row,stage=stage,accumulation_bits=bits,temporary_bytes=extra,
+             restored_step=checks.get("restored_step",""),parallel_sum_micro="")
     if precision is None:
-        assert row==67
+        assert row==67 or (b==2 and not watched)
         return dict(**tag,fp32_micro=1e6*signature,fp64_micro="",peak_group="",coordinate="")
     items=precision["components"]
-    groups=max(t[0] for t in items)+1
-    assert [(z[0],z[1]) for z in items]==[(i,k) for i in range(groups) for k in ("history","right","left")]
+    groups=max(t[0] for t in items if t[1]!="fresh")+1
+    labels=[(i,k) for i in range(groups) for k in ("history","right","left")]
+    if b==2:
+        assert watched and checks.get("observer_only",False)==(bits==32)
+        assert math.isfinite(precision["independent_sum_error"])
+        tag["parallel_sum_micro"]=1e6*precision["independent_sum_error"]
+        labels.append((groups,"fresh"))
+    assert [(z[0],z[1]) for z in items]==labels
     assert all(len(t)==6 and all(math.isfinite(x) and x>=0 for x in t[2:]) for t in items)
     assert all(abs(x-y)<=d+1e-12 for _,_,x,y,_,d in items)
     peak=max(items,key=lambda t:t[2])
@@ -77,10 +90,12 @@ def inspect(i,candidate,cells,precision):
             c=v["checks"]
             assert c["steps"]==v["steps"] and max(c["errors"]+[c["signature"]])<1e-4
             assert c["added"]==int(b==2)
-            if b==3 and j:
+            if b>=2 and j:
                 precision.append(boundary(i,j+1,c))
             if b==2:
                 assert v["selected_step"]==v["selected_epoch"]*75
+                if s in task_repair["audit_seeds"]:
+                    assert c["restored_step"]==v["selected_step"]
         arr=v["masked"] if b==2 else v["all"]
         assert len(arr)==len(v["all"])==j+1
         assert all(0<=q<=1 for q in arr+v["all"])
@@ -146,16 +161,19 @@ def analyze(complete=False):
     if complete:
         assert len(runs)==76 and len(delta)==7
         assert len(cells)==48*10+10*15+18*55
-        assert len(precision)==45
+        assert len(precision)==9*(5+4)
     save("boundary",precision)
     subsets=[]
-    supplement=[r for r in paired if r["bench"]==bench[3]]
-    for name,group in [("all",supplement),
-                       ("original_accumulation",[r for r in supplement if r["seed"] not in repair["accumulate64_seeds"]]),
-                       ("repaired",[r for r in supplement if r["seed"] in repair["accumulate64_seeds"]])]:
-        if group:
-            subsets.append(dict(subset=name,n=len(group),seeds=" ".join(str(v["seed"]) for v in group),
-                                **{k:mean(v[k] for v in group) for k in ("ap","af","old","last","learn","end_af")}))
+    for policy in (task_repair,repair):
+        name=bench[policy["bench"]]
+        selected=[r for r in paired if r["bench"]==name]
+        fixed=policy["accumulate64_seeds"]
+        for tag,group in [("all",selected),
+                          ("original_accumulation",[r for r in selected if r["seed"] not in fixed]),
+                          ("repaired",[r for r in selected if r["seed"] in fixed])]:
+            if group:
+                subsets.append(dict(bench=name,subset=tag,n=len(group),seeds=" ".join(str(v["seed"]) for v in group),
+                                    **{k:mean(v[k] for v in group) for k in ("ap","af","old","last","learn","end_af")}))
     save("numerical-subsets",subsets)
     for name,rows in [("streams",runs),("tasks",cells),("paired",paired),("summary",table),("contrasts",delta)]:
         save(name,rows)
