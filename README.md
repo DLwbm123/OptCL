@@ -2,6 +2,8 @@
 
 本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 
+**v188 两项 CIFAR 正式测试**　[配对总表](hundred_task_test_v188/cifar_zh.md) · [保持和首学分解图](hundred_task_test_v188/results/cifar.svg) · [百类逐种子结果](hundred_task_test_v188/report_zh.md) · [矩阵更新推导](matrix_signed_response_v185/method_zh.md)。相对同机 FOGO，CIFAR-100 无回放任务增量 AP 从 71.09% 提至 73.87%，四对均提高，AF 从 4.42 降至 1.00 点。评估给任务编号，首学低 0.72 点，相同早停规则下多更新 39.2%。十类共享头和百类任务增量分别采用各自的开发配置，百类共享头重建独立报告。
+
 **v180 CIFAR-10 正式测试**　[结果与边界](cifar_transfer_v180/report_zh.md) · [配对图](cifar_transfer_v180/results/comparison.svg) · [逐种子差值](cifar_transfer_v180/results/paired.csv)。统一步幅的四次谱更新配合 DER++，AP 为 39.31%，同协议 FOGO 为 36.22%。五对的 AP 均提高，AF 平均降低 6.04 点。新组首学低 3.55 点，未满足该项预设。此候选没有跨任务优化器记忆，不能据此证明历史机制或谱处理的独立收益。
 
 **v170 视觉持续学习初版正式结果**　[完整报告](visual_benchmark_v170/report_zh.md) · [CIFAR 逐任务图](visual_benchmark_v170/results/cifar.svg) · [PACS 分组表](visual_benchmark_v170/results/pacs-table.svg) · [配对汇总](visual_benchmark_v170/results/comparison.svg) · [协议差异](visual_benchmark_v170/boundary_zh.md)。38 对均已复算。v169 4 号相对同机 FOGO，在 CIFAR-10 类增量、CIFAR-100 任务增量与百类共享头重建上 AP 分别低 12.67、9.37 和 1.46 点。PACS 的 24 对中有 20 对同时提高准确率、减少遗忘。该版本的结果不支持跨场景优势。
