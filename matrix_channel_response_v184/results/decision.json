@@ -1,0 +1,52 @@
+{
+  "channel": {
+    "versus_reference": {
+      "benchmark": "CIFAR-100 Class-IL",
+      "kind": "development",
+      "passed": false,
+      "criteria": {
+        "mean_ap": false,
+        "wins": false,
+        "old": true,
+        "af": true,
+        "learn": true,
+        "last": true
+      },
+      "ap_higher": true,
+      "ap_wins": 1,
+      "pairs": 2,
+      "candidate_steps": 36000
+    },
+    "versus_uniform": {
+      "both_ap": true,
+      "mean_ap": true,
+      "mean_old": true
+    }
+  },
+  "direction": {
+    "versus_reference": {
+      "benchmark": "CIFAR-100 Class-IL",
+      "kind": "development",
+      "passed": false,
+      "criteria": {
+        "mean_ap": false,
+        "wins": false,
+        "old": true,
+        "af": false,
+        "learn": true,
+        "last": true
+      },
+      "ap_higher": true,
+      "ap_wins": 1,
+      "pairs": 2,
+      "candidate_steps": 36000
+    },
+    "versus_uniform": {
+      "both_ap": true,
+      "mean_ap": true,
+      "mean_old": true
+    }
+  },
+  "selection": null,
+  "transfer_bytes": 6979620
+}

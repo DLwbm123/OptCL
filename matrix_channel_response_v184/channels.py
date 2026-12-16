@@ -48,7 +48,7 @@ class Operator(adapter.Operator):
 
 
 @torch.no_grad()
-def observe(model, parameters, view, seed, plan, previous):
+def observe(model, parameters, view, seed, plan, previous, fitter=fit):
     """Estimate the partial trace on current-task inputs after training."""
     device = parameters[0].device
     rand = torch.Generator(device=device).manual_seed(seed)
@@ -85,7 +85,7 @@ def observe(model, parameters, view, seed, plan, previous):
     log, history = [], []
     for i, (c, p) in enumerate(zip(moments, parameters, strict=True)):
         assert counts[i] >= plan["examples"]
-        b, audit = fit(c, None if previous is None else previous[i], plan["radius"])
+        b, audit = fitter(c, None if previous is None else previous[i], plan["radius"])
         history.append(b)
         log.append(dict(matrix=i, patches=counts[i], width=p[0].numel(), **audit))
     return history, log
