@@ -60,7 +60,7 @@ def rows(module, x, width, generator):
 
 
 @torch.no_grad()
-def observe(model, parameters, view, seed, plan, old):
+def observe(model, parameters, view, seed, plan, old, fitter=fit):
     """Observe only the just-finished task, on the restored weights."""
     device = parameters[0].device
     rand = torch.Generator(device=device).manual_seed(seed)
@@ -93,7 +93,7 @@ def observe(model, parameters, view, seed, plan, old):
     assert all(n >= plan["examples"] for n in sizes)
     history, log = [], []
     for i, moment in enumerate(moments):
-        b, stats = fit(moment, None if old is None else old[i], plan["radius"])
+        b, stats = fitter(moment, None if old is None else old[i], plan["radius"])
         history.append(b)
         log.append(dict(matrix=i, rows=sizes[i], **stats))
     return history, log

@@ -34,6 +34,9 @@ class Operator(Spectral):
                 self.factors.append(torch.stack([factors[p] for p in ps]))
         self.scale = self.total.new_zeros(3)
 
+    def direction(self, g, factor):
+        return transform(g, factor, self.metric)
+
     def kernel(self):
         values = []
         changes = []
@@ -41,7 +44,7 @@ class Operator(Spectral):
             w = torch.stack([p.reshape(p.size(0), -1) for p in ps])
             g = torch.stack([p.grad.reshape(p.size(0), -1) for p in ps])
             radius = self.rate/self.plan["rate"]*self.plan["target"]*math.sqrt(w.size(-2)*w.size(-1))
-            unit = transform(g, factor, self.metric)
+            unit = self.direction(g, factor)
             y = w-radius*unit
             for p, out in zip(ps, y.unbind(0), strict=True):
                 p.copy_(out.view_as(p))
