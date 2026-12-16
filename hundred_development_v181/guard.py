@@ -14,7 +14,7 @@ limits=json.loads(Path("plan.json").read_text())
 deadline=limits["start"]+limits["seconds"]
 slot=os.environ["SLOT"]
 device=int(os.environ["DEVICE"])
-assert slot.isdigit() and device in (5,6)
+assert slot.isdigit() and device==4
 lane="lane"+slot
 hold=Path(lane+".lock").open("a+")
 fcntl.flock(hold,fcntl.LOCK_EX|fcntl.LOCK_NB)
