@@ -1,0 +1,104 @@
+{
+  "frozen": true,
+  "study": "Finite response changes inside persistent matrices",
+  "primary": "oblique",
+  "reference": "fogo",
+  "parent": "transfer_matrix_v168",
+  "dataset": "CIFAR-100 and PACS",
+  "input_size": 96,
+  "epochs": 15,
+  "batch": 128,
+  "clip": 1,
+  "rate": 0.1,
+  "rank": 8,
+  "nu": 0.35,
+  "gamma": 1,
+  "rho": 0.85,
+  "nodes": 8,
+  "extra_nodes": 16,
+  "eps_curv": 1e-06,
+  "probe_batches": 6,
+  "microbatch": 8,
+  "omega_seed": 12937,
+  "random_seed": 33343,
+  "current_seed": 72507,
+  "window": 32,
+  "lambda": 1,
+  "cap": 0.35,
+  "history": "equal_weight_all_exits",
+  "sketch_stride": 100003,
+  "rates": [
+    5e-05,
+    5e-05,
+    5e-06
+  ],
+  "upstream": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "rehearsal": false,
+  "readout": "raw",
+  "bounds": {
+    "seconds": 14400,
+    "stop_bytes": 900000000,
+    "records": 2500000,
+    "free": 50000000000,
+    "max_runs": 104
+  },
+  "models": [
+    "cnn",
+    "transformer"
+  ],
+  "architectures": {
+    "cnn": "ResNet-18",
+    "transformer": "DeiT-Tiny"
+  },
+  "split": "development",
+  "development": {
+    "size_train": 4500,
+    "size_eval": 500,
+    "updates": 540,
+    "tasks": 10,
+    "classes_per_task": 10,
+    "current_only_ce": true,
+    "freeze_old_rows": true
+  },
+  "fixed": {
+    "source": "PACS",
+    "tasks": 4,
+    "head": 7,
+    "batch": 128,
+    "epochs": 15,
+    "partitions": [
+      "train",
+      "cal",
+      "decision"
+    ],
+    "orders": [
+      [
+        "photo",
+        "sketch",
+        "art_painting",
+        "cartoon"
+      ],
+      [
+        "cartoon",
+        "art_painting",
+        "sketch",
+        "photo"
+      ],
+      [
+        "art_painting",
+        "photo",
+        "cartoon",
+        "sketch"
+      ],
+      [
+        "sketch",
+        "cartoon",
+        "photo",
+        "art_painting"
+      ]
+    ],
+    "freeze_old_rows": false,
+    "current_only_ce": false
+  },
+  "tasks": 10
+}
