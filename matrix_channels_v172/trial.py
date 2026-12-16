@@ -36,12 +36,20 @@ class Matrix:
         self.param_groups=[dict(params=list(model.parameters()),lr=config["rate"])]
         assert task.n_chunks==5
         self.op=Operator(model,stage,state.job[3],state.rule,book,config,stage+1<task.n_chunks)
+        self.rates=[]
 
     def zero_grad(self):
         self.model.zero_grad(set_to_none=False)
 
     def step(self):
-        assert self.param_groups[0]["lr"]==self.op.eta
+        rate=float(self.param_groups[0]["lr"])
+        assert rate==config["rate"]*(.5 if self.op.calls<71 else 1.)
+        if not self.rates or self.rates[-1][1]!=rate:
+            self.rates.append([self.op.calls,rate])
+        if rate!=self.op.eta:
+            self.op.graph=None
+            self.op.vector_rate.mul_(rate/self.op.eta)
+            self.op.eta=rate
         self.op.step()
 
     def finish(self):
@@ -49,7 +57,7 @@ class Matrix:
         self.state.bank=bank
         assert bank and checks["stored"]==22 and self.op.calls==1420
         return dict(checks=checks,history=bank.nbytes,active_bytes=0 if self.op.rule=="empty" else bank.nbytes,
-                    selected_step=self.op.calls,lr=[[0,self.op.eta]])
+                    selected_step=self.op.calls,lr=self.rates)
 
 
 def run():

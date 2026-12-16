@@ -49,7 +49,8 @@ def analyze():
         acc={}
         probes=[]
         for t,(x,y) in enumerate(zip(record["stages"],path[s]["stages"],strict=True),1):
-            assert (x["epochs"],x["steps"],x["stage"],x["lr"])==(20,1420,t,[[0,plan["rate"]]])
+            assert (x["epochs"],x["steps"],x["stage"],x["lr"])==(20,1420,t,y["lr"])
+            assert x["lr"]==[[0,.5*plan["rate"]],[71,plan["rate"]]]
             assert counts(x)==counts(y) and x["selected_step"]==1420
             assert len(x["grid"])==len(x["all"])==t
             if t==1:
