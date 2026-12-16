@@ -1,0 +1,241 @@
+{
+  "phase": 4,
+  "job": [
+    0,
+    2,
+    99
+  ],
+  "model": "cnn",
+  "rule": "reference",
+  "data": "domains",
+  "split": "decision",
+  "order": 3,
+  "seed": 494101,
+  "sequence": [
+    "sketch",
+    "cartoon",
+    "photo",
+    "art_painting"
+  ],
+  "gpu": 6,
+  "stages": [
+    {
+      "stage": 1,
+      "steps": 300,
+      "frozen": 0,
+      "nparam": 11180103,
+      "loaded": null,
+      "centers": {
+        "backbone": {
+          "centers": 20,
+          "tasks": [
+            0
+          ]
+        },
+        "head": {
+          "centers": 4,
+          "tasks": [
+            0
+          ]
+        }
+      },
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "setup": 0.001008031889796257,
+      "loop": 150.05957682803273,
+      "boundary": 0.3017471879720688,
+      "state": 2094432,
+      "peak": 572764160,
+      "hits": [
+        273
+      ],
+      "total": [
+        313
+      ]
+    },
+    {
+      "stage": 2,
+      "steps": 180,
+      "frozen": 0,
+      "nparam": 11180103,
+      "loaded": {
+        "backbone": {
+          "centers": 20,
+          "tasks": [
+            0
+          ]
+        },
+        "head": {
+          "centers": 4,
+          "tasks": [
+            0
+          ]
+        }
+      },
+      "centers": {
+        "backbone": {
+          "centers": 40,
+          "tasks": [
+            0,
+            1
+          ]
+        },
+        "head": {
+          "centers": 8,
+          "tasks": [
+            0,
+            1
+          ]
+        }
+      },
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "setup": 0.02152743935585022,
+      "loop": 76.49843176174909,
+      "boundary": 0.29627879336476326,
+      "state": 2186176,
+      "peak": 494758400,
+      "hits": [
+        256,
+        167
+      ],
+      "total": [
+        313,
+        188
+      ]
+    },
+    {
+      "stage": 3,
+      "steps": 135,
+      "frozen": 0,
+      "nparam": 11180103,
+      "loaded": {
+        "backbone": {
+          "centers": 40,
+          "tasks": [
+            0,
+            1
+          ]
+        },
+        "head": {
+          "centers": 8,
+          "tasks": [
+            0,
+            1
+          ]
+        }
+      },
+      "centers": {
+        "backbone": {
+          "centers": 60,
+          "tasks": [
+            0,
+            1,
+            2
+          ]
+        },
+        "head": {
+          "centers": 12,
+          "tasks": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "setup": 0.049429066479206085,
+      "loop": 55.51316246949136,
+      "boundary": 0.18066849280148745,
+      "state": 2191904,
+      "peak": 463273984,
+      "hits": [
+        199,
+        132,
+        127
+      ],
+      "total": [
+        313,
+        188,
+        135
+      ]
+    },
+    {
+      "stage": 4,
+      "steps": 165,
+      "frozen": 0,
+      "nparam": 11180103,
+      "loaded": {
+        "backbone": {
+          "centers": 60,
+          "tasks": [
+            0,
+            1,
+            2
+          ]
+        },
+        "head": {
+          "centers": 12,
+          "tasks": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "centers": {
+        "backbone": {
+          "centers": 80,
+          "tasks": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "head": {
+          "centers": 16,
+          "tasks": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "rates": [
+        5e-05,
+        5e-05,
+        5e-06
+      ],
+      "setup": 0.06442302465438843,
+      "loop": 70.82488612551242,
+      "boundary": 0.21816491801291704,
+      "state": 2197632,
+      "peak": 504022016,
+      "hits": [
+        212,
+        145,
+        122,
+        138
+      ],
+      "total": [
+        313,
+        188,
+        135,
+        164
+      ]
+    }
+  ],
+  "elapsed": 354.8310375325382
+}
