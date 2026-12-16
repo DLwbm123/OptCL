@@ -8,6 +8,7 @@ from torch.nn import functional as F
 from backend import cfg,base,matrix_groups,auxiliaries,flat,basis,state,epoch
 from history import left_stack,exit_statistics
 from stepper import Bank
+import coherence
 
 
 def layout(net,fixed):
@@ -153,7 +154,10 @@ def leave(net,seq,stage,seed,opt,fixed):
         drift=[torch.cat((z*opt.scale,torch.zeros_like(u)),-1)
                for z,u in zip(opt.debt,us)]
     left=measure_fixed(net,seq,stage,seed,opt.groups,us) if fixed else exit_statistics(net,seq,stage,seed,us)
-    return Bank(stage,left_stack(previous,left),right,drift)
+    bank=Bank(stage,left_stack(previous,left),right,drift)
+    if opt.temporal:
+        coherence.attach(bank,opt.prior)
+    return bank
 
 
 @torch.no_grad()

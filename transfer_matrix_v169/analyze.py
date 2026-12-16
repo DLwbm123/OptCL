@@ -76,6 +76,17 @@ def load(n):
                     assert z["inside"]["count"]==(s["steps"]-32)*z["stored"]
                 if i and a==1:
                     assert (z["budget"]["new"]==0)==fixed
+                if i and row["rule"] in ("path","joint","joint_length"):
+                    assert sum(e["count"] for e in z["paths"])==z["stored"]
+                    assert z["inside"]["count"]==(s["steps"]-32)*z["stored"]
+                    assert all(0<=v<=z["inside"]["count"]+1e-3 for v in z["activity"])
+                    assert all(len(e["path"])==i for e in z["paths"])
+                    if row["rule"]!="joint_length":
+                        d=z["inside"]
+                        assert abs(d["work"]-d["final_work"])<1e-4*d["work"]
+                        assert abs(d["applied"]-d["proposal"])<1e-6
+                    if row["rule"]!="path":
+                        assert (z["budget"]["new"]==0)==fixed
             assert s["total"]==([sizes[row["split"]][k] for k in names[:i+1]] if fixed else [500]*(i+1))
             assert len(s["hits"])==i+1
             for t,(h,total) in enumerate(zip(s["hits"],s["total"])):
@@ -103,6 +114,9 @@ def safety(r):
                 progress_pct=100*sums["final_work"]/sums["work"],
                 risk_pct=100*sums["before"]/sums["norm2"],
                 drop_pct=100*(1-sums["applied"]/sums["before"]))
+        if "activity" in checks[0]:
+            result.update({key:100*sum(z["activity"][i] for z in checks)/sums["count"]
+                           for i,key in enumerate(["left_active","right_active","cap","left_in","right_in"])})
     return result
 
 
@@ -167,7 +181,7 @@ def analyze(n):
     sources=phase.get("inherit",{})
     for j,ids in sources.items():
         rows.extend(a for a in load(int(j)) if a["job"][2] in ids)
-    cells,curves,runs,summary,pairs,diffs,margins=[],[],[],[],[],[],[]
+    cells,curves,runs,summary,pairs,diffs,margins,paths=[],[],[],[],[],[],[],[]
     # Do not compare unpaired restarts or switch devices within a pair.
     lookup={}
     matched={}
@@ -183,6 +197,17 @@ def analyze(n):
         t=collect(r,cells,curves)
         lookup[m,p,a]=t
         runs.append(t)
+        for i,s in enumerate(r["stages"]):
+            check=s.get("checks",{})
+            if "paths" not in check:
+                continue
+            for j,side in product(range(i),range(2)):
+                squared,path,coh=[sum(z[metric][j][side] for z in check["paths"])
+                                  for metric in ("displacement","path","coherent")]
+                assert squared>=0 and path>0 and 0<=coh<=check["stored"]
+                paths.append(dict(model=r["model"],pair=p,arm=a,stage=i+1,exit=j+1,
+                    side=["left","right"][side],squared=squared,path=path,ratio=squared/path,
+                    cross=squared-path,positive=100*coh/check["stored"]))
     primary=phase["primary"]
     ids=sorted({r["arm"] for r in runs})
     assert len(runs)==len(ids)*2*len(phase["pairs"])
@@ -215,7 +240,7 @@ def analyze(n):
                             assert len(subset)==2
                             margins.append(dict(**label,axis=group,value=v,**{k:mean(z[k] for z in subset) for k in keys}))
     for name,data in [("summary",summary),("streams",runs),("cells",cells),("curves",curves),
-                      ("paired",pairs),("contrasts",diffs),("margins",margins)]:
+                      ("paired",pairs),("contrasts",diffs),("margins",margins),("paths",paths)]:
         write(n,name,data)
 
 

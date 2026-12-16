@@ -6,7 +6,8 @@ import importlib.util
 from pathlib import Path
 import torch
 from backend import cfg,configure,root,base,first_step,basis,state,tr
-from stepper import Update,Bank
+from stepper import Update,Bank,PATH
+from path_checks import validate,prepare
 from streams import layout
 from signed import SignedStep,Prices
 from finite_step import finite
@@ -66,6 +67,7 @@ def run():
     assert len(set(jobs))==len(jobs)
     assert phase["frozen"] and phase["split"] in ("cal","decision","development")
     error=dense()
+    path_error=validate()
     configure("development")
     cfg["steps"]=[42,42]
     torch.manual_seed(436172)
@@ -99,10 +101,10 @@ def run():
         del orig,alt,old,new
     assert max(diff)<1e-6,diff
     for k in (1,3):
-        for rule in set(phase["arms"].values())-{"reference"}:
+        for rule in sorted(set(phase["arms"].values())-{"reference"}):
             model=prior.Tiny(0,20).cuda()
             model.fc=torch.nn.Linear(16,7).cuda()
-            store=bank_fixed(k,prior)
+            store=prepare(bank_fixed(k,prior))
             update=Update(model,layout(model,True),store,k,42,rule)
             for _ in range(42):
                 for p in model.parameters():
@@ -114,8 +116,25 @@ def run():
             assert z["stored"]==21 and not z["added"]
             fixed.append(z["signature"])
             del model,update
+    for rule in sorted(set(phase["arms"].values())&PATH):
+        k=9
+        model=prior.Tiny(k,20).cuda()
+        data=prior.tiny_bank(k,20)
+        store=prepare(Bank(k-1,data.left,data.right,data.debt))
+        update=Update(model,layout(model,False),store,k,42,rule)
+        for _ in range(42):
+            for p in model.parameters():
+                if p.grad is None:
+                    p.grad=torch.empty_like(p)
+                p.grad.normal_(std=.01)
+            for p in model.fc.parameters():
+                p.grad[:-10].zero_()
+            update.step()
+        z=update.verify(42)
+        assert z["added"]==1 and z["stored"]==20 and len(z["paths"])==1
+        del model,update
     result=dict(gate="pass",image_access=False,comparison=diff,fixed_error=max(fixed),
-                dense_error=error,planned=len(jobs))
+                dense_error=error,path_error=path_error,planned=len(jobs))
     base.write("check-"+os.environ["ROUND"]+".json",result)
     print(result,flush=True)
 
