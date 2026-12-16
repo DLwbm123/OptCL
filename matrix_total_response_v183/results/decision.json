@@ -1,0 +1,63 @@
+{
+  "pooled": {
+    "benchmark": "CIFAR-100 Task-IL",
+    "kind": "development",
+    "passed": false,
+    "criteria": {
+      "mean_ap": false,
+      "wins": true,
+      "old": true,
+      "af": true,
+      "learn": true,
+      "last": true
+    },
+    "ap_higher": true,
+    "ap_wins": 2,
+    "pairs": 2,
+    "candidate_steps": 89110
+  },
+  "tight": {
+    "benchmark": "CIFAR-100 Task-IL",
+    "kind": "development",
+    "passed": false,
+    "criteria": {
+      "mean_ap": false,
+      "wins": true,
+      "old": true,
+      "af": false,
+      "learn": true,
+      "last": true
+    },
+    "ap_higher": true,
+    "ap_wins": 2,
+    "pairs": 2,
+    "candidate_steps": 100768
+  },
+  "length": {
+    "benchmark": "CIFAR-100 Task-IL",
+    "kind": "development",
+    "passed": false,
+    "criteria": {
+      "mean_ap": false,
+      "wins": false,
+      "old": false,
+      "af": false,
+      "learn": true,
+      "last": true
+    },
+    "ap_higher": false,
+    "ap_wins": 0,
+    "pairs": 2,
+    "candidate_steps": 70551
+  },
+  "selection": null,
+  "direction_checks": {
+    "both_ap": true,
+    "both_old": true,
+    "mean_ap": true,
+    "learn": true,
+    "last": true
+  },
+  "direction_supported": true,
+  "transfer_bytes": 23356416
+}
