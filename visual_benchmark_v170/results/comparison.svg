@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1560 383">
+<title id="title">Paired continual vision benchmarks</title>
+<desc id="desc">Each experiment compares FOGO and the same selected matrix update, using complete pairs only.</desc>
+<rect width="1560" height="383" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="36" y="56" text-anchor="start" font-size="34" font-weight="700" fill="#182a3f">Continual vision  /  matched optimizer comparisons</text>
+<text x="36" y="91" text-anchor="start" font-size="19" font-weight="400" fill="#47617b">1 complete pairs out of 38   ·   mean ± sample SD   ·   bold indicates a better paired mean within a setting</text>
+<rect x="36" y="111" width="1488" height="51" fill="#e5eff7"/>
+<text x="52" y="144" text-anchor="start" font-size="19" font-weight="700" fill="#182a3f">Benchmark</text>
+<text x="336" y="144" text-anchor="start" font-size="19" font-weight="700" fill="#182a3f">CL</text>
+<text x="450" y="144" text-anchor="start" font-size="19" font-weight="700" fill="#182a3f">Optimizer</text>
+<text x="620" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#182a3f">Pairs</text>
+<text x="738" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#182a3f">AP (%) ↑</text>
+<text x="937" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#182a3f">AF (pt) ↓</text>
+<text x="1100" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#182a3f">Old ↑</text>
+<text x="1208" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#182a3f">Last ↑</text>
+<text x="1334" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#182a3f">Time (m)</text>
+<text x="1463" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#182a3f">State (MB)</text>
+<path d="M36 111H1524" stroke="#182a3f" stroke-width="2"/>
+<rect x="438" y="218" width="1086" height="50" fill="#edf7f2"/>
+<path d="M36 162H1524" stroke="#a9bac8" stroke-width="1"/>
+<text x="52" y="210" text-anchor="start" font-size="19" font-weight="700" fill="#182a3f">PACS  ·  Domain-IL</text>
+<text x="52" y="237" text-anchor="start" font-size="16" font-weight="400" fill="#47617b">ResNet-18</text>
+<text x="336" y="224" text-anchor="start" font-size="18" font-weight="400" fill="#182a3f">plain</text>
+<text x="450" y="196" text-anchor="start" font-size="19" font-weight="700" fill="#182a3f">FOGO</text>
+<text x="620" y="196" text-anchor="middle" font-size="18" font-weight="400" fill="#47617b">1</text>
+<text x="738" y="196" text-anchor="middle" font-size="19" font-weight="700" fill="#00634e">91.49</text>
+<text x="937" y="196" text-anchor="middle" font-size="19" font-weight="400" fill="#182a3f">4.83</text>
+<text x="1100" y="196" text-anchor="middle" font-size="19" font-weight="400" fill="#182a3f">90.90</text>
+<text x="1208" y="196" text-anchor="middle" font-size="19" font-weight="700" fill="#00634e">93.26</text>
+<text x="1334" y="196" text-anchor="middle" font-size="19" font-weight="400" fill="#182a3f">23.51</text>
+<text x="1463" y="196" text-anchor="middle" font-size="19" font-weight="400" fill="#182a3f">2.20</text>
+<text x="450" y="250" text-anchor="start" font-size="19" font-weight="700" fill="#00634e">v169</text>
+<text x="620" y="250" text-anchor="middle" font-size="18" font-weight="400" fill="#47617b">1</text>
+<text x="738" y="250" text-anchor="middle" font-size="19" font-weight="400" fill="#182a3f">91.40</text>
+<text x="937" y="250" text-anchor="middle" font-size="19" font-weight="700" fill="#00634e">4.76</text>
+<text x="1100" y="250" text-anchor="middle" font-size="19" font-weight="700" fill="#00634e">90.99</text>
+<text x="1208" y="250" text-anchor="middle" font-size="19" font-weight="400" fill="#182a3f">92.62</text>
+<text x="1334" y="250" text-anchor="middle" font-size="19" font-weight="400" fill="#182a3f">9.93</text>
+<text x="1463" y="250" text-anchor="middle" font-size="19" font-weight="400" fill="#182a3f">7.41</text>
+<path d="M36 274H1524" stroke="#182a3f" stroke-width="2"/>
+<text x="36" y="309" text-anchor="start" font-size="18" font-weight="400" fill="#47617b">AP averages task accuracies at the end. Old excludes the final task. Task-IL uses the known task ID and endpoint forgetting.</text>
+<text x="36" y="341" text-anchor="start" font-size="18" font-weight="400" fill="#47617b">AF definitions differ across datasets. State counts optimizer tensors passed between tasks. Shared-GPU times include in-loop evaluation.</text>
+</g></svg>
