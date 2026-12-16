@@ -4,6 +4,8 @@
 
 **v170 视觉持续学习正式结果**　[完整报告](visual_benchmark_v170/report_zh.md) · [CIFAR 逐任务图](visual_benchmark_v170/results/cifar.svg) · [PACS 分组表](visual_benchmark_v170/results/pacs-table.svg) · [配对汇总](visual_benchmark_v170/results/comparison.svg) · [协议差异](visual_benchmark_v170/boundary_zh.md)。38 对均已复算。v169 4 号相对同机 FOGO，在 CIFAR-10 类增量、CIFAR-100 任务增量与百类共享头重建上 AP 分别低 12.67、9.37 和 1.46 点。PACS 的 24 对中有 20 对同时提高准确率、减少遗忘。现有结果不支持跨场景优势。
 
+**v173 CIFAR-10 切换诊断**　[同一状态的配对读出](matrix_displacement_v173/report_zh.md)。两颗训练种子、四次切换，上一组准确率在 32 步后从 95.41% 降到 19.43%。减半累计矩阵位移会牺牲新组，等长改变首个奇异方向也没有通过判据。[输入均值方向检验](matrix_mean_v174/protocol_zh.md)在训练集留出划分上独立进行。
+
 **v172 固定容量的历史方向**　[两种子对照与判据](matrix_channels_v172/report_zh.md) · [数学推导](matrix_channels_v172/method_zh.md)。CIFAR-10 训练集留出实验中，主方法 AP 为 24.28%，相对关闭历史增加 0.62 点。两个种子的方向不一致，停止扩大该版本。
 
 **v171 CIFAR-10 错误分解**　[结果与配对复算](matrix_retention_v171/report_zh.md) · [旧类错误图](matrix_retention_v171/results/partition.svg)。训练集留出的两个种子均复现差距。v169 在旧组内部高 1.13 点，十类竞争时却低 10.86 点。回放梯度下降的比例不足以判断长期保持。后续的 [v172 数学设计](matrix_channels_v172/method_zh.md)与[固定对照](matrix_channels_v172/protocol_zh.md)继续使用训练集留出。
