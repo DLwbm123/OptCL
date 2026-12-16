@@ -2,6 +2,8 @@
 
 本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 
+**v172 固定容量的历史方向**　[两种子对照与判据](matrix_channels_v172/report_zh.md) · [数学推导](matrix_channels_v172/method_zh.md)。CIFAR-10 训练集留出实验中，主方法 AP 为 24.28%，相对关闭历史增加 0.62 点。两个种子的方向不一致，停止扩大该版本。
+
 **v171 CIFAR-10 错误分解**　[结果与配对复算](matrix_retention_v171/report_zh.md) · [旧类错误图](matrix_retention_v171/results/partition.svg)。训练集留出的两个种子均复现差距。v169 在旧组内部高 1.13 点，十类竞争时却低 10.86 点。回放梯度下降的比例不足以判断长期保持。后续的 [v172 数学设计](matrix_channels_v172/method_zh.md)与[固定对照](matrix_channels_v172/protocol_zh.md)继续使用训练集留出。
 
 **v170 对照 FOGO 的视觉实验**　[PACS 和 CIFAR-10 完整结果](visual_benchmark_v170/pacs_cifar10_zh.md) · [PACS 逐域分析](visual_benchmark_v170/pacs_zh.md) · [配对表](visual_benchmark_v170/results/comparison.svg) · [三组设置](visual_benchmark_v170/protocol_zh.md) · [实验边界](visual_benchmark_v170/boundary_zh.md)。三组统一使用开发阶段选出的 v169 4 号。PACS 的 24 对中有 20 对同时提高准确率、减少遗忘。CIFAR-10 的 5 对均落后，平均 AP 低 12.67 点。CIFAR-100 仍在运行，任务增量与类增量分别计分。
