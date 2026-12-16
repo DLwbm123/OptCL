@@ -1,0 +1,40 @@
+{
+  "versus_fogo": {
+    "benchmark": "CIFAR-100 Class-IL",
+    "kind": "development",
+    "passed": false,
+    "criteria": {
+      "mean_ap": false,
+      "wins": false,
+      "old": false,
+      "af": true,
+      "learn": false,
+      "last": false
+    },
+    "ap_higher": false,
+    "ap_wins": 0,
+    "pairs": 2,
+    "candidate_steps": 36000
+  },
+  "diagnostics": {
+    "prefix2": {
+      "offset": false,
+      "interventions": []
+    },
+    "reset2": {
+      "offset": true,
+      "interventions": []
+    },
+    "reset10": {
+      "offset": false,
+      "interventions": []
+    }
+  },
+  "selection": null,
+  "reset_checks": {
+    "ap": false,
+    "old": false,
+    "learn": false,
+    "last": false
+  }
+}
