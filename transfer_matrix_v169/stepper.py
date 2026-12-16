@@ -137,6 +137,10 @@ class Update:
                 price=two_prices(x,l,f,q,d)[1].flatten()
         return x,price
 
+    def accumulate(self,state,increment):
+        """Default arithmetic for the three linear coordinates of the actual write."""
+        state.add_(increment)
+
     def kernel(self,ready):
         batches=[]
         for ps in self.groups:
@@ -181,10 +185,10 @@ class Update:
                 delta=torch.stack([flat(p) for p in ps])-w
                 if self.stage:
                     _,y,t,_,_=self.history[i]
-                    t.add_(tr(y)@delta)
+                    self.accumulate(t,tr(y)@delta)
                     if self.coords:
                         l,f,q=self.coords[i]
-                        f.add_(tr(l)@delta.unsqueeze(0))
+                        self.accumulate(f,tr(l)@delta.unsqueeze(0))
                         if self.temporal:
                             coherence.add_actual(delta,l,q,self.prior.sums[i])
                 if self.record:
@@ -197,7 +201,7 @@ class Update:
                 p[-n:].add_(x)
                 delta=p[-n:]-w
             if self.stage:
-                self.debt[i].add_(delta@self.v[i])
+                self.accumulate(self.debt[i],delta@self.v[i])
         if scale is not None:
             assert n0==len(scale)
         for p in self.vectors:

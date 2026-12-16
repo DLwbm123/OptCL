@@ -1,0 +1,35 @@
+{
+  "bench": 3,
+  "optimizer": 1,
+  "limit": 0.0001,
+  "accumulate64_seeds": [
+    2,
+    3
+  ],
+  "failed_attempts": [
+    {
+      "row": 71,
+      "seed": 3,
+      "stage": 6,
+      "boundary_bits": 32,
+      "accumulation_bits": 32,
+      "observed": 0.00011444091796875
+    },
+    {
+      "row": 71,
+      "seed": 3,
+      "stage": 9,
+      "boundary_bits": 64,
+      "accumulation_bits": 32,
+      "observed": 0.00010614820016030535
+    },
+    {
+      "row": 69,
+      "seed": 2,
+      "stage": 5,
+      "boundary_bits": 64,
+      "accumulation_bits": 32,
+      "observed": 0.00010193428762761414
+    }
+  ]
+}

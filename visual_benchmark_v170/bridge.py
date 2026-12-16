@@ -1,4 +1,5 @@
 """Expose the frozen matrix rule to the three original training loops."""
+import json
 import os
 import sys
 import random
@@ -105,8 +106,9 @@ class Matrix:
         self.seed=state.job[3]
         cls=Update
         if state.job[0]==3:
-            from audit_state import Boundary
-            cls=Boundary
+            from audit_state import Boundary,Accurate
+            repairs=json.loads(Path(__file__).with_name("recovery.json").read_text())
+            cls=Accurate if self.seed in repairs["accumulate64_seeds"] else Boundary
         self.update=cls(self.net,layout,book,stage,self.seed+cfg["sketch_stride"]*max(0,stage-1),
                         state.rule,stage+1<task.n_chunks)
         self.best=float("inf")

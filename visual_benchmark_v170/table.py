@@ -10,7 +10,7 @@ read=lambda name:list(csv.DictReader((out/(name+".csv")).open()))
 def render():
     rows=read("summary")
     groups=list(zip(rows[::2],rows[1::2],strict=True))
-    height=271+len(groups)*112
+    height=303+len(groups)*112
     ink="#182a3f"
     gray="#47617b"
     green="#00634e"
@@ -45,6 +45,8 @@ def render():
         dataset=first["bench"].split(" ")[0]
         mode="Domain-IL" if dataset=="PACS" else "Task-IL" if first["bench"].endswith("Task-IL") else "Class-IL"
         arch="AlexNet-5" if mode=="Task-IL" else "ResNet-18"
+        if first["bench"]=="CIFAR-100 Class-IL":
+            arch+="  ·  reconstruction *"
         txt(52,top+48,dataset+"  ·  "+mode,19,ink,True)
         txt(52,top+75,arch,16,gray)
         txt(336,top+62,first["method"],18)
@@ -63,6 +65,7 @@ def render():
     line(y,ink,2)
     txt(36,y+35,"AP averages task accuracies at the end. Old excludes the final task. Task-IL uses the known task ID and endpoint forgetting.",18,gray)
     txt(36,y+67,"AF definitions differ across datasets. State counts optimizer tensors passed between tasks. Shared-GPU times include in-loop evaluation.",18,gray)
+    txt(36,y+99,"* CIFAR-100 Class-IL is supplementary. The authors did not release a dedicated launcher. See the numerical audit for retries.",18,gray)
     put("</g></svg>")
     (out/"comparison.svg").write_text("\n".join(svg)+"\n")
 

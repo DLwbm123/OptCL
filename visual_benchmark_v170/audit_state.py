@@ -1,6 +1,4 @@
-"""An independent double-precision evaluation of the same boundary invariant.
-Nothing below writes to model parameters or optimizer history.
-"""
+"""Read-only invariant audit, plus a separate accumulator for failed runs."""
 import math
 import sys
 import torch
@@ -47,6 +45,8 @@ class Boundary(Update):
                                components=[label+values for label,values in zip(labels,table,strict=True)])
             peak=max(self.residual["components"],key=lambda z:max(z[2],z[3]))
             print("residual",self.stage+1,*peak,file=sys.__stdout__,flush=True)
+            checked=max(self.residual["components"],key=lambda z:z[3])
+            print("checked",self.stage+1,*checked,file=sys.__stdout__,flush=True)
         return exact
 
     def verify(self,n):
@@ -54,4 +54,28 @@ class Boundary(Update):
         if self.stage:
             assert self.residual["checked"]==report["signature"]
             report["boundary_precision"]=self.residual
+        return report
+
+
+class Accurate(Boundary):
+    """Keep the running sum in FP64 and expose FP32 views of its rounded values."""
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.totals={}
+        if self.stage:
+            values=self.debt+[t[2] for t in self.history]+[t[1] for t in self.coords]
+            assert len(values)==3*len(self.groups)
+            assert all(x.dtype==torch.float32 and not x.requires_grad for x in values)
+            self.totals={id(x):x.double() for x in values}
+            assert len(self.totals)==len(values)
+
+    def accumulate(self,state,increment):
+        total=self.totals[id(state)]
+        total.add_(increment)
+        state.copy_(total)
+
+    def verify(self,n):
+        report=super().verify(n)
+        report["accumulation_bits"]=64
+        report["temporary_bytes"]=sum(z.numel()*z.element_size() for z in self.totals.values())
         return report

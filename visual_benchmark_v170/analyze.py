@@ -10,6 +10,9 @@ out=here/"results"
 read=lambda p:json.loads(p.read_text())
 plan=read(here/"plan.json")
 extension=read(here/"supplement.json")
+repair=read(here/"recovery.json")
+assert repair["limit"]==1e-4 and (repair["bench"],repair["optimizer"])==(3,1)
+assert {z["seed"] for z in repair["failed_attempts"] if z["boundary_bits"]==64}==set(repair["accumulate64_seeds"])
 assert extension["start_id"]==len(plan["jobs"]) and extension["frozen"]
 for field in ("jobs","devices"):
     plan[field]=plan[field]+extension[field]
@@ -29,7 +32,31 @@ def save(name,rows):
             w.writerow({k:round(v,6) if isinstance(v,float) else v for k,v in z.items()})
 
 
-def inspect(i,candidate,cells):
+def boundary(row,stage,checks):
+    precision=checks.get("boundary_precision")
+    signature=checks["signature"]
+    bits=checks.get("accumulation_bits",32)
+    extra=checks.get("temporary_bytes",0)
+    seed=plan["jobs"][row][3]
+    assert bits==(64 if seed in repair["accumulate64_seeds"] else 32)
+    assert (extra>0)==(bits==64)
+    tag=dict(row=row,stage=stage,accumulation_bits=bits,temporary_bytes=extra)
+    if precision is None:
+        assert row==67
+        return dict(**tag,fp32_micro=1e6*signature,fp64_micro="",peak_group="",coordinate="")
+    items=precision["components"]
+    groups=max(t[0] for t in items)+1
+    assert [(z[0],z[1]) for z in items]==[(i,k) for i in range(groups) for k in ("history","right","left")]
+    assert all(len(t)==6 and all(math.isfinite(x) and x>=0 for x in t[2:]) for t in items)
+    assert all(abs(x-y)<=d+1e-12 for _,_,x,y,_,d in items)
+    peak=max(items,key=lambda t:t[2])
+    assert peak[2]==precision["raw"]
+    assert max(z[3] for z in items)==precision["checked"]==signature<1e-4
+    return dict(**tag,fp32_micro=1e6*peak[2],fp64_micro=1e6*signature,
+                peak_group=peak[0],coordinate=peak[1])
+
+
+def inspect(i,candidate,cells,precision):
     job=plan["jobs"][i]
     b,r,o,s,a=job
     record=read(out/f"run-{i}.json")
@@ -50,6 +77,8 @@ def inspect(i,candidate,cells):
             c=v["checks"]
             assert c["steps"]==v["steps"] and max(c["errors"]+[c["signature"]])<1e-4
             assert c["added"]==int(b==2)
+            if b==3 and j:
+                precision.append(boundary(i,j+1,c))
             if b==2:
                 assert v["selected_step"]==v["selected_epoch"]*75
         arr=v["masked"] if b==2 else v["all"]
@@ -80,13 +109,14 @@ def analyze(complete=False):
     choice=read(here/"selection.json")
     assert choice["frozen"] and len(plan["jobs"])==len(set(map(tuple,plan["jobs"])))==76
     runs,cells,paired,table,delta=[],[],[],[],[]
+    precision=[]
     for i in range(0,len(plan["jobs"]),2):
         assert plan["jobs"][i][:-1]==plan["jobs"][i+1][:-1] and [plan["jobs"][k][-1] for k in (i,i+1)]==[0,1]
         if not all((out/f"run-{k}.json").exists() for k in (i,i+1)):
             assert not complete,i
             continue
-        first,u=inspect(i,choice["rule"],cells)
-        second,v=inspect(i+1,choice["rule"],cells)
+        first,u=inspect(i,choice["rule"],cells,precision)
+        second,v=inspect(i+1,choice["rule"],cells,precision)
         assert u==v and first["device"]==second["device"]
         runs.extend([first,second])
         tag={k:first[k] for k in ("bench","method","pair","order","seed")}
@@ -116,6 +146,17 @@ def analyze(complete=False):
     if complete:
         assert len(runs)==76 and len(delta)==7
         assert len(cells)==48*10+10*15+18*55
+        assert len(precision)==45
+    save("boundary",precision)
+    subsets=[]
+    supplement=[r for r in paired if r["bench"]==bench[3]]
+    for name,group in [("all",supplement),
+                       ("original_accumulation",[r for r in supplement if r["seed"] not in repair["accumulate64_seeds"]]),
+                       ("repaired",[r for r in supplement if r["seed"] in repair["accumulate64_seeds"]])]:
+        if group:
+            subsets.append(dict(subset=name,n=len(group),seeds=" ".join(str(v["seed"]) for v in group),
+                                **{k:mean(v[k] for v in group) for k in ("ap","af","old","last","learn","end_af")}))
+    save("numerical-subsets",subsets)
     for name,rows in [("streams",runs),("tasks",cells),("paired",paired),("summary",table),("contrasts",delta)]:
         save(name,rows)
 

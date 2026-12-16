@@ -80,7 +80,7 @@ def render(panels):
         y=top+87*i
         if not i%2:
             svg.append(f'<rect x="28" y="{y}" width="1424" height="87" fill="#f3f7fa"/>')
-        txt(40,y+36,label["bench"],19,ink,True)
+        txt(40,y+36,label["bench"]+(" *" if label["bench"]=="CIFAR-100 Class-IL" else ""),19,ink,True)
         count=str(len(group))+(" pair" if len(group)==1 else " pairs")
         txt(40,y+63,("No replay" if label["method"]=="plain" else label["method"])+"   ·   "+count,16,muted)
     for j,(k,title) in enumerate(metrics):
@@ -106,7 +106,7 @@ def render(panels):
             txt(center+218,y+7,f"{avg:+.2f}",19,color(avg),True,"end")
     line(28,top,1452,top,ink,1.6)
     line(28,yend,1452,yend,ink,1.6)
-    txt(36,yend+40,"Positive values favor v169. Dot heights separate observations. PACS pairs share domain orders or seeds.",18,muted)
+    txt(36,yend+40,"Positive values favor v169. PACS pairs share orders or seeds.  * Supplementary reconstruction of CIFAR-100 Class-IL.",18,muted)
     svg.append("</g></svg>")
     (out/"paired.svg").write_text("\n".join(svg)+"\n")
 
