@@ -2,6 +2,8 @@
 
 本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 
+**v189–v192 机制、更新预算与迁移**　[预算图](matrix_update_budget_v191/results/budget.svg) · [限制更新数](matrix_update_budget_v191/report_zh.md) · [方向与谱度量](matrix_direction_control_v189/report_zh.md)。百类任务增量的训练集留出上，每个任务更新数不超过 FOGO 时，AP 仍高 3.44 点。匹配步幅后方向修正贡献 2.35 点，四次谱项的独立增益未达到要求。直接把任务内位移约束移到两项共享头训练均失利，详见[十类](ten_path_transfer_v192/report_zh.md)和[百类](matrix_switch_probe_v190/report_zh.md)。
+
 **v188 两项 CIFAR 正式测试**　[配对总表](hundred_task_test_v188/cifar_zh.md) · [保持和首学分解图](hundred_task_test_v188/results/cifar.svg) · [百类逐种子结果](hundred_task_test_v188/report_zh.md) · [矩阵更新推导](matrix_signed_response_v185/method_zh.md)。相对同机 FOGO，CIFAR-100 无回放任务增量 AP 从 71.09% 提至 73.87%，四对均提高，AF 从 4.42 降至 1.00 点。评估给任务编号，首学低 0.72 点，相同早停规则下多更新 39.2%。十类共享头和百类任务增量分别采用各自的开发配置，百类共享头重建独立报告。
 
 **v180 CIFAR-10 正式测试**　[结果与边界](cifar_transfer_v180/report_zh.md) · [配对图](cifar_transfer_v180/results/comparison.svg) · [逐种子差值](cifar_transfer_v180/results/paired.csv)。统一步幅的四次谱更新配合 DER++，AP 为 39.31%，同协议 FOGO 为 36.22%。五对的 AP 均提高，AF 平均降低 6.04 点。新组首学低 3.55 点，未满足该项预设。此候选没有跨任务优化器记忆，不能据此证明历史机制或谱处理的独立收益。
