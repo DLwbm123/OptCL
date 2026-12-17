@@ -36,12 +36,27 @@ v168 在离开一个任务之前用本任务数据估计方向，并在持续存
 
 [恢复总预测下降量](matrix_work_conservation_v215/report_zh.md)的预设平均历史候选未通过。保留累积历史的探索组在这批开发流上获得 47.76% / 28.27% 的 AP。ResNet-18 前五组仅 38.20%，比同流早期版低 10.72 点，DeiT-Tiny 第一组仅 0.20%。该组没有配对 FOGO，不能拿上一表的 FOGO 计算优势。
 
+## 新配对的无回放十任务类增量
+
+[同两条开发流的完整对照](matrix_direction_attribution_v217/report_zh.md)采用预训练、当前组交叉熵及全部已见类预测。与上面的四条历史流分开统计。恢复一阶总下降量的有符号历史更新在两种架构的两次配对都高于 FOGO。只按每个矩阵匹配步长时，DeiT-Tiny 的平均 AP 只低 0.04 点。内部方向判据在两种架构均未全部通过。
+
+| 模型 | 本项目 AP | FOGO AP | 等步长对照 AP | 本项目 AF / FOGO AF | 本项目前五组终点 |
+|---|---:|---:|---:|---:|---:|
+| ResNet-18 | 47.86 | 25.55 | 42.94 | 28.27 / 46.37 | 37.20 |
+| DeiT-Tiny | 23.98 | 14.40 | 23.94 | 68.70 / 74.97 | 4.36 |
+
+[按矩阵拟合一阶下降量](matrix_work_dispersion_v218/report_zh.md)使 ResNet-18 的前五组回到 45.80%，末组却低 26.70 点。两架构都没有通过改进判据。
+
+![两种网络七种更新的逐组结果](matrix_work_dispersion_v218/results/matched.svg)
+
 ## 外部持续学习方法上的组合
+
+[论文和本机正式结果的差距](class_replay_pair_v220/gap_zh.md)在十类、百类分别为 10.13、11.64 个 AP 点。即使末组满分，仍分别有至少 9.73、8.38 点必须由旧组终点改善来补足。十类论文和脚本的回放参数存在差异，百类没有表 6 的专用命令。[十类复核](class_replay_pair_v220/protocol_zh.md)和[百类推定配置](class_transfer_pair_v221/protocol_zh.md)只在训练文件留出上进行，原正式结果保留。
 
 [CIFAR-100 共享百类头加 DER++](matrix_cross_response_v213/report_zh.md)采用从头训练的 ResNet-18，训练和预测面向全部百类。两条开发流的 FOGO AP 为 9.81%，v209 为 9.67%，从总梯度估计共同漂移的被动约束为 9.37%，主动纠偏为 8.15%。主动版 AF 比 FOGO 低 4.09 点，首学却低 6.81 点，旧九组终点也低 1.01 点。两项都停止。曾得到 14.54% 的[回放来源诊断](matrix_reliability_v201/report_zh.md)直接读取过回放前向，不列入独立优化器成绩。
 
 [普通 PyTorch 接入检查](matrix_signed_metric_v209/integration_zh.md)覆盖卷积、MLP、视觉和文本 Transformer 及低秩分支。这些检查能证明更新和状态恢复可执行，真实持续学习表现仍需按任务单独验证。
 
-## 未计分的训练
+## 无回放任务增量的数值复核
 
-[AlexNet 完整位移试验](matrix_trace_sketch_v216/report_zh.md)四条训练均结束，但两条完整位移记录的实际浮点写回超过了预设能量上限，按原标准暂停计分。单方向对照没有发生超限。[数值修复方案](matrix_trace_writeback_v219/protocol_zh.md)只补验受影响的两条，保留原判据。
+[原始完整位移训练](matrix_trace_sketch_v216/report_zh.md)的两次写回超限未用于计分。[修复后](matrix_trace_writeback_v219/report_zh.md)完整位移 AP 为 70.30%，配对 FOGO 为 69.24%，单方向为 68.09%。完整位移相对 FOGO 有两次正增益，均值 1.06 点，未达到预设的 2 点，未进入正式测试。

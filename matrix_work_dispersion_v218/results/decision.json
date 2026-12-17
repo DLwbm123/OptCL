@@ -1,0 +1,71 @@
+{
+  "cnn": {
+    "fit_minus_restore": {
+      "checks": {
+        "old": false,
+        "learn": false,
+        "last": false,
+        "early": true,
+        "af": true,
+        "ap": false
+      },
+      "passed": false
+    },
+    "fit_minus_age_fit": {
+      "checks": {
+        "old": true,
+        "learn": true,
+        "last": true,
+        "ap": true,
+        "wins": true
+      },
+      "passed": true
+    },
+    "fit_minus_reference": {
+      "checks": {
+        "old": true,
+        "learn": false,
+        "last": false,
+        "ap": true,
+        "wins": true,
+        "af": true
+      },
+      "passed": false
+    }
+  },
+  "transformer": {
+    "fit_minus_restore": {
+      "checks": {
+        "old": false,
+        "learn": true,
+        "last": true,
+        "early": false,
+        "af": false,
+        "ap": true
+      },
+      "passed": false
+    },
+    "fit_minus_age_fit": {
+      "checks": {
+        "old": true,
+        "learn": true,
+        "last": true,
+        "ap": false,
+        "wins": false
+      },
+      "passed": false
+    },
+    "fit_minus_reference": {
+      "checks": {
+        "old": true,
+        "learn": true,
+        "last": true,
+        "ap": true,
+        "wins": true,
+        "af": true
+      },
+      "passed": true
+    }
+  },
+  "passed": false
+}
