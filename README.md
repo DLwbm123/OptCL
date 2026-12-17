@@ -4,6 +4,10 @@
 
 **优化器与回放的边界**　DER++ 用于比较相同持续学习方法搭配不同优化器的表现。优化器不应读取回放图片、历史标签或分数、回放特征或单独的回放梯度。外部训练器照常形成总损失及梯度。无回放训练与组合实验分开报告。
 
+**独立矩阵优化器的证据**　[v203 的更新方程及普通 PyTorch 接口](matrix_gradient_profile_v203/protocol_zh.md) · [无回放历史结果和五类模型的接入检查](matrix_gradient_profile_v203/scope_zh.md) · [双架构逐任务图](matrix_standalone_v204/results/trajectory.svg)。[v204 的无回放开发实验](matrix_standalone_v204/report_zh.md)复用同一个 v203 drift 更新，ResNet-18 和 DeiT-Tiny 的首学都高于 FOGO，但 AF 分别多 21.01 和 5.07 点，均未通过。最终 AP 分别为 17.08% 对 26.96%、15.58% 对 14.57%。[坐标反号反例](matrix_coordinate_check_v207/report_zh.md)说明列强度不能完整表示带符号的历史方向。
+
+**外部组合**　[相同 DER++ 下的 v203 配对](matrix_gradient_profile_v203/report_zh.md)在百类共享头开发分区上 AP 为 9.87% 对 9.81%，两个种子各胜一次，旧组低 0.24 点。两条规则均未入选。与下方依赖额外回放信息的方向诊断分开解释。
+
 **v197–v202 机制诊断**　[v201 的 14.54%](matrix_reliability_v201/report_zh.md)直接借助了回放前向输入，仅保留为诊断，取消该版本的正式确认。此前[方向对齐](matrix_source_shift_v197/report_zh.md)、[主动进展](matrix_progress_via_shift_v198/report_zh.md)、[响应约束](matrix_conditional_progress_v199/report_zh.md)和[分配时机](matrix_work_timing_v200/report_zh.md)中的在线源间方向也有这一依赖。[十二小时总结与更正](matrix_reliability_v201/cifar_12h_zh.md) · [矩阵公式](matrix_reliability_v201/method_zh.md) · [计数核对](matrix_batch_audit_v202/report_zh.md)
 
 **v193–v196 百类共享头开发诊断**　统一步幅在两个种子的回放旧图上均为 100%，留出旧图平均只有 2.12%，其中 96.20% 被判成最新十类。[切换过程图](matrix_transfer_gap_v196/results/transition.svg) · [回放与留出梯度](matrix_transfer_gap_v196/report_zh.md)。[一维参数联动](matrix_shared_scale_v193/report_zh.md)、[相对响应约束](matrix_relative_response_v194/report_zh.md)和[共同梯度约束](matrix_population_work_v195/report_zh.md)均未满足进一步确认条件。
