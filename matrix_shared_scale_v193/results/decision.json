@@ -1,0 +1,61 @@
+{
+  "tests": {
+    "linked": {
+      "benchmark": "CIFAR-100 Class-IL",
+      "kind": "development",
+      "passed": false,
+      "criteria": {
+        "mean_ap": false,
+        "wins": false,
+        "old": false,
+        "af": true,
+        "learn": false,
+        "last": false
+      },
+      "ap_higher": false,
+      "ap_wins": 0,
+      "pairs": 2,
+      "candidate_steps": 36000,
+      "benefit": false
+    },
+    "soft": {
+      "benchmark": "CIFAR-100 Class-IL",
+      "kind": "development",
+      "passed": false,
+      "criteria": {
+        "mean_ap": false,
+        "wins": false,
+        "old": true,
+        "af": true,
+        "learn": false,
+        "last": false
+      },
+      "ap_higher": true,
+      "ap_wins": 1,
+      "pairs": 2,
+      "candidate_steps": 36000,
+      "benefit": false
+    }
+  },
+  "means": {
+    "linked": {
+      "ap": -0.16000000000000014,
+      "old": 0.0888888888888889,
+      "learn": -0.1999999999999993,
+      "last": -2.400000000000002
+    },
+    "soft": {
+      "ap": 0.39999999999999947,
+      "old": 0.22222222222222243,
+      "learn": 0.22999999999999687,
+      "last": 1.9999999999999964
+    }
+  },
+  "interaction": {
+    "ap": -0.5599999999999996,
+    "old": -0.13333333333333353,
+    "learn": -0.42999999999999616,
+    "last": -4.399999999999999
+  },
+  "selection": null
+}
