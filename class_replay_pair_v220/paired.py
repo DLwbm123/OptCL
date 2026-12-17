@@ -11,7 +11,7 @@ def load(p):
 
 def write(folder, name, rows):
     with (folder/(name+".csv")).open("w", newline="") as f:
-        d = csv.DictWriter(f,fieldnames=list(rows[0]))
+        d = csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
         d.writeheader()
         d.writerows(rows)
 
