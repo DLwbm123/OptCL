@@ -4,6 +4,8 @@
 
 **优化器与回放的边界**　DER++ 用于比较相同持续学习方法搭配不同优化器的表现。优化器不应读取回放图片、历史标签或分数、回放特征或单独的回放梯度。外部训练器照常形成总损失及梯度。无回放训练与组合实验分开报告。
 
+**PACS 上游无回放复测**　[六对结果与训练划分检查](matrix_domain_test_v214/report_zh.md)。同一 v209 在 96 像素开发流程的优势没有延续到 224 像素的上游流程。ResNet-18 终点 AP 为 82.16%，FOGO 为 87.68%，早期 v169 为 90.14%。输入、批量、步数、域序、分区和归一化统计均有差别。
+
 **六种视觉设置**　[同一 v209 与配对 FOGO 的对照](matrix_dual_hundred_v211/report_zh.md) · [准确率差距何时出现](matrix_dual_hundred_v211/timing_zh.md) · [控制步幅和新增参数分配的十六条干预](matrix_work_split_v212/report_zh.md)。十任务无回放开发流中，恢复随梯度变化的矩阵步幅，再增加新矩阵的更新量，ResNet-18 和 DeiT-Tiny 的 AP 相对 v209 分别回升 12.02 和 10.64 点。新类首学和末组仍未达到早期 v168 的容许范围。
 
 **双侧更新 v209**　[无回放跨架构复核与等步长对照](matrix_dual_transfer_v210/report_zh.md) · [十任务的预测去向图](matrix_dual_transfer_v210/results/groups.svg)。固定七类的 PACS 开发复核，两种架构均通过相对 FOGO 和等步长的判据，终点 AP 分别高 4.85 和 9.87 点。CIFAR-100 逐步增加新类时两者均未通过。ResNet-18 过度偏向早期组，DeiT-Tiny 过度偏向最新组。
