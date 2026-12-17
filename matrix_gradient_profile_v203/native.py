@@ -88,7 +88,8 @@ class Rule:
         self.current.add_(e)
         length=lr/base*rms*w[0].numel()**.5
         if self.prior is None:
-            x=tr(g) if w.size(-2)>w.size(-1) else g
+            # Match the short-side stack layout used by the common first task.
+            x=tr(g).contiguous() if w.size(-2)>w.size(-1) else g
             d=-lr*(self.metric(x)@x)
             d=d*(length/inner(d,d).sqrt().clamp_min(1.e-20))
             return w+(tr(d) if w.size(-2)>w.size(-1) else d),None

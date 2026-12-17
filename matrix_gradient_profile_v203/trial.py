@@ -13,6 +13,18 @@ from channel_path import Study
 from development import setup
 
 
+class PairedStudy(Study):
+    def log(self,record,**kw):
+        first=not self.stages
+        super().log(record,**kw)
+        if first and self.stages:
+            # This read-only condition can only reject an unmatched run.
+            # Nothing here is passed to the optimizer or used to choose a setting.
+            expected={83101:[.622],83102:[.684]}
+            assert self.stages[0]["all"]==expected[self.job[3]], "first task trajectory mismatch"
+            loop.progress("matched",1)
+
+
 def run():
     plan=json.loads((here/"plan.json").read_text())
     i=int(os.environ["ROW"])
@@ -20,7 +32,7 @@ def run():
     assert plan["source"]==json.loads((original/"plan.json").read_text())["source"]
     assert plan["frozen"] and job[0]==3 and plan["target"]==.0002 and rule in ("origin","drift")
     assert int(os.environ["DEVICE"])==plan["devices"][i]==4
-    dst=here/"results"/f"run-{i}.json"
+    dst=here/"results"/"aligned"/f"run-{i}.json"
     assert not dst.exists()
     loop.progress("start",i)
     with open(os.devnull,"w") as silent,contextlib.redirect_stdout(silent):
@@ -28,7 +40,7 @@ def run():
         assert not torch.backends.cuda.matmul.allow_tf32
         loop.Matrix=Matrix
         setup(loop,plan,original)
-        study=Study(job,rule)
+        study=PairedStudy(job,rule)
         study.plan=plan
         result=study.run()
     temp=dst.with_suffix(".part")

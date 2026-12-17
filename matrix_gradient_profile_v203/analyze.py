@@ -32,7 +32,7 @@ def analyze():
     cfg=read(reference/"plan.json")
     assert plan["rules"]==["origin","drift"]*2 and plan["epochs"]==50
     assert all(plan[k]==cfg[k] for k in ("partition","heldout","source","rate","target","ap_gain","tolerance"))
-    data=[read(out/f"run-{i}.json") for i in range(4)]
+    data=[read(out/"aligned"/f"run-{i}.json") for i in range(4)]
     comparisons,choices,decisions,switch,parts=[],[],{},[],[]
     for d,method in enumerate(("origin","drift")):
         pairs=[]

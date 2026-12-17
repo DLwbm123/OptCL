@@ -37,7 +37,7 @@ def run(r):
     entry="run"
     with Path(entry+str(r)+".lock").open("a+") as key:
         fcntl.flock(key,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        dest=Path(f"results/{entry}-{r}.json")
+        dest=Path(f"results/aligned/{entry}-{r}.json")
         if dest.exists():
             record=json.loads(dest.read_text())
             assert record["job"]==limits["jobs"][r] and record["rule"]==limits["rules"][r]
