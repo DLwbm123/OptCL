@@ -1,0 +1,174 @@
+{
+  "frozen": true,
+  "start": 1797504887,
+  "stop_bytes": 500000000,
+  "free": 50000000000,
+  "preexisting_bytes": 0,
+  "estimated_new_bytes": 60000000,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "rate": 0.1,
+  "target": 0.0002,
+  "seconds": 57600,
+  "jobs": [
+    [
+      218,
+      0,
+      0,
+      6561,
+      495101
+    ],
+    [
+      218,
+      1,
+      0,
+      6561,
+      495101
+    ],
+    [
+      218,
+      0,
+      1,
+      6562,
+      495102
+    ],
+    [
+      218,
+      1,
+      1,
+      6562,
+      495102
+    ],
+    [
+      218,
+      0,
+      0,
+      6561,
+      495101
+    ],
+    [
+      218,
+      1,
+      0,
+      6561,
+      495101
+    ],
+    [
+      218,
+      0,
+      1,
+      6562,
+      495102
+    ],
+    [
+      218,
+      1,
+      1,
+      6562,
+      495102
+    ]
+  ],
+  "devices": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "queue": [
+    [
+      420,
+      4,
+      [
+        0,
+        3,
+        4,
+        7
+      ]
+    ],
+    [
+      421,
+      4,
+      [
+        1,
+        2,
+        5,
+        6
+      ]
+    ]
+  ],
+  "rules": [
+    "fit",
+    "fit",
+    "fit",
+    "fit",
+    "age_fit",
+    "age_fit",
+    "age_fit",
+    "age_fit"
+  ],
+  "epochs": 15,
+  "split_by_phase": {
+    "218": "development"
+  },
+  "models": [
+    "cnn",
+    "transformer"
+  ],
+  "optimizer_inputs": [
+    "parameters",
+    "total_gradient",
+    "rate",
+    "batches_per_round",
+    "task_boundary",
+    "own_state"
+  ],
+  "history": "parameter identity",
+  "replay_owner": null,
+  "selection_scope": "one locked dev proposal against frozen matched controls",
+  "tolerance": 2.5,
+  "pretrained": true,
+  "work_tol": 0.0001,
+  "max_gain": 50,
+  "pairs": [
+    [
+      6561,
+      495101
+    ],
+    [
+      6562,
+      495102
+    ]
+  ],
+  "match_tol": 0.001,
+  "reference_rates": [
+    5e-05,
+    5e-05,
+    5e-06
+  ],
+  "comparators": {
+    "restore": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "age": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": [
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "min_control": 1.0,
+  "min_external": 2.0,
+  "skip_formal": true
+}
