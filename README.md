@@ -4,6 +4,8 @@
 
 **优化器与回放的边界**　DER++ 用于比较相同持续学习方法搭配不同优化器的表现。优化器不应读取回放图片、历史标签或分数、回放特征或单独的回放梯度。外部训练器照常形成总损失及梯度。无回放训练与组合实验分开报告。
 
+**双侧更新 v209**　[无回放跨架构复核与等步长对照](matrix_dual_transfer_v210/report_zh.md) · [十任务的预测去向图](matrix_dual_transfer_v210/results/groups.svg)。固定七类的 PACS 开发复核，两种架构均通过相对 FOGO 和等步长的判据，终点 AP 分别高 4.85 和 9.87 点。CIFAR-100 逐步增加新类时两者均未通过。ResNet-18 过度偏向早期组，DeiT-Tiny 过度偏向最新组。
+
 [为什么早期版本能超过 FOGO，纯梯度版却退步](matrix_domain_transfer_v208/versions_zh.md) · [相同训练流的 70 条历史记录](matrix_domain_transfer_v208/results/version-runs.csv)
 
 **同版跨任务核对**　[同一更新在不同任务上的对照表](matrix_domain_transfer_v208/report_zh.md) · [全部设置的差值](matrix_domain_transfer_v208/results/overview.csv)。v203 drift 在三种架构、五个无回放视觉设置中都能完成训练，五个设置的平均遗忘均高于对应的 FOGO。[AlexNet 给定任务编号时](matrix_task_transfer_v206/report_zh.md)，最早一组终点准确率为 20.40% 对 66.40%。PACS 的固定七分类头也未显示稳定优势。新一版 [v209 的双侧度量](matrix_signed_metric_v209/method_zh.md)已通过[换坐标](matrix_signed_metric_v209/report_zh.md)和[小模型接口](matrix_signed_metric_v209/integration_zh.md)检查，准确率单独评定。
