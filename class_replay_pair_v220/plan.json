@@ -1,0 +1,92 @@
+{
+  "frozen": true,
+  "start": 1797511951,
+  "seconds": 57600,
+  "stop_bytes": 500000000,
+  "free": 50000000000,
+  "preexisting_bytes": 0,
+  "estimated_new_bytes": 60000000,
+  "partition": 171019,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "train": 4500,
+  "heldout": 500,
+  "epochs": 20,
+  "jobs": [
+    [
+      1,
+      3,
+      0,
+      73621,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      73621,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      73622,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      73622,
+      1
+    ]
+  ],
+  "rate": 0.1,
+  "target": 0.0002,
+  "devices": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "queue": [
+    [
+      440,
+      4,
+      [
+        0,
+        3
+      ]
+    ],
+    [
+      441,
+      4,
+      [
+        2,
+        1
+      ]
+    ]
+  ],
+  "rules": [
+    "reference",
+    "rms",
+    "reference",
+    "rms"
+  ],
+  "tolerance": 2.5,
+  "ap_gain": 2,
+  "offset": 500,
+  "baseline": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "derpp": {
+    "buffer_size": 200,
+    "replay_batch_size": 32,
+    "alpha": 0.1,
+    "beta": 0.5,
+    "temperature": 2.0
+  }
+}

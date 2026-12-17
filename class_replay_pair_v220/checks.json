@@ -1,0 +1,51 @@
+{
+  "split": {
+    "train": [
+      9000,
+      9000,
+      9000,
+      9000,
+      9000
+    ],
+    "tests": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "sequence": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ]
+    ]
+  },
+  "replay": {
+    "buffer_size": 200,
+    "replay_batch_size": 32,
+    "alpha": 0.1,
+    "beta": 0.5,
+    "temperature": 2
+  },
+  "synthetic_loss": 1.2376824617385864,
+  "expected": 1.2376824617385864,
+  "separate_boundary_draw": true,
+  "batches": 71
+}
