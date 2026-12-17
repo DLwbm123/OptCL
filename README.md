@@ -4,6 +4,8 @@
 
 **优化器与回放的边界**　DER++ 用于比较相同持续学习方法搭配不同优化器的表现。优化器不应读取回放图片、历史标签或分数、回放特征或单独的回放梯度。外部训练器照常形成总损失及梯度。无回放训练与组合实验分开报告。
 
+**同版跨任务核对**　[同一更新在不同任务上的对照表](matrix_domain_transfer_v208/report_zh.md) · [全部设置的差值](matrix_domain_transfer_v208/results/overview.csv)。v203 drift 在三种架构、五个无回放视觉设置中都能完成训练，五个设置的平均遗忘均高于对应的 FOGO。[AlexNet 给定任务编号时](matrix_task_transfer_v206/report_zh.md)，最早一组终点准确率为 20.40% 对 66.40%。PACS 的固定七分类头也未显示稳定优势。新一版 [v209 的双侧度量](matrix_signed_metric_v209/method_zh.md)已通过[换坐标](matrix_signed_metric_v209/report_zh.md)和[小模型接口](matrix_signed_metric_v209/integration_zh.md)检查，准确率单独评定。
+
 **独立矩阵优化器的证据**　[v203 的更新方程及普通 PyTorch 接口](matrix_gradient_profile_v203/protocol_zh.md) · [无回放历史结果和五类模型的接入检查](matrix_gradient_profile_v203/scope_zh.md) · [双架构逐任务图](matrix_standalone_v204/results/trajectory.svg)。[v204 的无回放开发实验](matrix_standalone_v204/report_zh.md)复用同一个 v203 drift 更新，ResNet-18 和 DeiT-Tiny 的首学都高于 FOGO，但 AF 分别多 21.01 和 5.07 点，均未通过。最终 AP 分别为 17.08% 对 26.96%、15.58% 对 14.57%。[坐标反号反例](matrix_coordinate_check_v207/report_zh.md)说明列强度不能完整表示带符号的历史方向。
 
 **外部组合**　[相同 DER++ 下的 v203 配对](matrix_gradient_profile_v203/report_zh.md)在百类共享头开发分区上 AP 为 9.87% 对 9.81%，两个种子各胜一次，旧组低 0.24 点。两条规则均未入选。与下方依赖额外回放信息的方向诊断分开解释。
