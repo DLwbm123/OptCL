@@ -29,6 +29,38 @@ def verify(s,rule):
             assert -1.e-5<=a["main"]<=1.00001 and a["after"]>=a["target"]-a["zero"]-1.e-4
 
 
+def check_probe(x,profile,counts):
+    for s in x["stages"]:
+        if s["stage"] not in (2,5,10):
+            assert "readout" not in s
+            continue
+        z=s["readout"]
+        assert all(abs(z[k])<=1.00001 for k in ("replay","risk","average_norm"))
+        lookup=lambda key,k:next(item for item in z["scores"][key] if item["split"]==k)
+        # The pinned evaluator batches each group separately. This read-only
+        # diagnostic batches the concatenation. Never modify either count.
+        for group,ref in (("old",s["all"][:-1]),("new",s["all"][-1:])):
+            probe=lookup("heldout",group)
+            n=probe["n"]
+            assert n==500*len(ref)
+            observed=round(n*probe["acc"])
+            primary=sum(round(v*500) for v in ref)
+            assert abs(observed-n*probe["acc"])<1.e-5
+            if x["rule"]=="equal" and x["job"][3]==83101 and s["stage"]==10 and group=="old":
+                test=read(here.parent/"matrix_batch_audit_v202"/"results"/"decision.json")
+                assert test["reproduced_stages"]==10
+                assert [round(v*500) for v in ref]==test["group_gpu"][:-1]
+                assert observed==sum(test["merged_cpu"][:-1]) and primary-observed==1
+            else:
+                assert observed==primary
+            counts.append(dict(rule=x["rule"],seed=x["job"][3],stage=s["stage"],group=group,
+                               total=n,upstream=primary,diagnostic=observed,gap=primary-observed))
+        profile.append(dict(seed=x["job"][3],rule=x["rule"],stage=s["stage"],risk=z["risk"],
+               replay=z["replay"],difference=z["risk"]-z["replay"],concentration=z["average_norm"],
+               buffer_old=100*lookup("buffer","old")["acc"],held_old=100*lookup("heldout","old")["acc"],
+               predicts_new=100*lookup("heldout","old")["predicted_new"]))
+
+
 def analyze():
     plan=read(here/"plan.json")
     reference=base.previous
@@ -37,7 +69,7 @@ def analyze():
     assert all(plan[k]==cfg[k] for k in ("partition","heldout","source","rate","target","ap_gain","tolerance"))
     data=[read(out/f"run-{i}.json") for i in range(4)]
     triggers,comparisons,choices,decisions,switch,parts=[],[],[],{},[],[]
-    passive=[]
+    passive,counts=[],[]
     for d,method in enumerate(("repeat","equal")):
         pairs=[]
         for i in (0,2):
@@ -47,7 +79,7 @@ def analyze():
             assert x["rule"]==method and x["job"]==u["job"]==plan["jobs"][i+d]
             assert x["stages"][0]["all"]==u["stages"][0]["all"]
             assert x["info"]==g["info"]==u["info"]
-            source.check_probe(x,triggers)
+            check_probe(x,triggers,counts)
             base.profile(x,switch,parts)
             now=score(x,plan,i+d,[],3,method,4,"development",lambda s:verify(s,method))
             old=score(u,cfg,i+5,[],3,"rms",4,"development")
@@ -68,6 +100,8 @@ def analyze():
         if decision["passed"] and decision["beats_uniform"] and ap>plan["min_ap"]+1.e-8:
             choices.append((ap,method=="repeat",method))
         decisions[method]=decision
+    assert len(counts)==24 and sum(abs(r["gap"]) for r in counts)==1
+    save(out,"counts",counts)
     assert len(triggers)==12 and len(switch)==12 and len(parts)==792
     for name,rows in [("source",triggers),("vs-passive",passive),("vs-uniform",comparisons),("switch",switch),("work",parts)]:
         save(out,name,rows)

@@ -2,6 +2,10 @@
 
 本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 
+**优化器与回放的边界**　DER++ 用于比较相同持续学习方法搭配不同优化器的表现。优化器不应读取回放图片、历史标签或分数、回放特征或单独的回放梯度。外部训练器照常形成总损失及梯度。无回放训练与组合实验分开报告。
+
+**v197–v202 机制诊断**　[v201 的 14.54%](matrix_reliability_v201/report_zh.md)直接借助了回放前向输入，仅保留为诊断，取消该版本的正式确认。此前[方向对齐](matrix_source_shift_v197/report_zh.md)、[主动进展](matrix_progress_via_shift_v198/report_zh.md)、[响应约束](matrix_conditional_progress_v199/report_zh.md)和[分配时机](matrix_work_timing_v200/report_zh.md)中的在线源间方向也有这一依赖。[十二小时总结与更正](matrix_reliability_v201/cifar_12h_zh.md) · [矩阵公式](matrix_reliability_v201/method_zh.md) · [计数核对](matrix_batch_audit_v202/report_zh.md)
+
 **v193–v196 百类共享头开发诊断**　统一步幅在两个种子的回放旧图上均为 100%，留出旧图平均只有 2.12%，其中 96.20% 被判成最新十类。[切换过程图](matrix_transfer_gap_v196/results/transition.svg) · [回放与留出梯度](matrix_transfer_gap_v196/report_zh.md)。[一维参数联动](matrix_shared_scale_v193/report_zh.md)、[相对响应约束](matrix_relative_response_v194/report_zh.md)和[共同梯度约束](matrix_population_work_v195/report_zh.md)均未满足进一步确认条件。
 
 **v189–v192 机制、更新预算与迁移**　[预算图](matrix_update_budget_v191/results/budget.svg) · [限制更新数](matrix_update_budget_v191/report_zh.md) · [方向与谱度量](matrix_direction_control_v189/report_zh.md)。百类任务增量的训练集留出上，每个任务更新数不超过 FOGO 时，AP 仍高 3.44 点。匹配步幅后方向修正贡献 2.35 点，四次谱项的独立增益未达到要求。直接把任务内位移约束移到两项共享头训练均失利，详见[十类](ten_path_transfer_v192/report_zh.md)和[百类](matrix_switch_probe_v190/report_zh.md)。
