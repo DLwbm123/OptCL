@@ -1,0 +1,43 @@
+{
+  "decisions": {
+    "quiet": {
+      "benchmark": "CIFAR-100 Class-IL",
+      "kind": "development",
+      "passed": false,
+      "criteria": {
+        "mean_ap": true,
+        "wins": true,
+        "old": true,
+        "af": true,
+        "learn": false,
+        "last": true
+      },
+      "ap_higher": true,
+      "ap_wins": 2,
+      "pairs": 2,
+      "candidate_steps": 36000,
+      "alignment": true,
+      "beats_uniform": true
+    },
+    "busy": {
+      "benchmark": "CIFAR-100 Class-IL",
+      "kind": "development",
+      "passed": false,
+      "criteria": {
+        "mean_ap": true,
+        "wins": true,
+        "old": true,
+        "af": true,
+        "learn": false,
+        "last": true
+      },
+      "ap_higher": true,
+      "ap_wins": 2,
+      "pairs": 2,
+      "candidate_steps": 36000,
+      "alignment": true,
+      "beats_uniform": true
+    }
+  },
+  "selection": null
+}
