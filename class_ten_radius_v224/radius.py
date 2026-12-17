@@ -4,7 +4,7 @@ import sys
 root = Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(root/"matrix_output_span_v222"))
 from evaluation import study,load,screen,write
-from driver import refs
+refs = {220:"class_replay_pair_v220",221:"class_transfer_pair_v221"}
 
 
 def check(stage,name,seed,rows):

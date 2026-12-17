@@ -1,0 +1,62 @@
+{
+  "comparisons": {
+    "half": {
+      "checks": {
+        "ap": true,
+        "wins": true,
+        "old": true,
+        "af": true,
+        "learn": true,
+        "last": true,
+        "native": false
+      },
+      "passed": false,
+      "higher_both_than_anchor": false,
+      "better_acquisition": true
+    },
+    "double": {
+      "checks": {
+        "ap": true,
+        "wins": true,
+        "old": true,
+        "af": true,
+        "learn": false,
+        "last": true,
+        "native": false
+      },
+      "passed": false,
+      "higher_both_than_anchor": false,
+      "better_acquisition": false
+    }
+  },
+  "passed": [],
+  "selection": null,
+  "usage": "amplitude diagnosis",
+  "first": [
+    {
+      "rule": "half",
+      "seed": 73621,
+      "first_equal": false
+    },
+    {
+      "rule": "double",
+      "seed": 73621,
+      "first_equal": false
+    },
+    {
+      "rule": "half",
+      "seed": 73622,
+      "first_equal": false
+    },
+    {
+      "rule": "double",
+      "seed": 73622,
+      "first_equal": false
+    }
+  ],
+  "development_only": true,
+  "paired_seeds": [
+    73621,
+    73622
+  ]
+}
