@@ -1,0 +1,112 @@
+{
+  "development_only": true,
+  "paired_seeds": [
+    73621,
+    73622
+  ],
+  "diagnostics": [
+    {
+      "seed": 73621,
+      "rule": "reference",
+      "first_delta": 0.0,
+      "recipe": {
+        "buffer_size": 200,
+        "replay_batch_size": 32,
+        "alpha": 0.1,
+        "beta": 0.5,
+        "temperature": 2.0
+      }
+    },
+    {
+      "seed": 73621,
+      "rule": "rms",
+      "first_delta": 0.0,
+      "recipe": {
+        "buffer_size": 200,
+        "replay_batch_size": 32,
+        "alpha": 0.1,
+        "beta": 0.5,
+        "temperature": 2.0
+      }
+    },
+    {
+      "seed": 73622,
+      "rule": "reference",
+      "first_delta": 0.0,
+      "recipe": {
+        "buffer_size": 200,
+        "replay_batch_size": 32,
+        "alpha": 0.1,
+        "beta": 0.5,
+        "temperature": 2.0
+      }
+    },
+    {
+      "seed": 73622,
+      "rule": "rms",
+      "first_delta": 0.0,
+      "recipe": {
+        "buffer_size": 200,
+        "replay_batch_size": 32,
+        "alpha": 0.1,
+        "beta": 0.5,
+        "temperature": 2.0
+      }
+    }
+  ],
+  "consistent": true,
+  "screen": false,
+  "effect": {
+    "contrast": "head_to_head",
+    "n": 2,
+    "AP": 7.460000000000001,
+    "AF": -9.539999999999992,
+    "old": 9.662499999999998,
+    "last": -1.3500000000000085,
+    "learn": -3.1199999999999974,
+    "first": -0.6000000000000014,
+    "end_loss": -13.224999999999998,
+    "full": 6.48,
+    "avg_peak": -2.079999999999984,
+    "AP_sd": 7.410479066835021
+  },
+  "reference_shift": {
+    "contrast": "reference_shift",
+    "n": 2,
+    "AP": -5.060000000000002,
+    "AF": 5.079999999999995,
+    "old": -6.4125,
+    "last": 0.3500000000000085,
+    "learn": -0.03999999999999915,
+    "first": 0.0,
+    "end_loss": 6.2749999999999915,
+    "full": -5.170000000000002,
+    "avg_peak": 0.01999999999999602,
+    "AP_sd": 1.1030865786510158
+  },
+  "rms_shift": {
+    "contrast": "rms_shift",
+    "n": 2,
+    "AP": -2.9400000000000013,
+    "AF": 3.0800000000000054,
+    "old": -3.7500000000000036,
+    "last": 0.29999999999999716,
+    "learn": -1.04999999999999,
+    "first": 0.0,
+    "end_loss": 2.3625000000000043,
+    "full": -2.9400000000000013,
+    "avg_peak": 0.14000000000000767,
+    "AP_sd": 5.572001435749996
+  },
+  "formal_authorized_by_screen": false,
+  "same_reservoir_group_counts": [
+    true,
+    true
+  ],
+  "same_first_scores": [
+    true,
+    true,
+    true,
+    true
+  ]
+}

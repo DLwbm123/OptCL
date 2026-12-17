@@ -99,7 +99,7 @@ def compare(here, previous, current, steps):
     out = dict(development_only=True, paired_seeds=seeds, diagnostics=agreements,
                consistent=consistent, screen=gate, effect=effect, reference_shift=review["reference_shift"],
                rms_shift=review["rms_shift"], formal_authorized_by_screen=False)
-    if len(new["stages"]) == 5:
+    if plan["jobs"][0][0] == 1:
         checks = []
         for i in (0,2):
             a,b = [load(dst/f"run-{j}.json") for j in (i,i+1)]
