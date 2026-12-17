@@ -13,7 +13,11 @@ def analyze():
     assert all(old[k]==new[k] for k in ("job","rule","info"))
     assert len(new["stages"])==10
     for a,b in zip(old["stages"],new["stages"],strict=True):
-        assert all(a[k]==b[k] for k in ("steps","lr","all","within","af"))
+        assert all(a[k]==b[k] for k in ("steps","lr","all","within"))
+        if a["stage"]>1:
+            assert a["af"]==b["af"]
+        else:
+            assert "af" not in a and "af" not in b
     z=new["stages"][-1]["readout"]["counts"]
     base=old["stages"][-1]
     results=base["readout"]["scores"]["heldout"]
