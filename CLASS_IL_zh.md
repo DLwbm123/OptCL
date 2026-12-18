@@ -1,5 +1,13 @@
 # CIFAR 类增量与 FOGO 的配对结果
 
+## v226　十任务路径记忆与等步长对照
+
+[百类四个分支与原参照](matrix_trajectory_v226/report_zh.md) · [逐种子配对](matrix_trajectory_v226/results/pairs.csv) · [按任务间隔的诊断](matrix_trajectory_v226/results/age.csv)
+
+无增强 CIFAR-100 上，完整路径记忆、仅净位移、无历史、匹配路径长度的无历史分支分别为 15.08%、14.05%、13.30%、13.78% AP。完整方法旧九组联合准确率 8.29%，较加倍等幅高 4.19 点。相对等长对照，两个种子的旧组均上升，末组均值低 1.50 点，未通过 1 点的预设容差。均为训练文件内两种子开发实验。
+
+## v220–v225　历史配置和步幅对照
+
 **在两条开发序列上，把等幅谱步的矩阵步幅加倍到 0.0004 后，CIFAR-10 和无增强 CIFAR-100 的 AP 分别高于同配置 FOGO 8.30 和 2.75 个百分点。只有百类通过预设的步幅筛选。** 这项对照没有跨任务方向记忆。单独加入历史方向约束的结果弱于预设要求，目前无法把优势归因于方向机制。
 
 [逐条数据](class_replay_pair_v220/results/class-streams.csv) · [分设置汇总](class_replay_pair_v220/results/class-comparison.csv) · [复算程序](class_replay_pair_v220/compare_round.py) · [既往正式测试与论文差距](class_replay_pair_v220/gap_zh.md)
