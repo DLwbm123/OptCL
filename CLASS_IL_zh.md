@@ -1,5 +1,16 @@
 # CIFAR 类增量与 FOGO 的配对结果
 
+## 同一算法与超参数的跨数据集验证
+
+[十类五任务](matrix_trajectory_transfer_v227/report_zh.md) · [百类十任务](matrix_trajectory_v226/report_zh.md) · [矩阵更新公式](matrix_trajectory_v226/method_zh.md) · [十类同种子差](matrix_trajectory_transfer_v227/results/pairs.csv) · [百类同种子差](matrix_trajectory_v226/results/pairs.csv)
+
+| 开发集 | 完整路径 AP | FOGO AP | 完整路径 AF | FOGO AF | 完整路径首学 | FOGO 首学 | 仅净位移 AP |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CIFAR-10 | 40.29 | 31.13 | 52.77 | 65.45 | 91.95 | 96.07 | 42.02 |
+| CIFAR-100 | 15.08 | 8.82 | 58.34 | 67.46 | 71.74 | 73.40 | 14.05 |
+
+两套开发设置的四次同种子比较中，完整方法 AP 与旧组准确率均高于 FOGO。十类首学低于预设要求，百类末组相对等长下降超过容差，两套均未通过完整历史机制判据。两项合计新增 16 条、200,800 步。比较限定在各自数据集和固定外部 DER++ 配置内，均未读正式测试图像。
+
 ## v226　十任务路径记忆与等步长对照
 
 [百类四个分支与原参照](matrix_trajectory_v226/report_zh.md) · [逐种子配对](matrix_trajectory_v226/results/pairs.csv) · [按任务间隔的诊断](matrix_trajectory_v226/results/age.csv)

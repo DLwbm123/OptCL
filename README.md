@@ -1,6 +1,6 @@
 # OptCL · 持续学习优化器
 
-**CIFAR-100 十任务开发验证**　[联合方向与实际位移 v226](matrix_trajectory_v226/report_zh.md) 的 AP 为 15.08%，同机 FOGO 为 8.82%，[上一轮加倍等幅](CLASS_IL_zh.md)为 11.57%。完整方法对逐步等长对照的 AP 高 1.30 点，末组低 1.50 点，未通过完整的机制判据。两颗开发种子，训练器外接 DER++，正式测试集未开启。
+**同一套矩阵更新在两组 CIFAR 类增量开发流上的表现**　[十类](matrix_trajectory_transfer_v227/report_zh.md)与[百类](matrix_trajectory_v226/report_zh.md)的完整路径 AP 分别为 40.29% 和 15.08%，同机 FOGO 为 31.13% 和 8.82%。十类首学低 4.12 点，百类等长对照的末组高 1.50 点。两套设置中，路径交叉项相对仅净位移的收益方向不同。[全部配对与局限](CLASS_IL_zh.md)均基于训练文件内留出、外部 DER++，每数据集两个种子。
 
 [最新配对结果与退步原因](RESULTS_zh.md)　分开列出 CIFAR 正式测试、PACS 上游评估、无回放类增量与外部 DER++ 组合。
 

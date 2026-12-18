@@ -1,0 +1,166 @@
+{
+  "frozen": true,
+  "start": 1797597554,
+  "seconds": 79200,
+  "stop_bytes": 500000000,
+  "free": 50000000000,
+  "preexisting_bytes": 0,
+  "estimated_new_bytes": 50000000,
+  "partition": 171019,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "train": 4500,
+  "heldout": 500,
+  "epochs": 20,
+  "jobs": [
+    [
+      1,
+      3,
+      0,
+      73621,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      73621,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      73621,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      73621,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      73622,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      73622,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      73622,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      73622,
+      1
+    ]
+  ],
+  "rate": 0.1,
+  "target": 0.0002,
+  "devices": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "queue": [
+    [
+      510,
+      4,
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    [
+      511,
+      4,
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ]
+  ],
+  "rules": [
+    "path",
+    "absolute",
+    "free",
+    "matched",
+    "path",
+    "absolute",
+    "free",
+    "matched"
+  ],
+  "tolerance": 2.5,
+  "ap_gain": 2,
+  "offset": 500,
+  "baseline": [
+    0,
+    2
+  ],
+  "derpp": {
+    "buffer_size": 200,
+    "replay_batch_size": 32,
+    "alpha": 0.1,
+    "beta": 0.5,
+    "temperature": 2.0
+  },
+  "uniform": [
+    1,
+    3
+  ],
+  "development_only": true,
+  "input_policy": [
+    "parameters",
+    "total_gradient",
+    "step_schedule",
+    "batches",
+    "task_boundary",
+    "optimizer_state"
+  ],
+  "diagnostic": "cross-dataset check of the unchanged trajectory method",
+  "reference": 220,
+  "algorithm": {
+    "width": 2,
+    "capacity": 4,
+    "ray_rms": 0.0004,
+    "ray_root": 0.6823278038280193,
+    "gamma": 1.0,
+    "chi": 0.5,
+    "rho": 0.25,
+    "basis_seed": 164927,
+    "min_eigen": 0.001,
+    "bisections": 14,
+    "guard": 5e-06,
+    "reject_ceiling": 0.01,
+    "match_ceiling": 0.0001
+  },
+  "minimum_history_gain": 0.5,
+  "mechanism_tolerance": 1.0,
+  "scaled_reference": [
+    1,
+    3
+  ]
+}
