@@ -1,5 +1,7 @@
 # OptCL · 持续学习优化器
 
+**[v228 单次开发结果](matrix_trajectory_v228/report_zh.md)**　CIFAR-10 种子 73621，外接 DER++，终点 AP 为 39.10%，比同种子旧 path 高 2.52 点，比旧 free 低 1.90 点。首学 91.26%。[新版优化器](matrix_trajectory_v228/README.md)的全部矩阵更新通过写回检查，历史估计的独立收益尚待验证。
+
 **同一套矩阵更新在两组 CIFAR 类增量开发流上的表现**　[十类](matrix_trajectory_transfer_v227/report_zh.md)与[百类](matrix_trajectory_v226/report_zh.md)的完整路径 AP 分别为 40.29% 和 15.08%，同机 FOGO 为 31.13% 和 8.82%。十类首学低 4.12 点，百类等长对照的末组高 1.50 点。两套设置中，路径交叉项相对仅净位移的收益方向不同。[全部配对与局限](CLASS_IL_zh.md)均基于训练文件内留出、外部 DER++，每数据集两个种子。
 
 [最新配对结果与退步原因](RESULTS_zh.md)　分开列出 CIFAR 正式测试、PACS 上游评估、无回放类增量与外部 DER++ 组合。
