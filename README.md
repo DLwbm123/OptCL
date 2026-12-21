@@ -1,10 +1,12 @@
 # OptCL · 持续学习优化器
 
+**[矩阵优化器的开发结果与机制对照](matrix_evidence/README.md)**　外部 DER++ 保留原训练流程，只更换优化器。CIFAR-10 首个开发种子上，双侧历史度量相对等长对照提高 4.02 点 AP。无回放 CIFAR-100 中，两种架构都显示出旧类保持与末组学习的取舍。[逐条数据](matrix_evidence/runs.csv) · [同流差值](matrix_evidence/paired.csv) · [分组预测数](matrix_evidence/counts.csv)
+
 **[v228 单次开发结果](matrix_trajectory_v228/report_zh.md)**　CIFAR-10 种子 73621，外接 DER++，终点 AP 为 39.10%，比同种子旧 path 高 2.52 点，比旧 free 低 1.90 点。首学 91.26%。[新版优化器](matrix_trajectory_v228/README.md)的全部矩阵更新通过写回检查，历史估计的独立收益尚待验证。
 
 **同一套矩阵更新在两组 CIFAR 类增量开发流上的表现**　[十类](matrix_trajectory_transfer_v227/report_zh.md)与[百类](matrix_trajectory_v226/report_zh.md)的完整路径 AP 分别为 40.29% 和 15.08%，同机 FOGO 为 31.13% 和 8.82%。十类首学低 4.12 点，百类等长对照的末组高 1.50 点。两套设置中，路径交叉项相对仅净位移的收益方向不同。[全部配对与局限](CLASS_IL_zh.md)均基于训练文件内留出、外部 DER++，每数据集两个种子。
 
-[最新配对结果与退步原因](RESULTS_zh.md)　分开列出 CIFAR 正式测试、PACS 上游评估、无回放类增量与外部 DER++ 组合。
+[历史配对结果与退步原因](RESULTS_zh.md)　分开列出 CIFAR 正式测试、PACS 上游评估、无回放类增量与外部 DER++ 组合。
 
 本项目的目标是通用持续学习优化器。允许训练时知道任务切换，优先验证同一套更新规则能否跨架构使用。已有图像方法将响应分给共享骨干和新增分类行，跨模型研究单独检验不依赖这类分工的更新机制。早期的无任务边界研究与负结果保留在各版本目录中。
 

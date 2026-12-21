@@ -1,0 +1,125 @@
+"""Compare the same training streams, preserving retention and acquisition separately."""
+from pathlib import Path
+from math import isclose
+from itertools import groupby
+import csv
+import json
+
+here = Path(__file__).resolve().parent
+root = here.parent
+
+
+def read(path):
+    with path.open(newline="",encoding="utf-8") as f:
+        yield from csv.DictReader(f)
+
+
+def read_results():
+    ten = root/"matrix_trajectory_v228/cases/control/results/summary.csv"
+    for r in read(ten):
+        v,tag = r["rule"].split("_")
+        if int(v[1:]) in (220,227,228):
+            yield ten, int(v[1:]), tag, dict(r,seed="73621")
+    nextseed = root/"class_replay_pair_v220/results/runs.csv"
+    for r in read(nextseed):
+        if (r["setting"],r["rule"],r["seed"])==("paper","reference","73622"):
+            yield nextseed,220,"FOGO",r
+    transfer = root/"matrix_direction_attribution_v217/results/runs.csv"
+    for r in read(transfer):
+        if r["role"] in ("reference","restore"):
+            yield transfer,217,("FOGO" if r["role"]=="reference" else "restore"),r
+    for v in CASES:
+        folder, = root.glob(f"matrix_*_v{v}")
+        path = folder/"results"/"scores.csv"
+        plan = json.loads((folder/"plan.json").read_text())
+        rows = list(read(path))
+        assert len(rows)==len(plan["jobs"])
+        for i,r in enumerate(rows):
+            assert int(r["row"])==i and r["rule"]==plan["rules"][i]
+            tr = "model" in r
+            assert plan["reference"]==(217 if tr else 220)
+            assert int(r["seed"])==plan["jobs"][i][-1 if tr else 3]
+            yield path,v,r["rule"],r
+
+
+def table():
+    for path,v,tag,r in read_results():
+        tr = "model" in r
+        tasks = 10 if tr else 5
+        x = dict(setting="current_only" if tr else "external_DER++",
+                 model=r.get("model","cnn"),order=r.get("order","fixed"),
+                 seed=int(r["seed"]),version=v,rule=tag)
+        for k in ("ap","old","af","learn","last"):
+            x[k] = float(r[k] if k in r else r[k.upper()])
+        assert isclose(x["ap"]*tasks,x["old"]*(tasks-1)+x["last"],abs_tol=1.e-5)
+        x["old_initial"] = (tasks*x["learn"]-x["last"])/(tasks-1)
+        x["old_drop"] = x["old_initial"]-x["old"]
+        if "loss" in r or "end_loss" in r:
+            assert isclose(x["old_drop"],float(r.get("loss",r.get("end_loss"))),abs_tol=1.e-5)
+        if "within_old" in r or "within" in r:
+            x["within"] = float(r.get("within_old",r.get("within")))
+            x["cross"] = float(r.get("gap_old",r.get("cross")))
+            assert isclose(x["within"]-x["cross"],x["old"],abs_tol=1.e-5)
+        x["source"] = path.relative_to(root).as_posix()
+        x["row"] = r.get("row","")
+        yield x
+
+
+def save(path,data):
+    with path.open("w",newline="",encoding="utf-8") as f:
+        fields = list(dict.fromkeys(k for row in data for k in row))
+        writer = csv.DictWriter(f,fields,lineterminator="\n")
+        writer.writeheader()
+        for r in data:
+            writer.writerow({k:round(v,6) if isinstance(v,float) else v for k,v in r.items()})
+
+
+def compare():
+    def cohort(x):
+        return (x["setting"],x["model"],x["order"],x["seed"])
+    rows,diffs = [],[]
+    for key,group in groupby(sorted(table(),key=cohort),key=cohort):
+        data = list(group)
+        bases = [x for x in data if x["rule"] in ("FOGO","restore") and x["version"] in (217,220)]
+        for x in data:
+            rows.append(x)
+            for b in bases:
+                if x is b:
+                    continue
+                d = {k:x[k] for k in ("setting","model","order","seed","version","rule")}
+                d["against"] = b["rule"]
+                for k in ("ap","old","af","learn","last","old_initial","old_drop","within","cross"):
+                    if k in b and k in x:
+                        d[k] = x[k]-b[k]
+                assert isclose(d["old_initial"]-d["old_drop"],d["old"],abs_tol=1.e-5)
+                diffs.append(d)
+        print(*key,len(data),"records")
+    save(here/"runs.csv",rows)
+    save(here/"paired.csv",diffs)
+    bound(rows)
+
+
+def bound(rows):
+    """Maximum possible class hits at the observed group prediction counts."""
+    data = []
+    for x in rows:
+        if x["setting"]!="current_only" or x["row"]=="":
+            continue
+        folder = (root/x["source"]).parent
+        final = json.loads((folder/("run-"+str(x["row"])+".json")).read_text())["stages"][-1]
+        selected = [sum(col) for col in zip(*final["groups"],strict=True)]
+        assert sum(selected)==sum(final["total"])
+        for group,(p,w,h,n) in enumerate(zip(selected,final["within"],final["hits"],final["total"],strict=True),1):
+            cap = min(p,w)
+            assert h<=cap<=w<=n
+            d = {k:x[k] for k in ("model","order","seed","version","rule","row")}
+            data.append(dict(**d,group=group,total=n,group_predictions=p,within=w,hits=h,
+                             cross=w-h,count_deficit=w-cap,residual=cap-h))
+    save(here/"counts.csv",data)
+
+
+# Only closed development experiments are included.
+CASES = (229,230,231,232,233,234,235,236,237,239)
+
+if __name__=="__main__":
+    compare()
