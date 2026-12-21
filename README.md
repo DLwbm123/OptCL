@@ -2,7 +2,9 @@
 
 **[可直接使用的 PyTorch 优化器](matrix_evidence/optimizer.py)**　[接入、任务切换与状态恢复](matrix_evidence/usage_zh.md) · [跨架构开发结果](matrix_evidence/README.md)。累计梯度方案在无回放 CIFAR-100 的 ResNet-18 和 DeiT-Tiny 上分别得到 53.20% 和 50.48% AP。同参数迁到固定七类 PACS 后为 84.51% 和 76.61%。目前两组均为单顺序开发结果，新类别的学习仍需改善。
 
-**[矩阵优化器的开发结果与机制对照](matrix_evidence/README.md)**　外部 DER++ 保留原训练流程，只更换优化器。CIFAR-10 首个开发种子上，双侧历史度量相对等长对照提高 4.02 点 AP。无回放 CIFAR-100 中，两种架构都显示出旧类保持与末组学习的取舍。[逐条数据](matrix_evidence/runs.csv) · [同流差值](matrix_evidence/paired.csv) · [分组预测数](matrix_evidence/counts.csv)
+**[方向与幅度的配对核查](matrix_direction_v243/report_zh.md)**　保留 DER++ 原训练流程，只换优化器。CIFAR-10 两个开发种子上，双侧历史、同长度与一阶下降量的对照、FOGO 的平均 AP 分别为 46.02%、47.41% 和 31.13%。方向作用在两颗种子间反转，两种候选的首学均比 FOGO 低 2.5 点以上。
+
+**[历史强度如何改变新类学习](matrix_competition_v257/report_zh.md)**　无回放 CIFAR-100 中，首次序列上 ResNet-18 与 DeiT-Tiny 的 AP 为 54.66% 和 52.48%，末组相比累计梯度原方案分别提高 13.80 和 5.00 点。[逐条数据](matrix_evidence/runs.csv) · [同流差值](matrix_evidence/paired.csv) · [分组预测数](matrix_evidence/counts.csv)
 
 **[v228 单次开发结果](matrix_trajectory_v228/report_zh.md)**　CIFAR-10 种子 73621，外接 DER++，终点 AP 为 39.10%，比同种子旧 path 高 2.52 点，比旧 free 低 1.90 点。首学 91.26%。[新版优化器](matrix_trajectory_v228/README.md)的全部矩阵更新通过写回检查，历史估计的独立收益尚待验证。
 

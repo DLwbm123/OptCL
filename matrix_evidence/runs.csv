@@ -19,6 +19,9 @@ current_only,cnn,6561,495101,240,anchor,54.06,56.111111,19.622222,71.72,35.6,75.
 current_only,cnn,6561,495101,244,dual,53.2,53.844444,18.044444,69.44,47.4,71.888889,18.044444,matrix_dual_v244/results/scores.csv,0,92.644444,38.8
 current_only,cnn,6561,495101,246,ratio,49.56,49.155556,28.466667,75.18,53.2,77.622222,28.466667,matrix_ratio_v246/results/scores.csv,0,90.133333,40.977778
 current_only,cnn,6561,495101,247,joint,48.6,47.844444,32.8,78.12,55.4,80.644444,32.8,matrix_joint_v247/results/scores.csv,0,91.288889,43.444444
+current_only,cnn,6561,495101,254,fixed,54.84,55.955556,19.666667,72.54,44.8,75.622222,19.666667,matrix_leader_v254/results/scores.csv,0,91.955556,36.0
+current_only,cnn,6561,495101,254,uniform,52.62,53.555556,20.311111,70.9,44.2,73.866667,20.311111,matrix_leader_v254/results/scores.csv,1,90.755556,37.2
+current_only,cnn,6561,495101,257,pressure,54.66,53.933333,22.466667,74.88,61.2,76.4,22.466667,matrix_competition_v257/results/scores.csv,0,93.044444,39.111111
 current_only,cnn,6562,495102,217,restore,48.72,46.777778,28.066667,73.98,66.2,74.844444,28.066667,matrix_direction_attribution_v217/results/runs.csv,,88.977778,42.2
 current_only,cnn,6562,495102,217,FOGO,26.56,22.2,48.088889,69.84,65.8,70.288889,48.088889,matrix_direction_attribution_v217/results/runs.csv,,68.4,46.2
 current_only,transformer,6561,495101,217,restore,27.3,21.911111,66.0,86.7,75.8,87.911111,66.0,matrix_direction_attribution_v217/results/runs.csv,,66.8,44.888889
@@ -31,6 +34,7 @@ current_only,transformer,6561,495101,240,anchor,44.68,42.222222,42.711111,83.12,
 current_only,transformer,6561,495101,244,dual,50.48,48.711111,36.844444,83.64,66.4,85.555556,36.844444,matrix_dual_v244/results/scores.csv,1,90.355556,41.644444
 current_only,transformer,6561,495101,246,ratio,45.54,45.711111,31.777778,73.82,44.0,77.133333,31.422222,matrix_ratio_v246/results/scores.csv,1,87.111111,41.4
 current_only,transformer,6561,495101,247,joint,47.96,47.955556,33.244444,77.78,48.0,81.088889,33.133333,matrix_joint_v247/results/scores.csv,1,89.333333,41.377778
+current_only,transformer,6561,495101,257,pressure,52.48,50.377778,35.0,83.98,71.4,85.377778,35.0,matrix_competition_v257/results/scores.csv,1,90.955556,40.577778
 current_only,transformer,6562,495102,217,restore,20.66,13.422222,71.4,84.92,85.8,84.822222,71.4,matrix_direction_attribution_v217/results/runs.csv,,54.488889,41.066667
 current_only,transformer,6562,495102,217,FOGO,12.8,4.688889,75.2,80.48,85.8,79.888889,75.2,matrix_direction_attribution_v217/results/runs.csv,,33.511111,28.822222
 external_DER++,cnn,fixed,73621,228,Full,39.1,24.725,54.16,91.26,96.6,89.925,65.2,matrix_trajectory_v228/cases/control/results/summary.csv,,83.35,58.625
@@ -52,4 +56,8 @@ external_DER++,cnn,fixed,73621,237,capacity,42.1,28.3,52.92,93.84,97.3,92.975,64
 external_DER++,cnn,fixed,73621,238,balanced,39.68,25.2,55.48,94.92,97.6,94.25,69.05,matrix_balance_v238/results/scores.csv,0,75.275,50.075
 external_DER++,cnn,fixed,73621,241,velocity,38.88,24.2,56.68,95.12,97.6,94.5,70.3,matrix_velocity_v241/results/scores.csv,0,85.65,61.45
 external_DER++,cnn,fixed,73621,242,signed,32.88,16.725,62.18,94.32,97.5,93.525,76.8,matrix_paired_v242/results/scores.csv,0,76.075,59.35
+external_DER++,cnn,fixed,73621,243,both,40.84,26.875,53.88,93.7,96.7,92.95,66.075,matrix_direction_v243/results/scores.csv,0,79.125,52.25
+external_DER++,cnn,fixed,73621,256,dual,39.76,25.375,55.9,94.98,97.3,94.4,69.025,matrix_dual_scratch_v256/results/scores.csv,0,83.375,58.0
 external_DER++,cnn,fixed,73622,220,FOGO,30.64,13.8,65.58,95.4,98.0,94.75,80.95,class_replay_pair_v220/results/runs.csv,,,
+external_DER++,cnn,fixed,73622,243,split,48.24,37.025,45.64,92.92,93.1,92.875,55.85,matrix_direction_v243/results/scores.csv,1,81.75,44.725
+external_DER++,cnn,fixed,73622,243,both,53.98,44.025,38.56,92.26,93.8,91.875,47.85,matrix_direction_v243/results/scores.csv,2,85.3,41.275
