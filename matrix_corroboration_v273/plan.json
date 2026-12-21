@@ -1,0 +1,118 @@
+{
+  "version": 273,
+  "frozen": true,
+  "development_only": true,
+  "replay_owner": null,
+  "reference": 217,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "models": [
+    "cnn",
+    "transformer"
+  ],
+  "pairs": [
+    [
+      6561,
+      495101
+    ],
+    [
+      6562,
+      495102
+    ]
+  ],
+  "split": "development",
+  "heldout_per_class": 50,
+  "train_per_class": 450,
+  "resolution": 96,
+  "rate": 0.1,
+  "epochs": 15,
+  "batch_size": 128,
+  "batches": 36,
+  "tasks": 10,
+  "devices": [
+    7,
+    7
+  ],
+  "rules": [
+    "direction_support",
+    "direction_support"
+  ],
+  "jobs": [
+    [
+      273,
+      0,
+      0,
+      6561,
+      495101
+    ],
+    [
+      273,
+      1,
+      0,
+      6561,
+      495101
+    ]
+  ],
+  "parameters": [
+    {
+      "rms": 0.00035,
+      "beta": 0.85,
+      "iterations": 4,
+      "rank": 8,
+      "penalty": 128,
+      "vector_factor": 0.25,
+      "prior": 80,
+      "span": 32,
+      "split": true,
+      "guard": true,
+      "half": 0.125,
+      "pooling": 1,
+      "weight": 1,
+      "window": 0.95,
+      "threshold": 0.002,
+      "size": 0.8,
+      "noise": 2.5,
+      "tracking": 0.2,
+      "features": 8,
+      "trial": 50419,
+      "ridge": 0.001,
+      "pressure": 16,
+      "accuracy": 0.001,
+      "rounds": 21,
+      "coefficient": 0.5,
+      "condition": true
+    },
+    {
+      "rms": 0.00035,
+      "beta": 0.85,
+      "iterations": 4,
+      "rank": 8,
+      "penalty": 128,
+      "vector_factor": 0.25,
+      "prior": 80,
+      "span": 32,
+      "split": true,
+      "guard": true,
+      "half": 0.125,
+      "pooling": 1,
+      "weight": 1,
+      "window": 0.95,
+      "threshold": 0.002,
+      "size": 0.8,
+      "noise": 2.5,
+      "tracking": 0.2,
+      "features": 8,
+      "trial": 50419,
+      "ridge": 0.001,
+      "pressure": 16,
+      "accuracy": 0.001,
+      "rounds": 21,
+      "coefficient": 0.5,
+      "condition": true
+    }
+  ],
+  "max_bytes": 1000000000,
+  "planned_bytes": 120000000,
+  "max_seconds": 21600,
+  "stop_on_failure": true,
+  "graph": true
+}
