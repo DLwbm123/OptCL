@@ -1,0 +1,108 @@
+{
+  "version": 255,
+  "frozen": true,
+  "development_only": true,
+  "replay_owner": null,
+  "reference": 210,
+  "phase": 4,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "models": [
+    "cnn",
+    "transformer"
+  ],
+  "pairs": [
+    [
+      2,
+      494101
+    ],
+    [
+      2,
+      494102
+    ],
+    [
+      3,
+      494101
+    ],
+    [
+      3,
+      494102
+    ]
+  ],
+  "split": "decision",
+  "resolution": 96,
+  "rate": 0.1,
+  "epochs": 15,
+  "batch_size": 128,
+  "tasks": 4,
+  "devices": [
+    7,
+    7
+  ],
+  "rules": [
+    "dual",
+    "dual"
+  ],
+  "jobs": [
+    [
+      4,
+      0,
+      0,
+      2,
+      494101
+    ],
+    [
+      4,
+      1,
+      0,
+      2,
+      494101
+    ]
+  ],
+  "parameters": [
+    {
+      "rms": 0.00035,
+      "beta": 0.85,
+      "iterations": 4,
+      "rank": 8,
+      "penalty": 128,
+      "vector_factor": 0.25,
+      "prior": 80,
+      "span": 32,
+      "split": true,
+      "guard": true,
+      "half": 0.125,
+      "pooling": 1,
+      "weight": 1,
+      "window": 0.95,
+      "threshold": 0.002,
+      "size": 0.8,
+      "noise": 2.5,
+      "tracking": 0.2
+    },
+    {
+      "rms": 0.00035,
+      "beta": 0.85,
+      "iterations": 4,
+      "rank": 8,
+      "penalty": 128,
+      "vector_factor": 0.25,
+      "prior": 80,
+      "span": 32,
+      "split": true,
+      "guard": true,
+      "half": 0.125,
+      "pooling": 1,
+      "weight": 1,
+      "window": 0.95,
+      "threshold": 0.002,
+      "size": 0.8,
+      "noise": 2.5,
+      "tracking": 0.2
+    }
+  ],
+  "max_bytes": 1000000000,
+  "planned_bytes": 120000000,
+  "max_seconds": 21600,
+  "stop_on_failure": true,
+  "graph": true
+}
