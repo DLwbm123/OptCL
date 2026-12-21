@@ -1,5 +1,27 @@
 # OptCL · 持续学习优化器
 
+[单文件 PyTorch 实现](matrix_evidence/optimizer.py) · [训练与恢复示例](matrix_evidence/usage_zh.md) · [数学推导](matrix_evidence/method_zh.md) · [44 篇论文与实验的对应表](matrix_evidence/reading_zh.md) · [复现实验与局限](matrix_evidence/README.md)
+
+优化器只使用参数、合并后的总梯度、学习率和阶段切换。每个阶段结束时，比较两个交错时段的实际位移，保留能重复出现的左右方向。后续更新用这些方向确定矩阵移动的代价。训练器可以独立使用 DER++，由它维护回放、计算损失并反向传播一次。优化器没有样本缓存。
+
+## 最近的开发复核
+
+下表的 AP 是各组在训练结束时的准确率均值，差值以百分点计。每行只比较相同的架构、划分、顺序、训练种子和训练器。这里没有使用正式测试。不同设置之间的数字不作横向排名。
+
+| 训练设置 | 架构 | 配对改动 | 平均 AP | 收益和局限 |
+|---|---|---|---:|---|
+| [CIFAR-10 外接 DER++](matrix_contrast_repeat_v294/report_zh.md) | ResNet-18 | 双侧历史加行差转向，2 个种子 | 46.02% → 47.12% | 两次均提高。[同角度对照](matrix_turn_control_v296/report_zh.md)在首颗种子高出转向版 1.48 点，目标方向的贡献仍不确定 |
+| [CIFAR-100 无回放](matrix_row_cross_v288/report_zh.md) | ResNet-18 | 新矩阵增加逐行球，2 个类序 × 2 个种子 | 52.68% → 55.28% | 四次均提高，旧组高 2.95 点，末组最差一条低 6.40 点 |
+| [CIFAR-100 无回放](matrix_row_cross_v288/report_zh.md) | DeiT-Tiny | 同一改动和四条配对 | 51.525% → 52.565% | 三次 AP 提高，四次 AF 均增加，首学平均提高 2.30 点 |
+| [PACS 无回放](matrix_domain_context_v267/report_zh.md) | ResNet-18 / DeiT-Tiny | 同一固定七类训练器，将 FOGO 换为历史调节方案，分别 4 条配对 | 81.55% → 83.26% / 68.60% → 75.07% | 两种架构在全部四条流上都低于项目早期 v209 |
+
+[逐条配对](matrix_evidence/repeated_pairs.csv) · [重复次数、均值和极差](matrix_evidence/repeated.csv) · [终点变化中的首学与保持](matrix_evidence/contribution.svg) · [方向、步长和反例](matrix_evidence/README.md#跨任务表现和归因分开看)
+
+三种设置的收益来源不同，尚未找到在三者上均有稳定增益的附加机制。各次探索的对照、失败、数值核查和原始汇总保留在版本目录中。
+
+<details>
+<summary>展开前期开发记录与分项结果</summary>
+
 **[外接 DER++ 的两颗种子](matrix_contrast_repeat_v294/report_zh.md)**　保留训练器的回放区与损失，只替换优化器。CIFAR-10 从头训练，行差转向将平均 AP 从 46.02% 提高到 47.12%，最差旧组均提高 3.50 点。另一种同时匹配步长和预计下降量的方向对照为 47.41%。[固定类别的跨域训练](matrix_gram_domains_v295/report_zh.md)中未复现转向收益。
 
 **[等长方向对照](matrix_row_length_v291/report_zh.md)**　CIFAR-100 首条无回放流中，在相同状态下匹配新增矩阵的参考长度，逐行求解仍比保留原方向的对照多答对 115 张（ResNet-18）和 122 张（DeiT-Tiny）。卷积网络末组低 4 点。两种模型的实际参数步长仍可能不同。
@@ -29,6 +51,10 @@
 **[v228 单次开发结果](matrix_trajectory_v228/report_zh.md)**　CIFAR-10 种子 73621，外接 DER++，终点 AP 为 39.10%，比同种子旧 path 高 2.52 点，比旧 free 低 1.90 点。首学 91.26%。[新版优化器](matrix_trajectory_v228/README.md)的全部矩阵更新通过写回检查，历史估计的独立收益尚待验证。
 
 **同一套矩阵更新在两组 CIFAR 类增量开发流上的表现**　[十类](matrix_trajectory_transfer_v227/report_zh.md)与[百类](matrix_trajectory_v226/report_zh.md)的完整路径 AP 分别为 40.29% 和 15.08%，同机 FOGO 为 31.13% 和 8.82%。十类首学低 4.12 点，百类等长对照的末组高 1.50 点。两套设置中，路径交叉项相对仅净位移的收益方向不同。[全部配对与局限](CLASS_IL_zh.md)均基于训练文件内留出、外部 DER++，每数据集两个种子。
+
+</details>
+
+## 项目范围与较早结果
 
 [历史配对结果与退步原因](RESULTS_zh.md)　分开列出 CIFAR 正式测试、PACS 上游评估、无回放类增量与外部 DER++ 组合。
 
