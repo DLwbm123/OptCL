@@ -1,5 +1,7 @@
 # OptCL · 持续学习优化器
 
+**[错误流向与接收组](matrix_evidence/README.md#哪些错误随调整发生了变化)**　无回放百类的同一项优化器调整，在两个顺序上都减少了 ResNet-18 误入更早组的错误，但误入更晚组的也变多。DeiT-Tiny 则少了 99 和 124 张误入更晚组的图。[终点计数](matrix_evidence/destinations.csv)区分组别错误和同组内分类错误。
+
 **[在什么时候丢掉旧任务](matrix_evidence/README.md)**　固定同一批旧组，十类外接 DER++ 的双侧历史在再学一组后平均掉了 50.33 点，其中跨组失分增加 41.46 点。无回放百类的主要损失发生在更长的后续阶段。[逐组记录](matrix_evidence/transition_groups.csv) · [切换分解](matrix_evidence/transitions.csv)
 
 **[固定七类的正反域序](matrix_domain_context_v267/report_zh.md)**　无回放 PACS，两个顺序与两颗种子交叉，ResNet-18 与 DeiT-Tiny 的 AP 为 83.26% 和 75.07%。相对同流 FOGO 高 1.71 和 6.47 点，但两模型在四条流中都低于早期的 v209。

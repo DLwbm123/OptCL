@@ -81,6 +81,7 @@ def table():
             x["cross"] = float(r.get("gap_old",r.get("cross")))
             assert isclose(x["within"]-x["cross"],x["old"],abs_tol=1.e-5)
         x["source"] = path.relative_to(root).as_posix()
+        x["diagnostic_only"] = int(v in NUMERICAL_FAILURES)
         x["row"] = r.get("row","")
         yield x
 
@@ -109,6 +110,7 @@ def compare():
                     continue
                 d = {k:x[k] for k in ("setting","model","order","seed","version","rule")}
                 d["against"] = b["rule"]
+                d["diagnostic_only"] = x["diagnostic_only"]
                 for k in ("ap","old","af","learn","last","old_initial","old_drop","within","cross"):
                     if k in b and k in x:
                         d[k] = x[k]-b[k]
@@ -119,6 +121,55 @@ def compare():
     save(here/"paired.csv",diffs)
     bound(rows)
     transitions(rows)
+    destinations(rows)
+
+
+def destinations(rows):
+    """Partition final accuracy by error type. Two distinct scopes of group errors."""
+    data=[]
+    for x in rows:
+        if x["version"] not in CASES or x["setting"]=="PACS":
+            continue
+        folder=(root/x["source"]).parent
+        last=json.loads((folder/("run-"+str(x["row"])+".json")).read_text())["stages"][-1]
+        n=len(last.get("grid",last.get("groups",[])))
+        assert n in (5,10)
+        counts=dict(total=0,hits=0,other=0,earlier=0,later=0,later_last=0,last_to_old=0)
+        for j in range(n):
+            if "grid" in last:
+                r=last["grid"][j]
+                pred=r["lost_to"]
+                size,hits=r["n"],r["hits"]
+                assert pred[j]==0 and sum(pred)==r["cross"]==r["within"]-hits
+                scope="within_correct"
+                other=size-r["within"]
+            else:
+                pred=last["groups"][j]
+                size,hits=last["total"][j],last["hits"][j]
+                assert sum(pred)==size and pred[j]>=hits
+                scope="all"
+                other=pred[j]-hits
+            assert len(pred)==n
+            counts["total"]+=size
+            counts["hits"]+=hits
+            counts["other"]+=other
+            counts["earlier"]+=sum(pred[:j])
+            counts["later"]+=sum(pred[j+1:])
+            if j<n-1:
+                counts["later_last"]+=pred[-1]
+            else:
+                counts["last_to_old"]+=sum(pred[:-1])
+                counts["last_hits"]=hits
+                counts["last_other"]=other
+        assert counts["total"]==sum(counts[k] for k in ("hits","other","earlier","later"))
+        assert isclose(counts["hits"]*100/counts["total"],x["ap"],abs_tol=1.e-5)
+        tag={k:x[k] for k in ("setting","model","order","seed","version","rule","row","diagnostic_only")}
+        d=dict(**tag,scope=scope,**counts)
+        if scope=="all":
+            d["predicted_last"]=sum(p[-1] for p in last["groups"])
+            assert d["predicted_last"]==d["later_last"]+d["last_hits"]+d["last_other"]
+        data.append(d)
+    save(here/"destinations.csv",data)
 
 
 def transitions(rows):
@@ -190,8 +241,10 @@ def bound(rows):
     save(here/"counts.csv",data)
 
 
+# Tables include failed numerical checks for transparent reporting.
+NUMERICAL_FAILURES = (277,)
 # Only closed development experiments are included.
-CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,252,254,255,256,257,260,261,262,264,265,266,267,268,272)
+CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,252,254,255,256,257,260,261,262,264,265,266,267,268,272,273,277)
 
 if __name__=="__main__":
     compare()
