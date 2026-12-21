@@ -1,5 +1,7 @@
 # OptCL · 持续学习优化器
 
+**[外接 DER++ 的两颗种子](matrix_contrast_repeat_v294/report_zh.md)**　保留训练器的回放区与损失，只替换优化器。CIFAR-10 从头训练，行差转向将平均 AP 从 46.02% 提高到 47.12%，最差旧组均提高 3.50 点。另一种同时匹配步长和预计下降量的方向对照为 47.41%。[固定类别的跨域训练](matrix_gram_domains_v295/report_zh.md)中未复现转向收益。
+
 **[等长方向对照](matrix_row_length_v291/report_zh.md)**　CIFAR-100 首条无回放流中，在相同状态下匹配新增矩阵的参考长度，逐行求解仍比保留原方向的对照多答对 115 张（ResNet-18）和 122 张（DeiT-Tiny）。卷积网络末组低 4 点。两种模型的实际参数步长仍可能不同。
 
 **[两个顺序的结果](matrix_row_transfer_v279/report_zh.md)**　无回放 CIFAR-100，两条开发序列的平均 AP 从 52.53% 提高到 55.51%（ResNet-18），从 51.59% 提高到 52.68%（DeiT-Tiny）。卷积网络主要减少后续累计损失，Transformer 主要改善首学，平均遗忘增加 1.50 点。[44 篇论文与实验的对应表](matrix_evidence/reading_zh.md)
