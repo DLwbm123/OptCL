@@ -1,0 +1,69 @@
+{
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "partition": 171019,
+  "offset": 500,
+  "heldout": 500,
+  "train": 4500,
+  "rate": 0.1,
+  "epochs": 20,
+  "derpp": {
+    "buffer_size": 200,
+    "replay_batch_size": 32,
+    "alpha": 0.1,
+    "beta": 0.5,
+    "temperature": 2
+  },
+  "target": 0.0002,
+  "reference": 220,
+  "input_policy": [
+    "parameters",
+    "total_gradient",
+    "step_schedule",
+    "batches",
+    "task_boundary",
+    "optimizer_state"
+  ],
+  "frozen": true,
+  "development_only": true,
+  "tasks": 5,
+  "batches": 71,
+  "batch_size": 128,
+  "devices": [
+    7
+  ],
+  "rules": [
+    "capacity"
+  ],
+  "jobs": [
+    [
+      1,
+      3,
+      0,
+      73621,
+      1
+    ]
+  ],
+  "version": 237,
+  "parameters": [
+    {
+      "rms": 0.00035,
+      "beta": 0.85,
+      "iterations": 4,
+      "rank": 8,
+      "penalty": 128,
+      "vector_factor": 0.25,
+      "prior": 128,
+      "span": 32,
+      "split": true,
+      "guard": true,
+      "budget": 0.5,
+      "progress": 0,
+      "capacity": 32
+    }
+  ],
+  "max_bytes": 1000000000,
+  "planned_bytes": 120000000,
+  "max_seconds": 21600,
+  "stop_on_failure": true,
+  "graph": true
+}
