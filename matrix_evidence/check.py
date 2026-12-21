@@ -11,6 +11,7 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from matrix_dual_v244.optimizer import DualMetric
 from matrix_transfer_context_v265.optimizer import AdaptiveMetric
+from matrix_contrast_gram_v274.optimizer import ContrastMetric
 from matrix_row_dual_v276.optimizer import RowDual, constrained
 from matrix_evidence.optimizer import ContinualMatrix, row_leader
 
@@ -20,17 +21,20 @@ class Mean(nn.Module):
         return x.mean(1)
 
 
-def verify(backbone, shape, growing, *, adaptive=False, support=None, rows=False):
+def verify(backbone, shape, growing, *, adaptive=False, support=None, rows=False, turn=0.):
     folder = "matrix_transfer_context_v265" if adaptive else "matrix_dual_v244"
     cls = AdaptiveMetric if adaptive else DualMetric
     if rows:
         assert adaptive
         folder, cls = "matrix_row_dual_v276", RowDual
+    if turn:
+        assert adaptive and not rows
+        folder, cls = "matrix_contrast_gram_v274", ContrastMetric
     params = json.loads((root / folder / "plan.json").read_text())["parameters"][0]
     a = nn.Sequential(backbone, nn.Linear(16, 9))
     b = deepcopy(a)
     op = ContinualMatrix(a.parameters(), condition=adaptive,
-                         coefficient=.5 if adaptive else 0., row_bound=rows)
+                         coefficient=.5 if adaptive else 0., row_bound=rows, turn_degrees=turn)
     ref = cls(b.parameters(), **params)
     certified = 0
     for task in range(3):
@@ -57,11 +61,14 @@ def verify(backbone, shape, growing, *, adaptive=False, support=None, rows=False
                 checkpoint = deepcopy(op.state_dict())
                 if not rows:
                     checkpoint["param_groups"][0].pop("row_bound")
+                if not turn:
+                    checkpoint["param_groups"][0].pop("turn_degrees")
                 if not adaptive:
                     for k in ("condition", "coefficient", "_activation", "_pressure"):
                         checkpoint["param_groups"][0].pop(k)
                 fresh.load_state_dict(checkpoint)
                 assert fresh.param_groups[0]["row_bound"]==rows
+                assert fresh.param_groups[0]["turn_degrees"]==turn
                 op = fresh
         if support is not None:
             cfg = op.param_groups[0]
@@ -72,13 +79,16 @@ def verify(backbone, shape, growing, *, adaptive=False, support=None, rows=False
         info = ref.finish_task()
         if rows:
             certified += sum(r[1] for r in info["row_stats"])
+        if turn:
+            certified += sum(r[info["gram_fields"].index("active")] for r in info["gram"])
         assert footprint == info["history_bytes"]
         for s in op.state.values():
-            assert s.keys() <= {"previous", "score", "left", "right", "cumulative"}
+            assert s.keys() <= {"previous", "score", "left", "right", "cumulative", "symmetric"}
         if adaptive:
             for p, q in zip(a.parameters(), b.parameters(), strict=True):
                 if p.ndim >= 2:
                     assert op.state[p]["cumulative"] == ref.state[q]["cumulative"]
+                    assert op.state[p].get("symmetric") == ref.state[q].get("symmetric")
         if task == 1 and not growing:
             assert "dual" not in info
     return certified
@@ -147,3 +157,14 @@ if __name__ == "__main__":
     verify(nn.Sequential(nn.TransformerEncoderLayer(16, 2, 32, dropout=0., batch_first=True),
                          Mean()), (8, 5, 16), True, adaptive=True, rows=True)
     print("Exact v276 CPU parity over 342 steps with 9 restores and 9 boundaries.")
+    active = verify(nn.Sequential(nn.Linear(24, 32), nn.GELU(), nn.Linear(32, 16)),
+                    (8, 24), False, adaptive=True, turn=30.)
+    active += verify(nn.Sequential(nn.Conv2d(3, 16, 3), nn.BatchNorm2d(16), nn.ReLU(),
+                         nn.AdaptiveAvgPool2d(1), nn.Flatten()), (8, 3, 7, 7), False,
+                     adaptive=True, turn=30.)
+    active += verify(nn.Sequential(nn.TransformerEncoderLayer(16, 2, 32, dropout=0., batch_first=True),
+                         Mean()), (8, 5, 16), False, adaptive=True, turn=30.)
+    assert active > 0
+    verify(body, (8, 28), True, adaptive=True, support=1., turn=30.)
+    print("Exact v274 CPU parity over 456 steps with 12 restores and", int(active),
+          "fixed-model rotations.")

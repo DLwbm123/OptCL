@@ -2,6 +2,7 @@
 
 Defaults reproduce v244. Pass condition=True and coefficient=.5 for v265.
 Add row_bound=True to constrain incoming reference rows as in v276.
+For the v274 experiment use v265 with turn_degrees=30 on persistent parameters.
 Use FP32 master parameters, optionally with autocast.
 Call finish_task() at known boundaries. Keep fixed parameters in place or use
 rebind() after finish_task() if the trainable parameter set changes.
@@ -146,6 +147,40 @@ def row_leader(z):
     return torch.where(accept, candidate, z), accept, bound
 
 
+def _gram_turn(w, g, d, degrees):
+    """Rotate only the free part of d, retaining its norm and gradient work."""
+    def normalize(x):
+        return x / x.norm().clamp_min(1.e-25)
+
+    def dot(x, y):
+        return (x*y).sum()
+
+    z = normalize(w-w.mean(0, keepdim=True))
+    t = z @ (z.T @ z) if z.size(0) > z.size(1) else (z @ z.T) @ z
+    h = t - dot(z, t)*z
+    n, u = normalize(g), normalize(h)
+    base = dot(d, n)*n
+    x = d - base
+    x = x - dot(x, n)*n
+    radius = x.norm()
+    e = normalize(x)
+    normal = u - dot(u, n)*n
+    a = dot(normal, e)
+    v = normal - a*e
+    v = v - dot(v, n)*n
+    v = v - dot(v, e)*e
+    b = v.norm()
+    scale = (a.square()+b.square()).sqrt()
+    offset = dot(base, u)
+    phi = torch.atan2(b, a)
+    target = (-offset/(radius*scale).clamp_min(1.e-30)).clamp(-1., 1.).acos()
+    theta = (target-phi).clamp(0., math.radians(degrees))
+    valid = (radius > 1.e-5*d.norm()) & (b > 1.e-5) & (h.norm() > 1.e-12)
+    active = valid & (dot(d, u) > 0.) & (theta > 0.)
+    candidate = base + radius*(theta.cos()*e-theta.sin()*normalize(v))
+    return torch.where(active, candidate, d)
+
+
 class ContinualMatrix(torch.optim.Optimizer):
     """A single parameter group with no hooks, replay inputs, or model metadata.
 
@@ -157,16 +192,19 @@ class ContinualMatrix(torch.optim.Optimizer):
     def __init__(self, params, lr=.1, *, rms=.00035, beta=.85, iterations=4,
                  rank=8, penalty=128., vector_factor=.25, prior=80., span=32,
                  half=.125, window=.95, threshold=.002, size=.8, noise=2.5,
-                 tracking=.2, condition=False, coefficient=0., row_bound=False):
+                 tracking=.2, condition=False, coefficient=0., row_bound=False,
+                 turn_degrees=0.):
         options = dict(rms=rms, beta=beta, iterations=iterations, rank=rank,
                        penalty=penalty, vector_factor=vector_factor, prior=prior,
                        span=span, half=half, window=window, threshold=threshold,
                        size=size, noise=noise, tracking=tracking,
-                       condition=condition, coefficient=coefficient, row_bound=row_bound)
+                       condition=condition, coefficient=coefficient, row_bound=row_bound,
+                       turn_degrees=turn_degrees)
         if not (all(math.isfinite(v) for v in (lr, *options.values()))
                 and all(type(v) is int for v in (rank, iterations, span))
                 and min(lr, rms, half, size, noise, threshold, rank, span) > 0
                 and isinstance(condition, bool) and isinstance(row_bound, bool)
+                and 0. <= turn_degrees <= 90.
                 and min(iterations, prior, vector_factor, penalty, coefficient) >= 0
                 and 0 <= window < 1 and 0 <= beta < 1 and 0 < tracking <= 1):
             raise ValueError("invalid optimizer parameters")
@@ -221,6 +259,7 @@ class ContinualMatrix(torch.optim.Optimizer):
             cfg.setdefault("condition", False)
             cfg.setdefault("coefficient", 0.)
             cfg.setdefault("row_bound", False)
+            cfg.setdefault("turn_degrees", 0.)
 
     def rebind(self, params):
         """Return an optimizer for a changed set, resetting the schedule to the base rate.
@@ -272,6 +311,9 @@ class ContinualMatrix(torch.optim.Optimizer):
                  balance=w.new_zeros(()), coeffs=None)
         if "left" in s and cfg["penalty"] > 0.:
             s["coeffs"] = factors(s["left"], s["right"], cfg["penalty"], w)
+        if (cfg["turn_degrees"] and w.size(0) >= 3 and w.size(1) >= 2
+                and "previous" not in s and float(s["scale"]) > .5):
+            s["measure"] = p.new_zeros(2)
         if cfg["_activation"] and p.size(0) > 1 and "previous" not in s and float(s["scale"]) > .5:
             s.update(total=torch.zeros_like(w), energy=p.new_zeros(()),
                      combined=p.new_zeros(()), mass=p.new_zeros(()))
@@ -327,6 +369,10 @@ class ContinualMatrix(torch.optim.Optimizer):
                 step, _ = descent(proposal, g, s["coeffs"])
                 if "total" in s:
                     step = self._incoming(w, g, step, s, cfg)
+                if "measure" in s:
+                    s["measure"].add_(torch.stack([g.sum(0).square().sum(), g.square().sum()]))
+                if cfg["turn_degrees"] and s.get("symmetric", False):
+                    step = _gram_turn(w, g, step, cfg["turn_degrees"])
                 value = w + step
                 sign = 1. - 2. * ((s["count"] // cfg["span"]) % 2)
                 s["contrast"].add_((value-w) * sign)
@@ -351,6 +397,12 @@ class ContinualMatrix(torch.optim.Optimizer):
                 r = s["contrast"] - (s["balance"] / s["count"]) * d
                 a, b, stats = sketch(d, r, cfg["rank"], (s.get("left"), s.get("right")))
                 keep.update(left=a, right=b)
+                if "measure" in s:
+                    common, total = s["measure"].tolist()
+                    if total > 0. and common <= cfg["threshold"] * total:
+                        keep["symmetric"] = True
+                elif s.get("symmetric", False):
+                    keep["symmetric"] = True
                 if cfg["coefficient"]:
                     mass = .5 * (float(stats[0]) + float(stats[1]))
                     keep["cumulative"] = s.get("cumulative", 0.) + mass
