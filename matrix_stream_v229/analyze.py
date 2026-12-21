@@ -21,7 +21,7 @@ def write(folder, name, values):
             stream.writerow({k:round(v,7) if isinstance(v,float) else v for k,v in row.items()})
 
 
-def audit(p,r,i):
+def audit(p,r,i,*,separate_counts=None):
     assert r["job"] == p["jobs"][i] and r["gpu"] == p["devices"][i] == 7
     assert r["version"] == p["version"] and r["parameters"] == p["parameters"][i]
     assert r["rule"] == p["rules"][i] and r["recipe"] == p["derpp"]
@@ -36,7 +36,19 @@ def audit(p,r,i):
     base = prior("ten",int(seed==73622),"rms")
     assert r["info"] == base["info"]
     assert abs(r["stages"][-1]["af"]-r["metrics"]["cl/forgetting"])<1e-7
-    assert abs(r["metrics"]["final/acc_full"]-r["metrics"]["cl/avg_acc"])<1e-7
+    final = r["stages"][-1]
+    n = sum(g["n"] for g in final["grid"])
+    grouped = sum(g["hits"] for g in final["grid"])
+    assert n==5000 and [g["n"] for g in final["grid"]]==[1000]*5
+    assert all(abs(z-grouped/n)<1.e-7 for z in (final["ap"],r["metrics"]["cl/avg_acc"]))
+    # The upstream full-data loader re-batches the same examples in file
+    # order. Keep discrepancies explicit and stop on any unreviewed mismatch.
+    full = r["metrics"]["final/acc_full"]
+    assert 0.<=full<=1. and abs(n*full-round(n*full))<1.e-6
+    if separate_counts is None:
+        assert grouped==round(n*full)
+    else:
+        assert (grouped,round(n*full))==separate_counts
     for j,(s,t) in enumerate(zip(r["stages"],base["stages"],strict=True)):
         assert s["steps"] == 1420 and s["epochs"] == 20 and s["draws"] == 1420*j
         assert all(s[k] == t[k] for k in ("stage","steps","epochs","lr","rates"))
@@ -73,7 +85,7 @@ def prespecified(scores,contrasts):
     return value
 
 
-def report(directory):
+def report(directory,*,separate_counts=None):
     if not __debug__:
         raise ValueError("enable assertions")
     p = validate(directory)
@@ -81,7 +93,7 @@ def report(directory):
     scores, checks, curve, contrasts, cells, loaded = [],[],[],[],[],[]
     for i, job in enumerate(p["jobs"]):
         r = load(out/f"run-{i}.json")
-        refs = audit(p,r,i)
+        refs = audit(p,r,i,separate_counts=(separate_counts or {}).get(i))
         k = p.get("first_task_pair",{}).get(str(i))
         if k is not None:
             assert r["job"] == loaded[k]["job"] and r["stages"][0]["grid"] == loaded[k]["stages"][0]["grid"]
