@@ -1,5 +1,7 @@
 # OptCL · 持续学习优化器
 
+**[两个顺序的结果](matrix_row_transfer_v279/report_zh.md)**　无回放 CIFAR-100，两条开发序列的平均 AP 从 52.53% 提高到 55.51%（ResNet-18），从 51.59% 提高到 52.68%（DeiT-Tiny）。卷积网络主要减少后续累计损失，Transformer 主要改善首学，平均遗忘增加 1.50 点。[44 篇论文与实验的对应表](matrix_evidence/reading_zh.md)
+
 **[逐行限制新矩阵的参考点](matrix_row_dual_v276/report_zh.md)**　无回放 CIFAR-100 第一条序列，ResNet-18 和 DeiT-Tiny 的 AP 提高 2.02 和 1.30 点，分别达到 56.68% 和 53.78%。ResNet-18 末组低 6.40 点。可在[单文件优化器](matrix_evidence/usage_zh.md)中选用 `condition=True, coefficient=0.5, row_bound=True`。
 
 **[错误流向与接收组](matrix_evidence/README.md#哪些错误随调整发生了变化)**　无回放百类的同一项优化器调整，在两个顺序上都减少了 ResNet-18 误入更早组的错误，但误入更晚组的也变多。DeiT-Tiny 则少了 99 和 124 张误入更晚组的图。[终点计数](matrix_evidence/destinations.csv)区分组别错误和同组内分类错误。
@@ -10,7 +12,7 @@
 
 [方法推导与有效范围](matrix_evidence/method_zh.md)　[实测历史与阶段数对照](matrix_age_v264/report_zh.md)　[训练流程和逐项证据](matrix_evidence/README.md)
 
-**[单文件 PyTorch 优化器](matrix_evidence/optimizer.py)**　[接入、混合精度与状态恢复](matrix_evidence/usage_zh.md) · [跨架构开发结果](matrix_evidence/README.md)。只传参数与总梯度，任务切换时可压缩历史。普通训练和外部 DER++ 都使用同一接口。CPU 上核对了多层感知机、卷积网络和 Transformer 共 684 次参数更新。另在[回归、像素分类与共享词表 GRU](matrix_evidence/resume.py)上核对 FP32 和 FP64 的中途与跨阶段恢复，648 次更新与连续训练一致。
+**[单文件 PyTorch 优化器](matrix_evidence/optimizer.py)**　[接入、混合精度与状态恢复](matrix_evidence/usage_zh.md) · [跨架构开发结果](matrix_evidence/README.md)。只传参数与总梯度，任务切换时可压缩历史。普通训练和外部 DER++ 都使用同一接口。CPU 上核对了多层感知机、卷积网络和 Transformer 共 1,026 次参数更新。另在[回归、像素分类与共享词表 GRU](matrix_evidence/resume.py)上核对 FP32 和 FP64 的中途与跨阶段恢复，648 次更新与连续训练一致。
 
 **[无回放 CIFAR-100 的两条开发序列](matrix_transfer_context_v265/report_zh.md)**　调节新增矩阵的对偶正则后，ResNet-18 和 DeiT-Tiny 平均 AP 从 51.48% 和 48.91% 提高至 52.53% 和 51.59%。旧九组均值分别变化 −0.20 和 +2.59 点。卷积网络的平均遗忘增加，Transformer 首学仍弱于 v217 restore。启用该版本时传入 `condition=True, coefficient=0.5`。未调节的默认配置在固定七类 [PACS](matrix_stream_domains_v255/report_zh.md) 的单顺序 AP 为 84.51% 和 76.61%。
 
