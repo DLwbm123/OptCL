@@ -1,0 +1,280 @@
+"""Continual matrix updates for dense, total gradients. PyTorch is the only dependency.
+
+Defaults reproduce v244. Use FP32 master parameters, optionally with autocast.
+Call finish_task() at known boundaries. Keep fixed parameters in place or use
+rebind() after finish_task() if the trainable parameter set changes.
+"""
+from collections import defaultdict
+import math
+
+import torch
+
+__all__ = ["ContinualMatrix"]
+
+
+def unit(x):
+    return x / torch.linalg.vector_norm(x).clamp_min(1.e-20)
+
+
+def soften(x, steps):
+    """Smooth polar iteration on the shorter side, singular values in [0,1]."""
+    t = x.size(0) > x.size(1)
+    y = unit(x.T.contiguous() if t else x)
+    for _ in range(steps):
+        y = torch.addmm(y, y @ y.T, y, beta=1.5, alpha=-.5)
+    return unit(y.T.contiguous() if t else y)
+
+
+def merge(old, new, rank):
+    """Truncate the PSD sum in factored form. Zero columns carry zero mass."""
+    if old is not None:
+        new = torch.cat((old.double(), new), dim=1)
+    _, rot = torch.linalg.eigh(new.T @ new)
+    return (new @ rot[:, -rank:]).float().contiguous()
+
+
+def subspace(factor):
+    length = torch.linalg.vector_norm(factor, dim=0)
+    return torch.where(length > length.max()*1.e-5, factor / length.clamp_min(1.e-20), 0.)
+
+
+@torch.no_grad()
+def structure(w):
+    """Positive evidence relative to two normalized Gaussian moments."""
+    m, n = w.shape
+    d = m*n
+    y = unit(w.double())
+    gram = y.T @ y if n < m else y @ y.T
+    spectrum = (gram.square().sum()*((d+2)/(m+n+1)) - 1.).abs()
+    tails = (d+2)*y.pow(4).sum() / 3. - 1.
+    excess = (spectrum-4/math.sqrt(d)).clamp_min(0.) + (tails-4*math.sqrt(8/(3*d))).clamp_min(0.)
+    return torch.where(gram.trace() > .5, excess, 0.).to(w)
+
+
+@torch.no_grad()
+def sketch(d, r, rank, previous=None, split=True):
+    """Compare motion with the alternating-block contrast in each leading mode."""
+    k = min(rank, max(1, min(d.shape)//4))
+    x = d.double()
+    contrast = r.double() if split else torch.zeros_like(x)
+    reverse = x.size(0) > x.size(1)
+    y, h = (x.T,contrast.T) if reverse else (x,contrast)
+    values, vectors = torch.linalg.eigh(y @ y.T)
+    u = vectors[:, -k:]
+    e = values[-k:].clamp_min(0.)
+    v = (y.T @ u) / e.sqrt().clamp_min(1.e-30)
+    valid = (e > e.max()*1.e-12)
+    denom = (x.square().sum()+contrast.square().sum()).clamp_min(1.e-30)
+    left = ((e-(h.T @ u).square().sum(dim=0)).clamp_min(0.) / denom)*valid
+    right = ((e-(h @ v).square().sum(dim=0)).clamp_min(0.) / denom)*valid
+    a, b = u*left.sqrt(), v*right.sqrt()
+    if reverse:
+        a, b, left, right = b, a, right, left
+    old_a, old_b = previous if previous is not None else (None,None)
+    summary = torch.stack([left.sum(),right.sum(),e.sum()/denom,
+                           (x.square().sum()-contrast.square().sum())/denom])
+    return merge(old_a,a,k), merge(old_b,b,k), summary
+
+
+def factors(a, b, weight, w):
+    u, v = subspace(a).to(w), subspace(b).to(w)
+    l, r = weight*a.to(w).square().sum(dim=0)[:,None], weight*b.to(w).square().sum(dim=0)[None,:]
+    p = 1./(1.+l)-1.
+    q = 1./(1.+r)-1.
+    joint = 1./(1.+l+r)-1.-p-q
+    return u, v, p, q, joint
+
+
+def solve(x, coeffs):
+    """Inverse of I + L(.) + (.)R, using two thin orthogonal factors."""
+    if coeffs is None:
+        return x
+    u, v, p, q, joint = coeffs
+    a, b = u.T @ x, x @ v
+    return x + u @ (p*a) + (b*q + u @ (joint*(a @ v))) @ v.T
+
+
+def descent(p, g, coeffs):
+    """Minimize the metric objective subject to nonpositive gradient work."""
+    y = solve(p, coeffs)
+    normal = solve(g, coeffs)
+    violation = (g*y).sum().clamp_min(0.)
+    denom = (g*normal).sum().clamp_min(1.e-30)
+    return y-normal*(violation/denom), violation
+
+
+def insensitive(a,b,threshold):
+    """a and b are exponentially weighted totals of row-sum and full energies."""
+    return (threshold*b/(a+threshold*b).clamp_min(1.e-30)).square()
+
+
+def leader(a,e,radius,noise):
+    norm = torch.linalg.vector_norm(a)
+    threshold = noise*e.sqrt()
+    factor = radius/torch.maximum(norm,threshold).clamp_min(1.e-20)
+    return -a*factor,norm,threshold
+
+
+class ContinualMatrix(torch.optim.Optimizer):
+    """A single parameter group with no hooks, replay inputs, or model metadata.
+
+    Learning rates rescale the matrix radius relative to the base rate and
+    scale the vector update absolutely. An unmodified optimizer can also be
+    used over one stream. Only finish_task() forms cross-task memory.
+    """
+
+    def __init__(self, params, lr=.1, *, rms=.00035, beta=.85, iterations=4,
+                 rank=8, penalty=128., vector_factor=.25, prior=80., span=32,
+                 half=.125, window=.95, threshold=.002, size=.8, noise=2.5,
+                 tracking=.2):
+        options = dict(rms=rms, beta=beta, iterations=iterations, rank=rank,
+                       penalty=penalty, vector_factor=vector_factor, prior=prior,
+                       span=span, half=half, window=window, threshold=threshold,
+                       size=size, noise=noise, tracking=tracking)
+        if not (all(math.isfinite(v) for v in (lr, *options.values()))
+                and all(type(v) is int for v in (rank, iterations, span))
+                and min(lr, rms, half, size, noise, threshold, rank, span) > 0
+                and min(iterations, prior, vector_factor, penalty) >= 0
+                and 0 <= window < 1 and 0 <= beta < 1 and 0 < tracking <= 1):
+            raise ValueError("invalid optimizer parameters")
+        active = list(params)
+        if not all(isinstance(p, torch.Tensor) and p.numel() > 0 and
+                   p.layout == torch.strided and p.dtype in (torch.float32, torch.float64)
+                   for p in active):
+            raise TypeError("pass an iterable of nonempty dense FP32 or FP64 parameters")
+        if len({id(p) for p in active}) != len(active):
+            raise ValueError("a parameter appeared more than once")
+        self._option_keys = tuple(options)
+        super().__init__(active, dict(lr=lr, base=lr, **options))
+        self._initialize()
+
+    @torch.no_grad()
+    def _initialize(self):
+        cfg, = self.param_groups
+        groups = defaultdict(list)
+        for p in cfg["params"]:
+            if p.ndim >= 2:
+                groups[tuple(p.flatten(1).shape)].append(p)
+        signals = []
+        for rows in groups.values():
+            scores = torch.stack([structure(p.flatten(1)).to(rows[0]) for p in rows])
+            center = scores.median()
+            for z, p in zip(scores, rows):
+                z = z + (center-z).clamp_min(0.)
+                signal = z / (cfg["half"] + z)
+                self.state[p]["score"] = signal.to(p)
+                signals.append(signal)
+        for p in cfg["params"]:
+            if p.ndim < 2:
+                self.state[p]["score"] = (torch.stack([v.to(p) for v in signals]).median()
+                                           if signals else p.new_zeros(()))
+
+    def add_param_group(self, param_group):
+        if self.param_groups:
+            raise ValueError("use rebind(parameters) after finish_task() to change parameters")
+        super().add_param_group(param_group)
+
+    def rebind(self, params):
+        """Return an optimizer for a changed set, resetting the schedule to the base rate.
+
+        Parameters retained by identity carry compact history. New objects are
+        initialized from their values. The caller owns any freezing or slicing.
+        """
+        if any("count" in s for s in self.state.values()):
+            raise RuntimeError("finish the current task before changing the parameter set")
+        cfg, = self.param_groups
+        options = {k: cfg[k] for k in self._option_keys}
+        new = type(self)(params, lr=cfg["base"], **options)
+        for p in new.param_groups[0]["params"]:
+            if p in self.state and self.state[p].get("previous", False):
+                new.state[p] = self.state[p].copy()
+        return new
+
+    @staticmethod
+    def _prepare(p, s, cfg):
+        s["scale"] = (1. + cfg["prior"] * s["score"]).reciprocal()
+        s["count"] = 0
+        if p.ndim < 2:
+            return
+        w = p.flatten(1)
+        s.update(entry=w.clone(), m=torch.zeros_like(w), contrast=torch.zeros_like(w),
+                 balance=w.new_zeros(()), coeffs=None)
+        if "left" in s and cfg["penalty"] > 0.:
+            s["coeffs"] = factors(s["left"], s["right"], cfg["penalty"], w)
+        if p.size(0) > 1 and "previous" not in s and float(s["scale"]) > .5:
+            s.update(total=torch.zeros_like(w), energy=p.new_zeros(()),
+                     combined=p.new_zeros(()), mass=p.new_zeros(()))
+
+    @staticmethod
+    def _incoming(w, g, step, s, cfg):
+        gamma = 1. - cfg["window"]
+        s["combined"].lerp_(g.sum(0).square().sum(), gamma)
+        s["mass"].lerp_(g.square().sum(), gamma)
+        q = insensitive(s["combined"], s["mass"], cfg["threshold"])
+        gate = q * (2. * s["scale"] - 1.).square()
+        d = g - g.mean(0, keepdim=True)
+        s["total"].add_(d)
+        s["energy"].add_(d.square().sum())
+        z, _, _ = leader(s["total"], s["energy"], cfg["size"] * math.sqrt(g.size(0)), cfg["noise"])
+        rate = min(1., cfg["tracking"] * cfg["lr"] / cfg["base"])
+        step, _ = descent(torch.lerp(step, rate * (z-w), gate), g, None)
+        return step
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        if closure is not None:
+            raise ValueError("accumulate the total gradient before step()")
+        cfg, = self.param_groups
+        if not math.isfinite(cfg["lr"]) or cfg["lr"] < 0.:
+            raise ValueError("invalid learning rate")
+        for p in cfg["params"]:
+            if p.grad is None:
+                continue
+            if p.grad.layout != torch.strided:
+                raise TypeError("dense gradients required")
+            s = self.state[p]
+            if "count" not in s:
+                self._prepare(p, s, cfg)
+            if p.ndim < 2:
+                factor = cfg["vector_factor"] if s.get("previous", False) else 1.
+                p.add_(p.grad * s["scale"], alpha=-.6823278038280193 * cfg["lr"] * factor)
+            else:
+                w, g = p.flatten(1), p.grad.flatten(1)
+                beta = cfg["beta"]
+                s["m"].lerp_(g, 1. - beta)
+                h = torch.lerp(g, s["m"], beta)
+                radius = math.sqrt(g.numel()) * cfg["rms"] * (cfg["lr"] / cfg["base"])
+                proposal = -radius * s["scale"] * soften(h, cfg["iterations"])
+                step, _ = descent(proposal, g, s["coeffs"])
+                if "total" in s:
+                    step = self._incoming(w, g, step, s, cfg)
+                value = w + step
+                sign = 1. - 2. * ((s["count"] // cfg["span"]) % 2)
+                s["contrast"].add_((value-w) * sign)
+                s["balance"].add_(sign)
+                p.copy_(value.view_as(p))
+            s["count"] += 1
+
+    @torch.no_grad()
+    def finish_task(self):
+        """Compress the realized trajectory and release all per-task accumulators."""
+        cfg, = self.param_groups
+        used = 0
+        for p in cfg["params"]:
+            s = self.state[p]
+            if "count" not in s:
+                continue
+            if not torch.isfinite(p).all():
+                raise ArithmeticError("nonfinite parameter")
+            keep = dict(previous=True, score=s["score"])
+            if p.ndim >= 2:
+                d = p.flatten(1) - s["entry"]
+                r = s["contrast"] - (s["balance"] / s["count"]) * d
+                a, b, _ = sketch(d, r, cfg["rank"], (s.get("left"), s.get("right")))
+                keep.update(left=a, right=b)
+            self.state[p] = keep
+            used += 1
+        if not used:
+            raise ValueError("no updates since the previous boundary")
+        return sum(x.nbytes for s in self.state.values() for x in s.values()
+                   if isinstance(x, torch.Tensor))

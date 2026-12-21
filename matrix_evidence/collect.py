@@ -4,9 +4,12 @@ from math import isclose
 from itertools import groupby
 import csv
 import json
+import sys
 
 here = Path(__file__).resolve().parent
 root = here.parent
+sys.path.insert(0, str(root))
+from matrix_domains_v245.analyze import score as domain_score
 
 
 def read(path):
@@ -28,6 +31,7 @@ def read_results():
     for r in read(transfer):
         if r["role"] in ("reference","restore"):
             yield transfer,217,("FOGO" if r["role"]=="reference" else "restore"),r
+    domains = set()
     for v in CASES:
         folder, = root.glob(f"matrix_*_v{v}")
         path = folder/"results"/"scores.csv"
@@ -37,7 +41,22 @@ def read_results():
         for i,r in enumerate(rows):
             assert int(r["row"])==i and r["rule"]==plan["rules"][i]
             tr = "model" in r
-            assert plan["reference"]==(217 if tr else 220)
+            domain = plan["reference"] == 210
+            if domain:
+                _,m,j,order,seed = plan["jobs"][i]
+                assert (r["model"],int(r["order"]))==(plan["models"][m],order)
+                r["domain"] = True
+                if (m,j) not in domains:
+                    domains.add((m,j))
+                    controls = [(169, "FOGO", root/"transfer_matrix_v169/results"/f"run-4-{m}-{j}-99.json"),
+                                (210, "v209", root/"matrix_dual_transfer_v210/results"/f"run-{2*j+m}.json")]
+                    for number,name,record in controls:
+                        old = json.loads(record.read_text())
+                        assert (old["model"],old["order"],old["seed"])==(r["model"],order,seed)
+                        yield record,number,name,dict(model=r["model"],order=str(order),seed=seed,
+                                                     domain=True,**domain_score(old))
+            else:
+                assert plan["reference"]==(217 if tr else 220)
             assert int(r["seed"])==plan["jobs"][i][-1 if tr else 3]
             yield path,v,r["rule"],r
 
@@ -45,8 +64,9 @@ def read_results():
 def table():
     for path,v,tag,r in read_results():
         tr = "model" in r
-        tasks = 10 if tr else 5
-        x = dict(setting="current_only" if tr else "external_DER++",
+        domain = r.get("domain",False)
+        tasks = 4 if domain else (10 if tr else 5)
+        x = dict(setting="PACS" if domain else ("current_only" if tr else "external_DER++"),
                  model=r.get("model","cnn"),order=r.get("order","fixed"),
                  seed=int(r["seed"]),version=v,rule=tag)
         for k in ("ap","old","af","learn","last"):
@@ -80,7 +100,8 @@ def compare():
     rows,diffs = [],[]
     for key,group in groupby(sorted(table(),key=cohort),key=cohort):
         data = list(group)
-        bases = [x for x in data if x["rule"] in ("FOGO","restore") and x["version"] in (217,220)]
+        bases = [x for x in data if x["rule"] in ("FOGO","restore","v209")
+                 and x["version"] in (169,210,217,220)]
         for x in data:
             rows.append(x)
             for b in bases:
@@ -119,7 +140,7 @@ def bound(rows):
 
 
 # Only closed development experiments are included.
-CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,246,247)
+CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,242,244,245,246,247,255)
 
 if __name__=="__main__":
     compare()
