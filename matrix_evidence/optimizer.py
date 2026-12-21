@@ -1,6 +1,7 @@
 """Continual matrix updates for dense, total gradients. PyTorch is the only dependency.
 
 Defaults reproduce v244. Pass condition=True and coefficient=.5 for v265.
+Add row_bound=True to constrain incoming reference rows as in v276.
 Use FP32 master parameters, optionally with autocast.
 Call finish_task() at known boundaries. Keep fixed parameters in place or use
 rebind() after finish_task() if the trainable parameter set changes.
@@ -116,6 +117,35 @@ def leader(a,e,radius,noise):
     return -a*factor,norm,threshold
 
 
+def row_leader(z):
+    """Centered, row-capped dual solution with a relative gap test.
+
+    Return the original leader on a zero input or an unreliable solve.
+    The certificate refers to the reference computed in FP64 before casting.
+    """
+    a = z.double()
+    m = a.size(0)
+    radius = a.norm() / math.sqrt(m)
+    v = a / radius.clamp_min(1.e-25)
+    offset = v.mean(0, keepdim=True)
+
+    def project(t):
+        return t / t.norm(dim=1, keepdim=True).clamp_min(1.)
+
+    for _ in range(26):
+        free = project((v-offset) / .5)
+        offset = offset + .5 * free.mean(0, keepdim=True)
+    free = project((v-offset) / .5)
+    x = free - free.mean(0, keepdim=True)
+    x = x / x.norm(dim=1).max().clamp_min(1.)
+    upper = ((v-offset)*free).sum() - .25*free.square().sum()
+    lower = (v*x).sum() - .25*x.square().sum()
+    bound = (((upper-lower)/m).clamp_min(0.) + 1.e-12).mul(4.).sqrt()
+    candidate = (x*radius).to(z)
+    accept = (radius > 1.e-25) & (bound <= .005) & torch.isfinite(candidate).all()
+    return torch.where(accept, candidate, z), accept, bound
+
+
 class ContinualMatrix(torch.optim.Optimizer):
     """A single parameter group with no hooks, replay inputs, or model metadata.
 
@@ -127,16 +157,16 @@ class ContinualMatrix(torch.optim.Optimizer):
     def __init__(self, params, lr=.1, *, rms=.00035, beta=.85, iterations=4,
                  rank=8, penalty=128., vector_factor=.25, prior=80., span=32,
                  half=.125, window=.95, threshold=.002, size=.8, noise=2.5,
-                 tracking=.2, condition=False, coefficient=0.):
+                 tracking=.2, condition=False, coefficient=0., row_bound=False):
         options = dict(rms=rms, beta=beta, iterations=iterations, rank=rank,
                        penalty=penalty, vector_factor=vector_factor, prior=prior,
                        span=span, half=half, window=window, threshold=threshold,
                        size=size, noise=noise, tracking=tracking,
-                       condition=condition, coefficient=coefficient)
+                       condition=condition, coefficient=coefficient, row_bound=row_bound)
         if not (all(math.isfinite(v) for v in (lr, *options.values()))
                 and all(type(v) is int for v in (rank, iterations, span))
                 and min(lr, rms, half, size, noise, threshold, rank, span) > 0
-                and isinstance(condition, bool)
+                and isinstance(condition, bool) and isinstance(row_bound, bool)
                 and min(iterations, prior, vector_factor, penalty, coefficient) >= 0
                 and 0 <= window < 1 and 0 <= beta < 1 and 0 < tracking <= 1):
             raise ValueError("invalid optimizer parameters")
@@ -186,10 +216,11 @@ class ContinualMatrix(torch.optim.Optimizer):
             for key in ("left", "right"):
                 if key in state:
                     state[key] = state[key].float()
-        # The original single-file version had neither optional adjustment.
+        # Preserve the update rule of older saved configurations.
         for cfg in self.param_groups:
             cfg.setdefault("condition", False)
             cfg.setdefault("coefficient", 0.)
+            cfg.setdefault("row_bound", False)
 
     def rebind(self, params):
         """Return an optimizer for a changed set, resetting the schedule to the base rate.
@@ -260,6 +291,8 @@ class ContinualMatrix(torch.optim.Optimizer):
             r = s["total"].norm().square() / s["energy"].clamp_min(1.e-30)
             noise = noise / (1. + cfg["_pressure"] / (1. + r)).sqrt()
         z, _, _ = leader(s["total"], s["energy"], cfg["size"] * math.sqrt(g.size(0)), noise)
+        if cfg["row_bound"]:
+            z, _, _ = row_leader(z)
         rate = min(1., cfg["tracking"] * cfg["lr"] / cfg["base"])
         step, _ = descent(torch.lerp(step, rate * (z-w), gate), g, None)
         return step
