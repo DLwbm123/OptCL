@@ -1,5 +1,7 @@
 # OptCL · 持续学习优化器
 
+**[等长方向对照](matrix_row_length_v291/report_zh.md)**　CIFAR-100 首条无回放流中，在相同状态下匹配新增矩阵的参考长度，逐行求解仍比保留原方向的对照多答对 115 张（ResNet-18）和 122 张（DeiT-Tiny）。卷积网络末组低 4 点。两种模型的实际参数步长仍可能不同。
+
 **[两个顺序的结果](matrix_row_transfer_v279/report_zh.md)**　无回放 CIFAR-100，两条开发序列的平均 AP 从 52.53% 提高到 55.51%（ResNet-18），从 51.59% 提高到 52.68%（DeiT-Tiny）。卷积网络主要减少后续累计损失，Transformer 主要改善首学，平均遗忘增加 1.50 点。[44 篇论文与实验的对应表](matrix_evidence/reading_zh.md)
 
 **[逐行限制新矩阵的参考点](matrix_row_dual_v276/report_zh.md)**　无回放 CIFAR-100 第一条序列，ResNet-18 和 DeiT-Tiny 的 AP 提高 2.02 和 1.30 点，分别达到 56.68% 和 53.78%。ResNet-18 末组低 6.40 点。可在[单文件优化器](matrix_evidence/usage_zh.md)中选用 `condition=True, coefficient=0.5, row_bound=True`。
