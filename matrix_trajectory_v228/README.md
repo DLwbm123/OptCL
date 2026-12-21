@@ -65,6 +65,8 @@ H0L、H1L、Once 和重标长度后的 Match 只报告精度达标情况，不�
 
 **[单次试验](protocol_zh.md)**　[队列](queue.csv)仅含 CIFAR-10、73621、Full 一条，共 7100 步。使用[单次配置](cases/pilot/plan.json)与 [start.sh](start.sh)，关闭额外诊断。运行 `python -B analyze.py` 可从[原始结果](cases/pilot/results/run-0.json)和存档复算。原[完整方案](panel_protocol_zh.md)搁置。
 
+**[同一求解器的历史对照](cases/control/report_zh.md)**　同种子 Free 的 AP 为 38.54%。Full 高 0.56 点，旧组终点高 0.95 点，但旧组首学也高 1.075 点。旧组从首学到终点的净下降未减少。[配对判定](cases/control/results/pair.json)与[逐次切换](cases/control/results/switches.csv)列出全部读数。
+
 ## 本地核验范围
 
 在本目录运行 `python -B check.py`。本地 Python 3.12、PyTorch 2.6 CPU 与 torchvision 0.21 环境下，15 项检查通过。检查脚本在本地存在 [NumPy 设计参考](../output/research/v228/reference.py) 时额外核对 80 个随机问题的高精度解、同一探针下的方向和尾段分数、FP32 实际写回。缺少该文件时对应三项会明确标记跳过。
