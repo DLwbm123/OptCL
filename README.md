@@ -1,10 +1,12 @@
 # OptCL · 持续学习优化器
 
-**[可直接使用的 PyTorch 优化器](matrix_evidence/optimizer.py)**　[接入、任务切换与状态恢复](matrix_evidence/usage_zh.md) · [跨架构开发结果](matrix_evidence/README.md)。累计梯度方案在无回放 CIFAR-100 的 ResNet-18 和 DeiT-Tiny 上分别得到 53.20% 和 50.48% AP。同参数迁到固定七类 PACS 后为 84.51% 和 76.61%。目前两组均为单顺序开发结果，新类别的学习仍需改善。
+**[单文件 PyTorch 优化器](matrix_evidence/optimizer.py)**　[接入、混合精度与状态恢复](matrix_evidence/usage_zh.md) · [跨架构开发结果](matrix_evidence/README.md)。只传参数与总梯度，任务切换时可压缩历史。普通训练和外部 DER++ 都使用同一接口。CPU 上核对了多层感知机、卷积网络和 Transformer 共 684 次参数更新。
+
+**[无回放 CIFAR-100 的两条开发序列](matrix_transfer_context_v265/report_zh.md)**　调节新增矩阵的对偶正则后，ResNet-18 和 DeiT-Tiny 平均 AP 从 51.48% 和 48.91% 提高至 52.53% 和 51.59%。旧九组均值分别变化 −0.20 和 +2.59 点。卷积网络的平均遗忘增加，Transformer 首学仍弱于 v217 restore。启用该版本时传入 `condition=True, coefficient=0.5`。未调节的默认配置在固定七类 [PACS](matrix_stream_domains_v255/report_zh.md) 的单顺序 AP 为 84.51% 和 76.61%。
 
 **[方向与幅度的配对核查](matrix_direction_v243/report_zh.md)**　保留 DER++ 原训练流程，只换优化器。CIFAR-10 两个开发种子上，双侧历史、同长度与一阶下降量的对照、FOGO 的平均 AP 分别为 46.02%、47.41% 和 31.13%。方向作用在两颗种子间反转，两种候选的首学均比 FOGO 低 2.5 点以上。
 
-**[历史强度如何改变新类学习](matrix_competition_v257/report_zh.md)**　无回放 CIFAR-100 中，首次序列上 ResNet-18 与 DeiT-Tiny 的 AP 为 54.66% 和 52.48%，末组相比累计梯度原方案分别提高 13.80 和 5.00 点。[逐条数据](matrix_evidence/runs.csv) · [同流差值](matrix_evidence/paired.csv) · [分组预测数](matrix_evidence/counts.csv)
+**[同能量下增加下降量](matrix_progress_v261/report_zh.md)**　在十类首条开发流上，合计一阶下降量增加 14.32%，首学只提高 0.18 点，AP 下降 5.54 点。[逐条数据](matrix_evidence/runs.csv) · [同流差值](matrix_evidence/paired.csv) · [分组预测数](matrix_evidence/counts.csv)
 
 **[v228 单次开发结果](matrix_trajectory_v228/report_zh.md)**　CIFAR-10 种子 73621，外接 DER++，终点 AP 为 39.10%，比同种子旧 path 高 2.52 点，比旧 free 低 1.90 点。首学 91.26%。[新版优化器](matrix_trajectory_v228/README.md)的全部矩阵更新通过写回检查，历史估计的独立收益尚待验证。
 

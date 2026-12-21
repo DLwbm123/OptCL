@@ -1,6 +1,7 @@
 """Continual matrix updates for dense, total gradients. PyTorch is the only dependency.
 
-Defaults reproduce v244. Use FP32 master parameters, optionally with autocast.
+Defaults reproduce v244. Pass condition=True and coefficient=.5 for v265.
+Use FP32 master parameters, optionally with autocast.
 Call finish_task() at known boundaries. Keep fixed parameters in place or use
 rebind() after finish_task() if the trainable parameter set changes.
 """
@@ -126,15 +127,17 @@ class ContinualMatrix(torch.optim.Optimizer):
     def __init__(self, params, lr=.1, *, rms=.00035, beta=.85, iterations=4,
                  rank=8, penalty=128., vector_factor=.25, prior=80., span=32,
                  half=.125, window=.95, threshold=.002, size=.8, noise=2.5,
-                 tracking=.2):
+                 tracking=.2, condition=False, coefficient=0.):
         options = dict(rms=rms, beta=beta, iterations=iterations, rank=rank,
                        penalty=penalty, vector_factor=vector_factor, prior=prior,
                        span=span, half=half, window=window, threshold=threshold,
-                       size=size, noise=noise, tracking=tracking)
+                       size=size, noise=noise, tracking=tracking,
+                       condition=condition, coefficient=coefficient)
         if not (all(math.isfinite(v) for v in (lr, *options.values()))
                 and all(type(v) is int for v in (rank, iterations, span))
                 and min(lr, rms, half, size, noise, threshold, rank, span) > 0
-                and min(iterations, prior, vector_factor, penalty) >= 0
+                and isinstance(condition, bool)
+                and min(iterations, prior, vector_factor, penalty, coefficient) >= 0
                 and 0 <= window < 1 and 0 <= beta < 1 and 0 < tracking <= 1):
             raise ValueError("invalid optimizer parameters")
         active = list(params)
@@ -174,6 +177,13 @@ class ContinualMatrix(torch.optim.Optimizer):
             raise ValueError("use rebind(parameters) after finish_task() to change parameters")
         super().add_param_group(param_group)
 
+    def load_state_dict(self, state_dict):
+        super().load_state_dict(state_dict)
+        # The original single-file version had neither optional adjustment.
+        for cfg in self.param_groups:
+            cfg.setdefault("condition", False)
+            cfg.setdefault("coefficient", 0.)
+
     def rebind(self, params):
         """Return an optimizer for a changed set, resetting the schedule to the base rate.
 
@@ -190,6 +200,29 @@ class ContinualMatrix(torch.optim.Optimizer):
                 new.state[p] = self.state[p].copy()
         return new
 
+    def _prepare_group(self, cfg):
+        """Aggregate the restored prior only once, before this stage's first step."""
+        cfg["_activation"] = 1.
+        cfg["_pressure"] = 0.
+        if not (cfg["condition"] or cfg["coefficient"]):
+            return
+        matrices = [self.state[p] for p in cfg["params"] if p.ndim >= 2]
+        if not matrices:
+            return
+        if cfg["condition"]:
+            ref = matrices[0]["score"]
+            center = torch.stack([s["score"].to(ref) for s in matrices]).median()
+            cfg["_activation"] = float((cfg["prior"] * center).clamp(0., 1.))
+        if cfg["_activation"] and cfg["coefficient"]:
+            numer = denom = 0.
+            for s in matrices:
+                odds = cfg["prior"] * float(s["score"])
+                weight = odds / (1. + odds)
+                numer += weight * s.get("cumulative", 0.)
+                denom += weight
+            if denom:
+                cfg["_pressure"] = cfg["coefficient"] * (numer / denom)
+
     @staticmethod
     def _prepare(p, s, cfg):
         s["scale"] = (1. + cfg["prior"] * s["score"]).reciprocal()
@@ -201,7 +234,7 @@ class ContinualMatrix(torch.optim.Optimizer):
                  balance=w.new_zeros(()), coeffs=None)
         if "left" in s and cfg["penalty"] > 0.:
             s["coeffs"] = factors(s["left"], s["right"], cfg["penalty"], w)
-        if p.size(0) > 1 and "previous" not in s and float(s["scale"]) > .5:
+        if cfg["_activation"] and p.size(0) > 1 and "previous" not in s and float(s["scale"]) > .5:
             s.update(total=torch.zeros_like(w), energy=p.new_zeros(()),
                      combined=p.new_zeros(()), mass=p.new_zeros(()))
 
@@ -211,11 +244,15 @@ class ContinualMatrix(torch.optim.Optimizer):
         s["combined"].lerp_(g.sum(0).square().sum(), gamma)
         s["mass"].lerp_(g.square().sum(), gamma)
         q = insensitive(s["combined"], s["mass"], cfg["threshold"])
-        gate = q * (2. * s["scale"] - 1.).square()
+        gate = cfg["_activation"] * q * (2. * s["scale"] - 1.).square()
         d = g - g.mean(0, keepdim=True)
         s["total"].add_(d)
         s["energy"].add_(d.square().sum())
-        z, _, _ = leader(s["total"], s["energy"], cfg["size"] * math.sqrt(g.size(0)), cfg["noise"])
+        noise = cfg["noise"]
+        if cfg["_pressure"] > 0.:
+            r = s["total"].norm().square() / s["energy"].clamp_min(1.e-30)
+            noise = noise / (1. + cfg["_pressure"] / (1. + r)).sqrt()
+        z, _, _ = leader(s["total"], s["energy"], cfg["size"] * math.sqrt(g.size(0)), noise)
         rate = min(1., cfg["tracking"] * cfg["lr"] / cfg["base"])
         step, _ = descent(torch.lerp(step, rate * (z-w), gate), g, None)
         return step
@@ -227,6 +264,8 @@ class ContinualMatrix(torch.optim.Optimizer):
         cfg, = self.param_groups
         if not math.isfinite(cfg["lr"]) or cfg["lr"] < 0.:
             raise ValueError("invalid learning rate")
+        if "_activation" not in cfg:
+            self._prepare_group(cfg)
         for p in cfg["params"]:
             if p.grad is None:
                 continue
@@ -270,11 +309,16 @@ class ContinualMatrix(torch.optim.Optimizer):
             if p.ndim >= 2:
                 d = p.flatten(1) - s["entry"]
                 r = s["contrast"] - (s["balance"] / s["count"]) * d
-                a, b, _ = sketch(d, r, cfg["rank"], (s.get("left"), s.get("right")))
+                a, b, stats = sketch(d, r, cfg["rank"], (s.get("left"), s.get("right")))
                 keep.update(left=a, right=b)
+                if cfg["coefficient"]:
+                    mass = .5 * (float(stats[0]) + float(stats[1]))
+                    keep["cumulative"] = s.get("cumulative", 0.) + mass
             self.state[p] = keep
             used += 1
         if not used:
             raise ValueError("no updates since the previous boundary")
+        cfg.pop("_activation", None)
+        cfg.pop("_pressure", None)
         return sum(x.nbytes for s in self.state.values() for x in s.values()
                    if isinstance(x, torch.Tensor))
