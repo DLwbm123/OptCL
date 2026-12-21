@@ -179,6 +179,13 @@ class ContinualMatrix(torch.optim.Optimizer):
 
     def load_state_dict(self, state_dict):
         super().load_state_dict(state_dict)
+        # merge() stores the two compact factors in FP32 even for FP64 models.
+        # The default loader casts them to the parameter dtype, changing the
+        # normalization used when the following stage opens.
+        for state in self.state.values():
+            for key in ("left", "right"):
+                if key in state:
+                    state[key] = state[key].float()
         # The original single-file version had neither optional adjustment.
         for cfg in self.param_groups:
             cfg.setdefault("condition", False)
