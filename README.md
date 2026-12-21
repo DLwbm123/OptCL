@@ -1,5 +1,9 @@
 # OptCL · 持续学习优化器
 
+**[在什么时候丢掉旧任务](matrix_evidence/README.md)**　固定同一批旧组，十类外接 DER++ 的双侧历史在再学一组后平均掉了 50.33 点，其中跨组失分增加 41.46 点。无回放百类的主要损失发生在更长的后续阶段。[逐组记录](matrix_evidence/transition_groups.csv) · [切换分解](matrix_evidence/transitions.csv)
+
+**[固定七类的正反域序](matrix_domain_context_v267/report_zh.md)**　无回放 PACS，两个顺序与两颗种子交叉，ResNet-18 与 DeiT-Tiny 的 AP 为 83.26% 和 75.07%。相对同流 FOGO 高 1.71 和 6.47 点，但两模型在四条流中都低于早期的 v209。
+
 [方法推导与有效范围](matrix_evidence/method_zh.md)　[实测历史与阶段数对照](matrix_age_v264/report_zh.md)　[训练流程和逐项证据](matrix_evidence/README.md)
 
 **[单文件 PyTorch 优化器](matrix_evidence/optimizer.py)**　[接入、混合精度与状态恢复](matrix_evidence/usage_zh.md) · [跨架构开发结果](matrix_evidence/README.md)。只传参数与总梯度，任务切换时可压缩历史。普通训练和外部 DER++ 都使用同一接口。CPU 上核对了多层感知机、卷积网络和 Transformer 共 684 次参数更新。

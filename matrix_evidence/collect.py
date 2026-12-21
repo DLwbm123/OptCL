@@ -118,6 +118,57 @@ def compare():
     save(here/"runs.csv",rows)
     save(here/"paired.csv",diffs)
     bound(rows)
+    transitions(rows)
+
+
+def transitions(rows):
+    """Decompose the drop for the very same old tasks, not consecutive group averages."""
+    detail,totals = [],[]
+    for x in rows:
+        if x["version"] not in CASES or x["row"]=="":
+            continue
+        folder = (root/x["source"]).parent
+        raw = json.loads((folder/("run-"+str(x["row"])+".json")).read_text())
+        stages = raw["stages"]
+        n = len(stages)
+        assert n in (4,5,10)
+        tag = {k:x[k] for k in ("setting","model","order","seed","version","rule","row")}
+        current = []
+        for j in range(n-1):
+            values = {}
+            sizes = []
+            for key,t in (("entry",j),("next",j+1),("end",n-1)):
+                s = stages[t]
+                if "grid" in s:
+                    r = s["grid"][j]
+                    assert r["task"]==j+1
+                    h,w,size = r["hits"],r["within"],r["n"]
+                else:
+                    h,size = s["hits"][j],s["total"][j]
+                    w = s["within"][j] if "within" in s else None
+                assert 0<=h<=size
+                sizes.append(size)
+                values[key] = 100*h/size
+                if w is not None:
+                    assert h<=w<=size
+                    values[key+"_within"] = 100*w/size
+            assert min(sizes)==max(sizes)>0
+            for start,end,key in (("entry","next","immediate"),("next","end","later")):
+                values[key] = values[start]-values[end]
+                if start+"_within" in values:
+                    a = values[start+"_within"]-values[end+"_within"]
+                    values[key+"_within"] = a
+                    values[key+"_cross"] = values[key]-a
+            current.append(values)
+            detail.append(dict(**tag,group=j+1,remaining=n-j-1,**values))
+        assert len(current)==n-1
+        avg = {k:sum(d[k] for d in current)/len(current) for k in current[0]}
+        assert isclose(x["old_initial"],avg["entry"],abs_tol=1.e-5)
+        assert isclose(x["old"],avg["end"],abs_tol=1.e-5)
+        assert isclose(x["old_drop"],avg["immediate"]+avg["later"],abs_tol=1.e-5)
+        totals.append(dict(**tag,old_tasks=n-1,**avg))
+    save(here/"transition_groups.csv",detail)
+    save(here/"transitions.csv",totals)
 
 
 def bound(rows):
@@ -140,7 +191,7 @@ def bound(rows):
 
 
 # Only closed development experiments are included.
-CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,252,254,255,256,257,261,262,264,265)
+CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,252,254,255,256,257,260,261,262,264,265,266,267)
 
 if __name__=="__main__":
     compare()
