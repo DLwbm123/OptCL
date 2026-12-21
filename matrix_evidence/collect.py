@@ -119,7 +119,7 @@ def bound(rows):
 
 
 # Only closed development experiments are included.
-CASES = (229,230,231,232,233,234,235,236,237,239)
+CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,246,247)
 
 if __name__=="__main__":
     compare()
