@@ -32,6 +32,8 @@ opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.
 
 两个任务各 64 步、256 道固定测试题，seed 42。与图像分类 14 对分开报告。[随机投影首轮](matrix_instruction_pair_v331/report_zh.md)的两项终测均值为 23.63% 和 0.78%。[公式、代码与实测核查](matrix_instruction_pair_v331/alignment_zh.md)列出插值、专家秩和冻结配额差异。本项目仅做有限训练量对照。论文表 2 的 AP 来自完整十任务。
 
+[对齐矩阵步幅并关闭初值缩放的实验](matrix_instruction_history_v336/report_zh.md)从同一次识别首学分叉。开启历史时的均值为 35.74%，关闭为 37.50%。这条结果限于改过尺度的版本。[允许部分随机重合](matrix_overlap_v339/report_zh.md)的另一个候选已通过数值检验，尚无训练收益证据。
+
 ## 训练成本
 
 在共享 GPU 7 上，十类 ResNet-18 的 128+32 张合成输入交错计时中，默认 Adam 完整计算步为 **99.97 ms**，A 的实验实现为 **162.31 ms**，约为 **1.62 倍**。训练中优化器状态为 87.25 和 133.03 MiB，A 在阶段切换后压缩到 1.13 MiB。计时不含数据读取、回放抽样、切换和验证。[测量条件与逐块记录](matrix_compute_pair_v329/report_zh.md) · [主要算术量约 1.15 倍的推导](matrix_compute_pair_v329/cost_zh.md)
