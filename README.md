@@ -22,6 +22,8 @@ opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.
 
 相同训练器的 14 条开发配对中，13 条终点平均准确率（AP）更高，9 条旧组从首学到终点掉分更少。十类首学和末组分别低 2.80 和 3.80 点。PACS 上 DeiT-Tiny 的增益主要来自首学，旧域净下降还多 0.75 点。各流程复用了开发划分，且项目内的 FOGO 与论文正式数值有差距，不能据此宣称超过论文。
 
+[曲率反例与首学分解](matrix_history_audit_v332/report_zh.md)说明交错位移不能保证找对高敏感方向。[矩阵运动复算](matrix_evidence/motion_zh.md)量化了实际缩步和新增矩阵的干预。[从头训练的 CIFAR-100 与 DER++](matrix_hundred_v259/report_zh.md)另测早期累计参考版，单种子 AP 12.36%，低于原路径法的 15.82%。这条未进入上表。
+
 ## 训练成本
 
 在共享 GPU 7 上，十类 ResNet-18 的 128+32 张合成输入交错计时中，默认 Adam 完整计算步为 **99.97 ms**，A 的实验实现为 **162.31 ms**，约为 **1.62 倍**。训练中优化器状态为 87.25 和 133.03 MiB，A 在阶段切换后压缩到 1.13 MiB。计时不含数据读取、回放抽样、切换和验证。[测量条件与逐块记录](matrix_compute_pair_v329/report_zh.md) · [主要算术量约 1.15 倍的推导](matrix_compute_pair_v329/cost_zh.md)
