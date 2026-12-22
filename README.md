@@ -10,7 +10,7 @@
 
 | 训练设置 | 架构 | 配对改动 | 平均 AP | 收益和局限 |
 |---|---|---|---:|---|
-| [CIFAR-10 外接 DER++](matrix_contrast_repeat_v294/report_zh.md) | ResNet-18 | 双侧历史加行差转向，2 个种子 | 46.02% → 47.12% | 两次均提高。[同角度对照](matrix_turn_control_v296/report_zh.md)在首颗种子高出转向版 1.48 点，目标方向的贡献仍不确定 |
+| [CIFAR-10 外接 DER++](matrix_contrast_repeat_v294/report_zh.md) | ResNet-18 | 双侧历史加行差转向，2 个种子 | 46.02% → 47.12% | 两次均高于原双侧更新。[同角度对照](matrix_turn_repeat_v307/report_zh.md)的均值为 47.80%，目标转向的最差旧组比对照高 3.40 点 |
 | [CIFAR-100 无回放](matrix_row_cross_v288/report_zh.md) | ResNet-18 | 新矩阵增加逐行球，2 个类序 × 2 个种子 | 52.68% → 55.28% | 四次均提高，旧组高 2.95 点，末组最差一条低 6.40 点 |
 | [CIFAR-100 无回放](matrix_row_cross_v288/report_zh.md) | DeiT-Tiny | 同一改动和四条配对 | 51.525% → 52.565% | 三次 AP 提高，四次 AF 均增加，首学平均提高 2.30 点 |
 | [PACS 无回放](matrix_domain_context_v267/report_zh.md) | ResNet-18 / DeiT-Tiny | 同一固定七类训练器，将 FOGO 换为历史调节方案，分别 4 条配对 | 81.55% → 83.26% / 68.60% → 75.07% | 两种架构在全部四条流上都低于项目早期 v209 |
