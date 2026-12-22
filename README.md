@@ -1,12 +1,41 @@
 # OptCL · 持续学习优化器
 
-[单文件 PyTorch 实现](matrix_evidence/optimizer.py) · [训练与恢复示例](matrix_evidence/usage_zh.md) · [数学推导](matrix_evidence/method_zh.md) · [44 篇论文与实验的对应表](matrix_evidence/reading_zh.md) · [复现实验与局限](matrix_evidence/README.md)
+[当前方法与结果](matrix_evidence/current_zh.md) · [单文件 PyTorch 实现](matrix_evidence/optimizer.py) · [训练和恢复](matrix_evidence/usage_zh.md) · [数学推导](matrix_evidence/method_zh.md) · [44 篇论文与实验](matrix_evidence/reading_zh.md) · [开发记录](matrix_evidence/README.md)
 
-优化器只使用参数、合并后的总梯度、学习率和阶段切换。每个阶段结束时，比较两个交错时段的实际位移，保留能重复出现的左右方向。后续更新用这些方向确定矩阵移动的代价。训练器可以独立使用 DER++，由它维护回放、计算损失并反向传播一次。优化器没有样本缓存。
+**用本阶段实际走过的方向，决定下一阶段哪些矩阵更新应当放慢。** 优化器把每 32 步交替分到两个时段，按位移的一致程度给左右方向赋权，每侧最多保留 8 个方向。下一阶段对动量做四轮谱迭代，在保护这些方向的同时，限制更新沿当前总梯度上升。新出现的矩阵没有历史，满足条件时用累计梯度确定参考方向和幅度。
 
-[同一组设置在三种训练流程中的结果](matrix_evidence/fixed_zh.md)同时列出固定选项的表现、同训练器 FOGO、首学和保持的代价，以及哪些更新路径在本次数据上等价。
+训练器只交给优化器参数、合并后的总梯度、学习率与阶段切换。使用 DER++ 时，原训练器继续管理样本缓存、旧预测和损失。优化器自身不保存样本、标签、特征或单独的回放梯度。全程无回放的训练单独报告。
 
-## 最近的开发复核
+~~~python
+from matrix_evidence.optimizer import ContinualMatrix
+
+opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.5)
+~~~
+
+这是下图的固定配置 A。按原训练循环反传和裁剪，再调用 `opt.step()`，每个阶段结束时调用 `opt.finish_task()`。不传上述选项仍是早期默认设置。更换可训练参数和保存、恢复状态见[完整示例](matrix_evidence/usage_zh.md)。
+
+## 同一套设置与 FOGO 的比较
+
+![三种训练流程的终点 AP、首学和旧组净下降](matrix_evidence/overview.svg)
+
+[完整数表与实验条件](matrix_evidence/current_zh.md) · [逐组复核](matrix_evidence/fogo_zh.md) · [逐条配对](matrix_evidence/fixed_streams.csv) · [复算图表](matrix_evidence/overview.py)
+
+相同训练器的 14 条开发配对中，13 条终点平均准确率（AP）更高，9 条旧组从首学到终点掉分更少。十类首学和末组分别低 2.80 和 3.80 点。PACS 上 DeiT-Tiny 的增益主要来自首学，旧域净下降还多 0.75 点。各流程复用了开发划分，且项目内的 FOGO 与论文正式数值有差距，不能据此宣称超过论文。
+
+## 训练成本
+
+在共享 GPU 7 上，十类 ResNet-18 的 128+32 张合成输入交错计时中，默认 Adam 完整计算步为 **99.97 ms**，A 的实验实现为 **162.31 ms**，约为 **1.62 倍**。训练中优化器状态为 87.25 和 133.03 MiB，A 在阶段切换后压缩到 1.13 MiB。计时不含数据读取、回放抽样、切换和验证。[测量条件与逐块记录](matrix_compute_pair_v329/report_zh.md) · [主要算术量约 1.15 倍的推导](matrix_compute_pair_v329/cost_zh.md)
+
+## 候选机制和复验
+
+[近期平均](matrix_path_mixture_v323/report_zh.md)在十类种子 73621 上将 AP 从 43.80% 提高到 46.56%，首学从 93.62% 提高到 94.70%。四次均选近期平均，没有证据证明自适应选择在这条流上提供了额外收益。[联合坐标](matrix_affine_repeat_v325/report_zh.md)两颗种子的平均 AP 为 47.39%，相对原更新分别高 2.94 点、低 0.20 点，未通过复验。
+
+[逐行球约束](matrix_row_cross_v288/report_zh.md)在预训练百类无回放的四条内部配对上，ResNet-18 的 AP 从 52.68% 提高至 55.28%，DeiT-Tiny 从 51.525% 提高至 52.565%，后者四次平均遗忘均增加。此项保留为可选设置。下方的详细开发结果保留了不同机制、对照和未通过的实验。
+
+<details>
+<summary>展开前期开发记录与分项结果</summary>
+
+### 其他已复核的组合
 
 下表的 AP 是各组在训练结束时的准确率均值，差值以百分点计。每行只比较相同的架构、划分、顺序、训练种子和训练器。这里没有使用正式测试。不同设置之间的数字不作横向排名。
 
@@ -20,9 +49,6 @@
 [逐条配对](matrix_evidence/repeated_pairs.csv) · [重复次数、均值和极差](matrix_evidence/repeated.csv) · [终点变化中的首学与保持](matrix_evidence/contribution.svg) · [方向、步长和反例](matrix_evidence/README.md#跨任务表现和归因分开看)
 
 三种设置的收益来源不同，尚未找到在三者上均有稳定增益的附加机制。各次探索的对照、失败、数值核查和原始汇总保留在版本目录中。
-
-<details>
-<summary>展开前期开发记录与分项结果</summary>
 
 **[外接 DER++ 的两颗种子](matrix_contrast_repeat_v294/report_zh.md)**　保留训练器的回放区与损失，只替换优化器。CIFAR-10 从头训练，行差转向将平均 AP 从 46.02% 提高到 47.12%，最差旧组均提高 3.50 点。另一种同时匹配步长和预计下降量的方向对照为 47.41%。[固定类别的跨域训练](matrix_gram_domains_v295/report_zh.md)中未复现转向收益。
 
