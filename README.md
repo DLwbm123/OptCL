@@ -24,6 +24,10 @@ opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.
 
 [曲率反例与首学分解](matrix_history_audit_v332/report_zh.md)说明交错位移不能保证找对高敏感方向。[矩阵运动复算](matrix_evidence/motion_zh.md)量化了实际缩步和新增矩阵的干预。[从头训练的 CIFAR-100 与 DER++](matrix_hundred_v259/report_zh.md)另测早期累计参考版，单种子 AP 12.36%，低于原路径法的 15.82%。这条未进入上表。
 
+## 7B 连续视觉问答
+
+[识别与位置两任务](matrix_instruction_pair_v331/report_zh.md)各训练 64 步，固定 A 和作者公开代码版 FOGO 的终测均值分别为 **23.63% 和 0.78%**。两者首学差异很大。FOGO 刚学完识别只答对 1/256，尚不足以比较抗遗忘能力。该组使用随机初始视觉投影，识别只覆盖一轮的 2.66%，与上方 14 对分开报告。[公式、代码和实际更新核查](matrix_instruction_pair_v331/alignment_zh.md)列出慢快方向插值、单专家秩和冻结配额的差异。
+
 ## 训练成本
 
 在共享 GPU 7 上，十类 ResNet-18 的 128+32 张合成输入交错计时中，默认 Adam 完整计算步为 **99.97 ms**，A 的实验实现为 **162.31 ms**，约为 **1.62 倍**。训练中优化器状态为 87.25 和 133.03 MiB，A 在阶段切换后压缩到 1.13 MiB。计时不含数据读取、回放抽样、切换和验证。[测量条件与逐块记录](matrix_compute_pair_v329/report_zh.md) · [主要算术量约 1.15 倍的推导](matrix_compute_pair_v329/cost_zh.md)
