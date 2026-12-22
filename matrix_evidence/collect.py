@@ -31,7 +31,7 @@ def read_results():
     for r in read(transfer):
         if r["role"] in ("reference","restore"):
             yield transfer,217,("FOGO" if r["role"]=="reference" else "restore"),r
-    domains = set()
+    domains,hundred = set(),set()
     for v in CASES:
         folder, = root.glob(f"matrix_*_v{v}")
         path = folder/"results"/"scores.csv"
@@ -42,7 +42,20 @@ def read_results():
             assert int(r["row"])==i and r["rule"]==plan["rules"][i]
             tr = "model" in r
             domain = plan["reference"] == 210
-            if domain:
+            if plan["reference"]==221:
+                assert plan["tasks"]==10 and not tr
+                r["hundred"] = True
+                seed = int(r["seed"])
+                if seed not in hundred and seed in (83101,83102):
+                    hundred.add(seed)
+                    archive = root/"matrix_trajectory_v226/results/runs.csv"
+                    for old in read(archive):
+                        if int(old["seed"])!=seed:
+                            continue
+                        name = old["rule"]
+                        source = 221 if name in ("reference","rms") else (225 if name=="double" else 226)
+                        yield archive,source,"FOGO" if name=="reference" else name,dict(old,hundred=True)
+            elif domain:
                 _,m,j,order,seed = plan["jobs"][i]
                 assert (r["model"],int(r["order"]))==(plan["models"][m],order)
                 r["domain"] = True
@@ -65,9 +78,11 @@ def table():
     for path,v,tag,r in read_results():
         tr = "model" in r
         domain = r.get("domain",False)
-        tasks = 4 if domain else (10 if tr else 5)
-        x = dict(setting="PACS" if domain else ("current_only" if tr else "external_DER++"),
-                 model=r.get("model","cnn"),order=r.get("order","fixed"),
+        hundred = r.get("hundred",False)
+        tasks = 4 if domain else (10 if tr or hundred else 5)
+        protocol = "PACS" if domain else ("current_only" if tr else "external_DER++")
+        x = dict(setting="external_DER++_100" if hundred else protocol,
+                 model=r.get("model","cnn"),order=r.get("order","seeded" if hundred else "fixed"),
                  seed=int(r["seed"]),version=v,rule=tag)
         for k in ("ap","old","af","learn","last"):
             x[k] = float(r[k] if k in r else r[k.upper()])
@@ -80,6 +95,9 @@ def table():
             x["within"] = float(r.get("within_old",r.get("within")))
             x["cross"] = float(r.get("gap_old",r.get("cross")))
             assert isclose(x["within"]-x["cross"],x["old"],abs_tol=1.e-5)
+        if hundred:
+            x["pred_last"] = float(r["pred_last"])
+            x["full"] = float(r["full"])
         x["source"] = path.relative_to(root).as_posix()
         x["diagnostic_only"] = int(v in NUMERICAL_FAILURES)
         x["row"] = r.get("row","")
@@ -101,8 +119,9 @@ def compare():
     rows,diffs = [],[]
     for key,group in groupby(sorted(table(),key=cohort),key=cohort):
         data = list(group)
-        bases = [x for x in data if x["rule"] in ("FOGO","restore","v209")
-                 and x["version"] in (169,210,217,220)]
+        bases = [x for x in data if (x["rule"] in ("FOGO","restore","v209")
+                 and x["version"] in (169,210,217,220,221))
+                 or (x["rule"]=="path" and x["version"]==226)]
         for x in data:
             rows.append(x)
             for b in bases:
@@ -111,7 +130,7 @@ def compare():
                 d = {k:x[k] for k in ("setting","model","order","seed","version","rule")}
                 d["against"] = b["rule"]
                 d["diagnostic_only"] = x["diagnostic_only"]
-                for k in ("ap","old","af","learn","last","old_initial","old_drop","within","cross"):
+                for k in ("ap","old","af","learn","last","old_initial","old_drop","within","cross","pred_last","full"):
                     if k in b and k in x:
                         d[k] = x[k]-b[k]
                 assert isclose(d["old_initial"]-d["old_drop"],d["old"],abs_tol=1.e-5)
@@ -138,11 +157,17 @@ def destinations(rows):
         for j in range(n):
             if "grid" in last:
                 r=last["grid"][j]
-                pred=r["lost_to"]
                 size,hits=r["n"],r["hits"]
-                assert pred[j]==0 and sum(pred)==r["cross"]==r["within"]-hits
-                scope="within_correct"
-                other=size-r["within"]
+                if "predicted" in r:
+                    pred=r["predicted"]
+                    assert sum(pred)==size and pred[j]>=hits
+                    scope="all"
+                    other=pred[j]-hits
+                else:
+                    pred=r["lost_to"]
+                    assert pred[j]==0 and sum(pred)==r["cross"]==r["within"]-hits
+                    scope="within_correct"
+                    other=size-r["within"]
             else:
                 pred=last["groups"][j]
                 size,hits=last["total"][j],last["hits"][j]
@@ -166,7 +191,11 @@ def destinations(rows):
         tag={k:x[k] for k in ("setting","model","order","seed","version","rule","row","diagnostic_only")}
         d=dict(**tag,scope=scope,**counts)
         if scope=="all":
-            d["predicted_last"]=sum(p[-1] for p in last["groups"])
+            pred_rows = [r["predicted"] for r in last["grid"]] if "grid" in last else last["groups"]
+            d["predicted_last"]=sum(p[-1] for p in pred_rows)
+            if "pred_last" in x:
+                n_old=counts["total"]-last["grid"][-1]["n"]
+                assert isclose(100*counts["later_last"]/n_old,x["pred_last"],abs_tol=1.e-5)
             assert d["predicted_last"]==d["later_last"]+d["last_hits"]+d["last_other"]
         data.append(d)
     save(here/"destinations.csv",data)
@@ -244,7 +273,7 @@ def bound(rows):
 # Tables include failed numerical checks for transparent reporting.
 NUMERICAL_FAILURES = (277,)
 # Only closed development experiments are included.
-CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,252,254,255,256,257,260,261,262,264,265,266,267,268,271,272,273,274,276,277,279,280,282,283,284,285,286,288,289,290,291,293,294,295,296,298,299,300,301,302,303,306,307,312,313,314,315,318,319)
+CASES = (229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,252,254,255,256,257,260,261,262,264,265,266,267,268,271,272,273,274,276,277,279,280,282,283,284,285,286,288,289,290,291,293,294,295,296,298,299,300,301,302,303,306,307,312,313,314,315,316,318,319)
 
 if __name__=="__main__":
     compare()

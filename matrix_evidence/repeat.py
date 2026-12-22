@@ -14,7 +14,16 @@ cohorts={
         "endpoint":{(234,"endpoint"),(275,"endpoint")},
         "length":{(234,"length"),(275,"length")},
         "none":{(230,"none"),(275,"none")},
+        "affine":{(306,"chart"),(325,"chart")},
+        "zero":{(326,"axis_zero")},
+        "constant":{(326,"axis_constant")},
         "FOGO":{(220,"FOGO")},
+    },
+    "external_DER++_100":{
+        "FOGO":{(221,"FOGO")},
+        "path":{(226,"path")},
+        "dual":{(259,"dual")},
+        "original":{(270,"context_pressure")},
     },
     "current_only":{
         "original":{(257,"pressure"),(265,"context_pressure"),(288,"context_pressure")},
@@ -35,7 +44,10 @@ cohorts={
 pairs={
     "external_DER++":[("split",x) for x in ("FOGO","endpoint","length","none","matched")]
                      +[("turn",x) for x in ("split","orthogonal","matched","FOGO")]
-                     +[("orthogonal","split"),("matched","FOGO")],
+                     +[("orthogonal","split"),("matched","FOGO")]
+                     +[("affine",x) for x in ("split","orthogonal","matched","FOGO","zero","constant")],
+    "external_DER++_100":[("path","FOGO"),("dual","FOGO"),("dual","path"),
+                          ("original","FOGO"),("original","path"),("original","dual")],
     "current_only":[("rows","original"),("rows","restore"),("rows","FOGO"),
                     ("original","restore"),("original","FOGO"),("moment","rows"),
                     ("moment","original"),("moment","reverse")],
