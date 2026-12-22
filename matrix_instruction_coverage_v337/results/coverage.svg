@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="562" viewBox="0 0 1180 562" role="img" aria-labelledby="title desc">
+<title id="title">增加识别训练量后的配对比较</title>
+<desc id="desc">原有 256 题比较两种识别训练预算，两项完整题库只比较长程训练后的终点。</desc>
+<rect width="1180" height="562" fill="#fff"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="36" y="46" font-size="26" font-weight="700" text-anchor="start" fill="#142d45">识别从 2,048 条增至 8,192 条后，两种方法的差距收窄</text>
+<circle cx="905" cy="38" r="6.7" fill="#00696b"/>
+<text x="921" y="45" font-size="18" font-weight="640" text-anchor="start" fill="#00696b">固定 A</text>
+<rect x="1026.2" y="32.2" width="11.6" height="11.6" fill="#a2491c"/>
+<text x="1048" y="45" font-size="18" font-weight="640" text-anchor="start" fill="#a2491c">FOGO</text>
+<text x="36" y="76" font-size="16" font-weight="400" text-anchor="start" fill="#465f75">CL4VQA  ·  Vicuna-7B  ·  相同 LCS-558K 投影  ·  seed 42  ·  位置始终训练 64 步</text>
+<line x1="36" x2="1142" y1="97" y2="97" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<line x1="592" x2="592" y1="120" y2="471" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<text x="36" y="135" font-size="21" font-weight="700" text-anchor="start" fill="#142d45">同一批 256 道识别题</text>
+<text x="36" y="163" font-size="15" font-weight="400" text-anchor="start" fill="#465f75">64 步与 256 步分别训练 2,048 和 8,192 个对话。</text>
+<line x1="195.0" x2="195.0" y1="206" y2="468" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<text x="195.0" y="196" font-size="13" font-weight="400" text-anchor="middle" fill="#465f75">0%</text>
+<line x1="287.5" x2="287.5" y1="206" y2="468" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<text x="287.5" y="196" font-size="13" font-weight="400" text-anchor="middle" fill="#465f75">30%</text>
+<line x1="380.0" x2="380.0" y1="206" y2="468" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<text x="380.0" y="196" font-size="13" font-weight="400" text-anchor="middle" fill="#465f75">60%</text>
+<text x="453" y="196" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">正确率</text>
+<text x="548" y="196" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">差值 ± SE</text>
+<text x="36" y="244.75" font-size="15" font-weight="400" text-anchor="start" fill="#142d45">64 步  ·  识别首学</text>
+<line x1="195" x2="340.73567708333337" y1="227.75" y2="227.75" stroke="#00696b" stroke-linecap="round" stroke-width="2.3"/>
+<circle cx="340.73567708333337" cy="227.75" r="6.7" fill="#00696b"/>
+<text x="453" y="232.75" font-size="15" font-weight="600" text-anchor="end" fill="#00696b">47.27%</text>
+<line x1="195" x2="294.9674479166667" y1="249.75" y2="249.75" stroke="#a2491c" stroke-linecap="round" stroke-width="2.3"/>
+<rect x="289.1674479166667" y="243.95" width="11.6" height="11.6" fill="#a2491c"/>
+<text x="453" y="254.75" font-size="15" font-weight="600" text-anchor="end" fill="#a2491c">32.42%</text>
+<text x="548" y="235.75" font-size="17" font-weight="650" text-anchor="end" fill="#142d45">+14.84</text>
+<text x="548" y="255.75" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">± 3.13</text>
+<text x="36" y="310.25" font-size="15" font-weight="400" text-anchor="start" fill="#142d45">64 步  ·  位置后识别</text>
+<line x1="195" x2="333.50911458333337" y1="293.25" y2="293.25" stroke="#00696b" stroke-linecap="round" stroke-width="2.3"/>
+<circle cx="333.50911458333337" cy="293.25" r="6.7" fill="#00696b"/>
+<text x="453" y="298.25" font-size="15" font-weight="600" text-anchor="end" fill="#00696b">44.92%</text>
+<line x1="195" x2="311.8294270833333" y1="315.25" y2="315.25" stroke="#a2491c" stroke-linecap="round" stroke-width="2.3"/>
+<rect x="306.0294270833333" y="309.45" width="11.6" height="11.6" fill="#a2491c"/>
+<text x="453" y="320.25" font-size="15" font-weight="600" text-anchor="end" fill="#a2491c">37.89%</text>
+<text x="548" y="301.25" font-size="17" font-weight="650" text-anchor="end" fill="#142d45">+7.03</text>
+<text x="548" y="321.25" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">± 2.37</text>
+<text x="36" y="375.75" font-size="15" font-weight="400" text-anchor="start" fill="#142d45">256 步  ·  识别首学</text>
+<line x1="195" x2="340.73567708333337" y1="358.75" y2="358.75" stroke="#00696b" stroke-linecap="round" stroke-width="2.3"/>
+<circle cx="340.73567708333337" cy="358.75" r="6.7" fill="#00696b"/>
+<text x="453" y="363.75" font-size="15" font-weight="600" text-anchor="end" fill="#00696b">47.27%</text>
+<line x1="195" x2="328.69140625" y1="380.75" y2="380.75" stroke="#a2491c" stroke-linecap="round" stroke-width="2.3"/>
+<rect x="322.89140625" y="374.95" width="11.6" height="11.6" fill="#a2491c"/>
+<text x="453" y="385.75" font-size="15" font-weight="600" text-anchor="end" fill="#a2491c">43.36%</text>
+<text x="548" y="366.75" font-size="17" font-weight="650" text-anchor="end" fill="#142d45">+3.91</text>
+<text x="548" y="386.75" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">± 2.33</text>
+<text x="36" y="441.25" font-size="15" font-weight="600" text-anchor="start" fill="#142d45">256 步  ·  位置后识别</text>
+<line x1="195" x2="333.50911458333337" y1="424.25" y2="424.25" stroke="#00696b" stroke-linecap="round" stroke-width="2.3"/>
+<circle cx="333.50911458333337" cy="424.25" r="6.7" fill="#00696b"/>
+<text x="453" y="429.25" font-size="15" font-weight="600" text-anchor="end" fill="#00696b">44.92%</text>
+<line x1="195" x2="337.12239583333337" y1="446.25" y2="446.25" stroke="#a2491c" stroke-linecap="round" stroke-width="2.3"/>
+<rect x="331.32239583333336" y="440.45" width="11.6" height="11.6" fill="#a2491c"/>
+<text x="453" y="451.25" font-size="15" font-weight="600" text-anchor="end" fill="#a2491c">46.09%</text>
+<text x="548" y="432.25" font-size="17" font-weight="650" text-anchor="end" fill="#142d45">−1.17</text>
+<text x="548" y="452.25" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">± 1.96</text>
+<text x="625" y="135" font-size="21" font-weight="700" text-anchor="start" fill="#142d45">识别 256 步后，两项完整题库终测</text>
+<text x="625" y="163" font-size="15" font-weight="400" text-anchor="start" fill="#465f75">识别后再训练位置，每道题终测一次。</text>
+<line x1="784.0" x2="784.0" y1="206" y2="468" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<text x="784.0" y="196" font-size="13" font-weight="400" text-anchor="middle" fill="#465f75">0%</text>
+<line x1="876.5" x2="876.5" y1="206" y2="468" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<text x="876.5" y="196" font-size="13" font-weight="400" text-anchor="middle" fill="#465f75">30%</text>
+<line x1="969.0" x2="969.0" y1="206" y2="468" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<text x="969.0" y="196" font-size="13" font-weight="400" text-anchor="middle" fill="#465f75">60%</text>
+<text x="1042" y="196" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">正确率</text>
+<text x="1137" y="196" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">差值 ± SE</text>
+<text x="625" y="255.66666666666666" font-size="15" font-weight="400" text-anchor="start" fill="#142d45">识别  ·  6,265 题</text>
+<line x1="784" x2="937.994413475" y1="238.66666666666666" y2="238.66666666666666" stroke="#00696b" stroke-linecap="round" stroke-width="2.3"/>
+<circle cx="937.994413475" cy="238.66666666666666" r="6.7" fill="#00696b"/>
+<text x="1042" y="243.66666666666666" font-size="15" font-weight="600" text-anchor="end" fill="#00696b">49.94%</text>
+<line x1="784" x2="933.7126896083333" y1="260.66666666666663" y2="260.66666666666663" stroke="#a2491c" stroke-linecap="round" stroke-width="2.3"/>
+<rect x="927.9126896083334" y="254.86666666666662" width="11.6" height="11.6" fill="#a2491c"/>
+<text x="1042" y="265.66666666666663" font-size="15" font-weight="600" text-anchor="end" fill="#a2491c">48.56%</text>
+<text x="1137" y="246.66666666666666" font-size="17" font-weight="650" text-anchor="end" fill="#142d45">+1.39</text>
+<text x="1137" y="266.66666666666663" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">± 0.38</text>
+<text x="625" y="343.0" font-size="15" font-weight="400" text-anchor="start" fill="#142d45">位置  ·  702 题</text>
+<line x1="784" x2="901.2720796666666" y1="326.0" y2="326.0" stroke="#00696b" stroke-linecap="round" stroke-width="2.3"/>
+<circle cx="901.2720796666666" cy="326.0" r="6.7" fill="#00696b"/>
+<text x="1042" y="331.0" font-size="15" font-weight="600" text-anchor="end" fill="#00696b">38.03%</text>
+<line x1="784" x2="899.0759733416667" y1="348.0" y2="348.0" stroke="#a2491c" stroke-linecap="round" stroke-width="2.3"/>
+<rect x="893.2759733416667" y="342.2" width="11.6" height="11.6" fill="#a2491c"/>
+<text x="1042" y="353.0" font-size="15" font-weight="600" text-anchor="end" fill="#a2491c">37.32%</text>
+<text x="1137" y="334.0" font-size="17" font-weight="650" text-anchor="end" fill="#142d45">+0.71</text>
+<text x="1137" y="354.0" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">± 1.28</text>
+<text x="625" y="430.3333333333333" font-size="15" font-weight="600" text-anchor="start" fill="#142d45">两任务等权均值</text>
+<line x1="784" x2="919.6332467249999" y1="413.3333333333333" y2="413.3333333333333" stroke="#00696b" stroke-linecap="round" stroke-width="2.3"/>
+<circle cx="919.6332467249999" cy="413.3333333333333" r="6.7" fill="#00696b"/>
+<text x="1042" y="418.3333333333333" font-size="15" font-weight="600" text-anchor="end" fill="#00696b">43.99%</text>
+<line x1="784" x2="916.394331475" y1="435.3333333333333" y2="435.3333333333333" stroke="#a2491c" stroke-linecap="round" stroke-width="2.3"/>
+<rect x="910.594331475" y="429.5333333333333" width="11.6" height="11.6" fill="#a2491c"/>
+<text x="1042" y="440.3333333333333" font-size="15" font-weight="600" text-anchor="end" fill="#a2491c">42.94%</text>
+<text x="1137" y="421.3333333333333" font-size="17" font-weight="650" text-anchor="end" fill="#142d45">+1.05</text>
+<text x="1137" y="441.3333333333333" font-size="14" font-weight="400" text-anchor="end" fill="#465f75">± 0.67</text>
+<line x1="36" x2="1142" y1="486" y2="486" stroke="#d5e0e6" stroke-linecap="round" stroke-width="1"/>
+<text x="36" y="514" font-size="15" font-weight="400" text-anchor="start" fill="#465f75">差值为固定 A 减 FOGO，单位为百分点。SE 按同图问题聚合，仅描述这两条训练轨迹的抽题误差。</text>
+<text x="36" y="540" font-size="15" font-weight="400" text-anchor="start" fill="#465f75">完整题库没有识别首学测量，不能用子集首学和全库终测估计遗忘。这里的两任务均值与论文十任务 AP 口径不同。</text>
+</g></svg>
