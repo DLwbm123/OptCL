@@ -1,0 +1,71 @@
+{
+  "frozen": true,
+  "version": 338,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "devices": [
+    7
+  ],
+  "jobs": [
+    [
+      338,
+      0
+    ]
+  ],
+  "rules": [
+    "paired"
+  ],
+  "max_seconds": 55800,
+  "max_bytes": 1000000000,
+  "planned_bytes": 120000000,
+  "seed": 42,
+  "tasks": [
+    "recognition",
+    "location"
+  ],
+  "training": [
+    2048,
+    2048
+  ],
+  "evaluation": [
+    256,
+    256
+  ],
+  "batch": 32,
+  "replicas": 2,
+  "micro": 16,
+  "eval_micro": 8,
+  "rank": 16,
+  "experts": 4,
+  "alpha": 16,
+  "dropout": 0.05,
+  "top_k": 2,
+  "aux": 0.1,
+  "lr": 0.0002,
+  "projector_lr": 2e-05,
+  "warmup": 0.03,
+  "length": 2048,
+  "grad_clip": 1,
+  "epochs": 1,
+  "model": "lmsys/vicuna-7b-v1.5",
+  "vision": "openai/clip-vit-large-patch14-336",
+  "optimizer": {
+    "condition": true,
+    "coefficient": 0.5,
+    "rms": 0.00035
+  },
+  "annotations": {
+    "train_q_recognition.json": "1y5opV_MoOBXKl5aDD91u-QPbTx5W54Tv",
+    "train_q_location.json": "11Czp9uIjKQijETy-MrpEnwx5-pLS82FY",
+    "test_q_recognition.json": "1O1b76AUowjxuszoKFQ4fRuwbf4VC6gDK",
+    "test_q_location.json": "1wvDe8zWNXWxQQGKEg0tf6Svj54i39iEe"
+  },
+  "projector_source": "https://huggingface.co/liuhaotian/llava-v1.5-mlp2x-336px-pretrain-vicuna-7b-v1.5/resolve/5414da88308e4287a29f2e9609256458afb0a981/mm_projector.bin",
+  "projector_bytes": 41961085,
+  "zero_limit": 64,
+  "wrong_n": 128,
+  "source_run": 335,
+  "penalties": [
+    128,
+    0
+  ]
+}
