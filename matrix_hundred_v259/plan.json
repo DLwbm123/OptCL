@@ -1,0 +1,90 @@
+{
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "partition": 181021,
+  "offset": 0,
+  "heldout": 50,
+  "train": 450,
+  "rate": 0.1,
+  "epochs": 50,
+  "derpp": {
+    "buffer_size": 500,
+    "replay_batch_size": 32,
+    "alpha": 0.1,
+    "beta": 0.5,
+    "temperature": 2
+  },
+  "target": 0.0002,
+  "transfer": {
+    "head_lr": 0.0005,
+    "adam_lr": 0.0005,
+    "ns_steps_slow": 4,
+    "ns_steps_fast": 4,
+    "xi": 0.2,
+    "gamma_st_min": 0.15,
+    "gamma_st_max": 0.4,
+    "gamma_lt": 1,
+    "gamma_lt_pos": 1,
+    "lt_target_radius": 1,
+    "reset_every": 50,
+    "update_scale": 0.1,
+    "head_update_scale": 0.05
+  },
+  "learning_rate": 0.002,
+  "clip": 2,
+  "reference": 221,
+  "frozen": true,
+  "development_only": true,
+  "version": 259,
+  "tasks": 10,
+  "batches": 36,
+  "batch_size": 128,
+  "devices": [
+    7
+  ],
+  "rules": [
+    "dual"
+  ],
+  "jobs": [
+    [
+      3,
+      3,
+      0,
+      83101,
+      1
+    ]
+  ],
+  "parameters": [
+    {
+      "rms": 0.00035,
+      "beta": 0.85,
+      "iterations": 4,
+      "rank": 8,
+      "penalty": 128,
+      "vector_factor": 0.25,
+      "prior": 80,
+      "span": 32,
+      "split": true,
+      "guard": true,
+      "half": 0.125,
+      "pooling": 1,
+      "weight": 1,
+      "window": 0.95,
+      "threshold": 0.002,
+      "size": 0.8,
+      "noise": 2.5,
+      "tracking": 0.2
+    }
+  ],
+  "input_policy": [
+    "parameters",
+    "total_gradient",
+    "step_schedule",
+    "task_boundary",
+    "optimizer_state"
+  ],
+  "max_bytes": 1000000000,
+  "planned_bytes": 120000000,
+  "max_seconds": 21600,
+  "graph": true,
+  "stop_on_failure": true
+}
