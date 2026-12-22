@@ -102,13 +102,13 @@ def compare(rows):
     return out
 
 
-def aggregate(rows):
+def aggregate(rows,common=True):
     same=defaultdict(set)
     for r in rows:
         same[key(r)].add(r["row_bound"])
     by=defaultdict(list)
     for r in rows:
-        if r["paired"] and len(same[key(r)])==2:
+        if r["paired"] and (not common or len(same[key(r)])==2):
             by[r["setting"],r["model"],r["row_bound"]].append(r)
     for (setting,model,bounded),group in sorted(by.items()):
         out=dict(setting=setting,model=model,row_bound=bounded,pairs=len(group))
@@ -127,6 +127,7 @@ if __name__=="__main__":
     b=list(aggregate(a))
     write("fixed_streams",a)
     write("fixed_common",b)
+    write("fixed_fogo",list(aggregate(a,common=False)))
     print(len(a),"settings on",len({r["record"] for r in a}),"distinct trajectories")
     for r in b:
         print(r["setting"],r["model"],r["row_bound"],r["pairs"],
