@@ -1,0 +1,216 @@
+{
+  "schedule": [
+    {
+      "span": 32,
+      "positive": 25.590170511540503,
+      "negative": 6.409829488459497,
+      "R_over_D": 0.5993856569712814,
+      "original_mass": 0.4713854170013209,
+      "rate_centered_mass": 1.0
+    },
+    {
+      "span": 16,
+      "positive": 19.468933409490464,
+      "negative": 12.531066590509536,
+      "R_over_D": 0.21680833809315403,
+      "original_mass": 0.9102089922013626,
+      "rate_centered_mass": 1.0
+    },
+    {
+      "span": 8,
+      "positive": 17.27121450103234,
+      "negative": 14.72878549896766,
+      "R_over_D": 0.07945090631452123,
+      "original_mass": 0.987454301025363,
+      "rate_centered_mass": 1.0
+    },
+    {
+      "span": 4,
+      "positive": 16.25096675605748,
+      "negative": 15.74903324394252,
+      "R_over_D": 0.015685422253592485,
+      "original_mass": 0.9995080560916285,
+      "rate_centered_mass": 1.0
+    },
+    {
+      "span": 2,
+      "positive": 15.75,
+      "negative": 16.25,
+      "R_over_D": -0.015625,
+      "original_mass": 0.9995118379301928,
+      "rate_centered_mass": 1.0
+    },
+    {
+      "span": 1,
+      "positive": 16.0,
+      "negative": 16.0,
+      "R_over_D": 0.0,
+      "original_mass": 1.0,
+      "rate_centered_mass": 1.0
+    }
+  ],
+  "same_trajectory": true,
+  "quadratic": [
+    {
+      "a": 0,
+      "axes": [
+        {
+          "index": 1,
+          "curvature": 100.0,
+          "D": 0.0,
+          "R": 0.0,
+          "left": 0.0,
+          "right": 0.0,
+          "relative_step": 1.0,
+          "crossings": 0
+        },
+        {
+          "index": 2,
+          "curvature": 0.01,
+          "D": 1.791999999999982,
+          "R": 2.192690473634684e-15,
+          "left": 1.0,
+          "right": 1.0,
+          "relative_step": 0.0038910505836575737,
+          "crossings": 0
+        }
+      ]
+    },
+    {
+      "a": 0,
+      "axes": [
+        {
+          "index": 1,
+          "curvature": 0.0001,
+          "D": 0.0,
+          "R": 0.0,
+          "left": 0.0,
+          "right": 0.0,
+          "relative_step": 1.0,
+          "crossings": 0
+        },
+        {
+          "index": 2,
+          "curvature": 0.01,
+          "D": 1.791999999999982,
+          "R": 2.192690473634684e-15,
+          "left": 1.0,
+          "right": 1.0,
+          "relative_step": 0.0038910505836575737,
+          "crossings": 0
+        }
+      ]
+    },
+    {
+      "a": 0.0014,
+      "axes": [
+        {
+          "index": 1,
+          "curvature": 100.0,
+          "D": 0.00039092989358908677,
+          "R": 0.00036665937136623776,
+          "left": 1.1452709171728618e-08,
+          "right": 1.1452709171728618e-08,
+          "relative_step": 0.9999970681150481,
+          "crossings": 639
+        },
+        {
+          "index": 2,
+          "curvature": 0.01,
+          "D": 1.2670749666064058,
+          "R": -8.118175648844095e-05,
+          "left": 0.9999997615814351,
+          "right": 0.9999997615814351,
+          "relative_step": 0.0038910515077468233,
+          "crossings": 0
+        }
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "m": 4,
+      "n": 4096,
+      "sd": 0.0005171743229624193,
+      "cutoff": 0.03125,
+      "multiples": 60.42450023620139,
+      "rank1_fraction": 0.25018310546875
+    },
+    {
+      "m": 4,
+      "n": 11008,
+      "sd": 0.00019260653867796628,
+      "cutoff": 0.019062321291575583,
+      "multiples": 98.97027080398007,
+      "rank1_fraction": 0.25006813226744184
+    },
+    {
+      "m": 10,
+      "n": 512,
+      "sd": 0.003974095805427868,
+      "cutoff": 0.05590169943749474,
+      "multiples": 14.066520329264211,
+      "rank1_fraction": 0.1017578125
+    },
+    {
+      "m": 512,
+      "n": 512,
+      "sd": 0.0019549783129435027,
+      "cutoff": 0.0078125,
+      "multiples": 3.996208013293585,
+      "rank1_fraction": 0.003902435302734375
+    }
+  ],
+  "paired": [
+    {
+      "setting": "PACS",
+      "model": "cnn",
+      "n": 4,
+      "ap": 1.708847,
+      "acquisition": 1.33522075,
+      "retention": 0.37362637499999996,
+      "last": -1.067073,
+      "old_drop": -0.4981684999999999
+    },
+    {
+      "setting": "PACS",
+      "model": "transformer",
+      "n": 4,
+      "ap": 6.4693005,
+      "acquisition": 7.034912,
+      "retention": -0.5656111874999998,
+      "last": 1.73575925,
+      "old_drop": 0.7541482499999999
+    },
+    {
+      "setting": "current_only",
+      "model": "cnn",
+      "n": 2,
+      "ap": 26.98,
+      "acquisition": 7.890000000000001,
+      "retention": 19.0899999,
+      "last": 22.0,
+      "old_drop": -21.211111
+    },
+    {
+      "setting": "current_only",
+      "model": "transformer",
+      "n": 2,
+      "ap": 37.19,
+      "acquisition": 0.15,
+      "retention": 37.03999995000001,
+      "last": -3.5999999999999996,
+      "old_drop": -41.155555500000006
+    },
+    {
+      "setting": "external_DER++",
+      "model": "cnn",
+      "n": 2,
+      "ap": 14.89,
+      "acquisition": -2.8,
+      "retention": 17.69,
+      "last": -3.8000000000000003,
+      "old_drop": -22.1125
+    }
+  ]
+}
