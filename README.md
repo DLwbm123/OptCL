@@ -32,7 +32,7 @@ opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.
 
 [识别只训练 2,048 条时](matrix_instruction_alignment_v335/report_zh.md)，A 在原题上的首学优势为 14.84 点，增加至 8,192 条后缩到 3.91 点。两者均使用 Vicuna-7B、冻结 CLIP、LCS-558K 视觉投影和种子 42。[随机投影首轮](matrix_instruction_pair_v331/report_zh.md)和[公式、代码与实测核查](matrix_instruction_pair_v331/alignment_zh.md)说明了起点、插值、专家秩与冻结配额的影响范围。以上是两任务开发结果，单列于图像分类的 14 对之外，不能直接与 FOGO 论文完整十任务表比较。
 
-[对齐矩阵步幅并关闭初值缩放的实验](matrix_instruction_history_v336/report_zh.md)从同一次识别首学分叉。开启历史时的均值为 35.74%，关闭为 37.50%。这条结果限于改过尺度的版本。[允许部分随机重合](matrix_overlap_v339/report_zh.md)的另一个候选已通过数值检验，尚无训练收益证据。
+[原步幅的历史开关](matrix_instruction_fixed_v338/report_zh.md)从同一次识别首学出发，打开约束时多保住 5 道原先正确题，识别终测多答对 4 题，位置打平。[另留出 2,048 张训练图](matrix_instruction_overlap_v340/report_zh.md)时，默认方法比关闭历史多保住 17 道原先正确题，识别净多对 12 题，位置少对 3 题。[按维数放宽重合](matrix_overlap_v339/report_zh.md)没有带来收益。[缩小步幅的版本](matrix_instruction_history_v336/report_zh.md)开启历史反而损失 1.76 点均值。
 
 ## 训练成本
 
