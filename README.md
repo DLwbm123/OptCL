@@ -26,7 +26,11 @@ opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.
 
 ## 7B 连续视觉问答
 
-[识别与位置两任务](matrix_instruction_pair_v331/report_zh.md)各训练 64 步，固定 A 和作者公开代码版 FOGO 的终测均值分别为 **23.63% 和 0.78%**。两者首学差异很大。FOGO 刚学完识别只答对 1/256，尚不足以比较抗遗忘能力。该组使用随机初始视觉投影，识别只覆盖一轮的 2.66%，与上方 14 对分开报告。[公式、代码和实际更新核查](matrix_instruction_pair_v331/alignment_zh.md)列出慢快方向插值、单专家秩和冻结配额的差异。
+[相同预训练投影下的短程实验](matrix_instruction_alignment_v335/report_zh.md)中，固定 A 的识别首学比作者的 7B 优化器高 14.84 点，学完位置后仍高 7.03 点。两项终测均值为 **39.84% 和 35.35%**。第二阶段 A 的识别净减少 6 题，FOGO 净增加 14 题。这次首学优势未能支持更少遗忘。
+
+![同一批识别题的首学与后续变化](matrix_instruction_alignment_v335/results/recognition.svg)
+
+两个任务各 64 步、256 道固定测试题，seed 42。与图像分类 14 对分开报告。[随机投影首轮](matrix_instruction_pair_v331/report_zh.md)的两项终测均值为 23.63% 和 0.78%。[公式、代码与实测核查](matrix_instruction_pair_v331/alignment_zh.md)列出插值、专家秩和冻结配额差异。本项目仅做有限训练量对照。论文表 2 的 AP 来自完整十任务。
 
 ## 训练成本
 
