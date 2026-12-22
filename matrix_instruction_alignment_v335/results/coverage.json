@@ -1,0 +1,60 @@
+[
+  {
+    "train": {
+      "task": "recognition",
+      "split": "train",
+      "questions": 3981,
+      "instruction": 2048,
+      "mean_answer_tokens_excluding_eos": 2.0070334086912838,
+      "max_answer_tokens": 28,
+      "single_word": 3365
+    },
+    "test": {
+      "task": "recognition",
+      "split": "test",
+      "questions": 256,
+      "instruction": 256,
+      "mean_answer_tokens_excluding_eos": 2.05078125,
+      "max_answer_tokens": 13,
+      "single_word": 221
+    },
+    "thought_experiment": {
+      "n": 6265,
+      "assumed_percent": 57.72,
+      "hypothetical_full_hits": 3616,
+      "draws": 256,
+      "mean_if_same_model": 147.75674381484438,
+      "observed": 0,
+      "lower_tail": 1.1458973053995657e-99
+    }
+  },
+  {
+    "train": {
+      "task": "location",
+      "split": "train",
+      "questions": 2246,
+      "instruction": 2048,
+      "mean_answer_tokens_excluding_eos": 1.860641139804096,
+      "max_answer_tokens": 9,
+      "single_word": 1328
+    },
+    "test": {
+      "task": "location",
+      "split": "test",
+      "questions": 256,
+      "instruction": 256,
+      "mean_answer_tokens_excluding_eos": 1.97265625,
+      "max_answer_tokens": 8,
+      "single_word": 138
+    },
+    "thought_experiment": {
+      "n": 702,
+      "assumed_percent": 41.6,
+      "hypothetical_full_hits": 292,
+      "draws": 256,
+      "mean_if_same_model": 106.48433048433048,
+      "observed": 4,
+      "lower_tail": 1.873877815643688e-73
+    }
+  }
+]

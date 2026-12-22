@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="464" viewBox="0 0 1120 464" role="img" aria-labelledby="t d">
+<title id="t">识别首学和切换后的得分</title>
+<desc id="d">预训练投影提高了两者首学。进入位置任务后，A 识别正确数减少 6 题，FOGO 增加 14 题。</desc>
+<rect width="1120" height="464" fill="#fff"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="35" y="39" fill="#152c42" text-anchor="start" font-size="25" font-weight="700">视觉投影改变首学起点，训练位置后识别分差缩小</text>
+<circle cx="870" cy="32" r="7.4" fill="#006d71" stroke="white" stroke-width="1.6"/>
+<text x="885" y="38" fill="#006d71" text-anchor="start" font-size="17" font-weight="600">固定 A</text>
+<rect x="979" y="26" width="12" height="12" fill="#ad4d1d" stroke="white" stroke-width="1.6"/>
+<text x="1000" y="38" fill="#ad4d1d" text-anchor="start" font-size="17" font-weight="600">FOGO</text>
+<text x="35" y="70" fill="#53677a" text-anchor="start" font-size="16" font-weight="400">CL4VQA  ·  7B  ·  每任务 64 步  ·  同一批 256 道识别题  ·  seed 42</text>
+<line x1="556" y1="100" x2="556" y2="397" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="40" y="115" fill="#152c42" text-anchor="start" font-size="19" font-weight="700">01    只换投影初值，比较识别首学</text>
+<line x1="90" y1="370.0" x2="501" y2="370.0" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="375.0" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">0%</text>
+<line x1="90" y1="327.3" x2="501" y2="327.3" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="332.3" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">10%</text>
+<line x1="90" y1="284.6" x2="501" y2="284.6" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="289.6" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">20%</text>
+<line x1="90" y1="241.9" x2="501" y2="241.9" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="246.9" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">30%</text>
+<line x1="90" y1="199.20000000000002" x2="501" y2="199.20000000000002" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="204.20000000000002" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">40%</text>
+<line x1="90" y1="156.50000000000003" x2="501" y2="156.50000000000003" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="161.50000000000003" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">50%</text>
+<text x="178" y="398" fill="#53677a" text-anchor="middle" font-size="16" font-weight="400">随机投影</text>
+<text x="421" y="398" fill="#53677a" text-anchor="middle" font-size="16" font-weight="400">预训练投影</text>
+<line x1="178" y1="298.27734375" x2="421" y2="168.17578125000003" stroke="#006d71" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="178" cy="298.27734375" r="7.4" fill="#006d71" stroke="white" stroke-width="1.6"/>
+<text x="165" y="304.27734375" fill="#006d71" text-anchor="end" font-size="16" font-weight="650">16.80%</text>
+<circle cx="421" cy="168.17578125000003" r="7.4" fill="#006d71" stroke="white" stroke-width="1.6"/>
+<text x="434" y="174.17578125000003" fill="#006d71" text-anchor="start" font-size="16" font-weight="650">47.27%</text>
+<line x1="178" y1="368.33203125" x2="421" y2="231.55859375" stroke="#ad4d1d" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="172" y="362.33203125" width="12" height="12" fill="#ad4d1d" stroke="white" stroke-width="1.6"/>
+<text x="165" y="374.33203125" fill="#ad4d1d" text-anchor="end" font-size="16" font-weight="650">0.39%</text>
+<rect x="415" y="225.55859375" width="12" height="12" fill="#ad4d1d" stroke="white" stroke-width="1.6"/>
+<text x="434" y="237.55859375" fill="#ad4d1d" text-anchor="start" font-size="16" font-weight="650">32.42%</text>
+<text x="593" y="115" fill="#152c42" text-anchor="start" font-size="19" font-weight="700">02    预训练投影下，追踪同一批识别题</text>
+<line x1="643" y1="370.0" x2="1054" y2="370.0" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="631" y="375.0" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">0%</text>
+<line x1="643" y1="327.3" x2="1054" y2="327.3" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="631" y="332.3" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">10%</text>
+<line x1="643" y1="284.6" x2="1054" y2="284.6" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="631" y="289.6" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">20%</text>
+<line x1="643" y1="241.9" x2="1054" y2="241.9" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="631" y="246.9" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">30%</text>
+<line x1="643" y1="199.20000000000002" x2="1054" y2="199.20000000000002" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="631" y="204.20000000000002" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">40%</text>
+<line x1="643" y1="156.50000000000003" x2="1054" y2="156.50000000000003" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="631" y="161.50000000000003" fill="#53677a" text-anchor="end" font-size="14" font-weight="400">50%</text>
+<text x="731" y="398" fill="#53677a" text-anchor="middle" font-size="16" font-weight="400">刚学完识别</text>
+<text x="974" y="398" fill="#53677a" text-anchor="middle" font-size="16" font-weight="400">再学完位置</text>
+<line x1="731" y1="168.17578125000003" x2="974" y2="178.18359375000003" stroke="#006d71" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="731" cy="168.17578125000003" r="7.4" fill="#006d71" stroke="white" stroke-width="1.6"/>
+<text x="718" y="174.17578125000003" fill="#006d71" text-anchor="end" font-size="16" font-weight="650">47.27%</text>
+<circle cx="974" cy="178.18359375000003" r="7.4" fill="#006d71" stroke="white" stroke-width="1.6"/>
+<text x="987" y="184.18359375000003" fill="#006d71" text-anchor="start" font-size="16" font-weight="650">44.92%</text>
+<line x1="731" y1="231.55859375" x2="974" y2="208.20703125000003" stroke="#ad4d1d" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="725" y="225.55859375" width="12" height="12" fill="#ad4d1d" stroke="white" stroke-width="1.6"/>
+<text x="718" y="237.55859375" fill="#ad4d1d" text-anchor="end" font-size="16" font-weight="650">32.42%</text>
+<rect x="968" y="202.20703125000003" width="12" height="12" fill="#ad4d1d" stroke="white" stroke-width="1.6"/>
+<text x="987" y="214.20703125000003" fill="#ad4d1d" text-anchor="start" font-size="16" font-weight="650">37.89%</text>
+<line x1="35" y1="419" x2="1084" y2="419" stroke="#d9e3e8" stroke-width="1" stroke-linecap="round"/>
+<text x="35" y="446" fill="#53677a" text-anchor="start" font-size="15" font-weight="400">两次评测之间，A 丢 18 题、新答对 12 题。FOGO 丢 12 题、新答对 26 题。两者初次都答对的 67 题中，分别保住 65 和 63 题。</text>
+</g></svg>
