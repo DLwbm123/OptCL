@@ -1,0 +1,114 @@
+{
+  "supervision": [
+    {
+      "task": "recognition",
+      "dialogs_all": 76981,
+      "dialogs_sample": 2048,
+      "train_steps": 64,
+      "train_batches_full": 2406,
+      "truncated_or_at_limit": 0,
+      "dialogs_ignored": 0,
+      "turns": 3981,
+      "supervised_tokens": 11971,
+      "eos_count": 3981,
+      "turn_count_mismatch": 0,
+      "mismatched_answers": 0,
+      "missing_eos": 0,
+      "test": 256,
+      "unique_qid": 256,
+      "bad_suffix": 0,
+      "blank_answer": 0,
+      "answer_whitespace": 0
+    },
+    {
+      "task": "location",
+      "dialogs_all": 13460,
+      "dialogs_sample": 2048,
+      "train_steps": 64,
+      "train_batches_full": 421,
+      "truncated_or_at_limit": 0,
+      "dialogs_ignored": 0,
+      "turns": 2246,
+      "supervised_tokens": 6425,
+      "eos_count": 2246,
+      "turn_count_mismatch": 0,
+      "mismatched_answers": 0,
+      "missing_eos": 0,
+      "test": 256,
+      "unique_qid": 256,
+      "bad_suffix": 0,
+      "blank_answer": 0,
+      "answer_whitespace": 0
+    }
+  ],
+  "routing": {
+    "synthetic": true,
+    "stages": {
+      "lm.shallow.gate_proj": 90,
+      "lm.shallow.up_proj": 90,
+      "lm.shallow.down_proj": 90,
+      "lm.middle.gate_proj": 90,
+      "lm.middle.up_proj": 90,
+      "lm.middle.down_proj": 90,
+      "lm.deep.gate_proj": 108,
+      "lm.deep.up_proj": 108,
+      "lm.deep.down_proj": 108,
+      "mmproj": 4
+    },
+    "groups": [
+      {
+        "n": 864,
+        "matrix": 864,
+        "other": 0,
+        "lr": 0.0002,
+        "sigma": 0.2,
+        "min_side": 4
+      },
+      {
+        "n": 0,
+        "matrix": 0,
+        "other": 0,
+        "lr": 0.0002,
+        "sigma": 0.2,
+        "min_side": 4
+      },
+      {
+        "n": 2,
+        "matrix": 2,
+        "other": 0,
+        "lr": 0.00002,
+        "sigma": 0.2,
+        "min_side": 4
+      },
+      {
+        "n": 2,
+        "matrix": 0,
+        "other": 2,
+        "lr": 0.00002,
+        "sigma": 0.2,
+        "min_side": 4
+      }
+    ],
+    "n_codebooks": 10,
+    "actual_first_full_rate_rms": {
+      "adapter": {
+        "n": 864,
+        "minimum": 0.00003999996624770574,
+        "maximum": 0.00004000002809334546,
+        "mean": 0.00003999999994532657
+      },
+      "projector": {
+        "n": 2,
+        "minimum": 0.0000039999531509238295,
+        "maximum": 0.0000040000936678552534,
+        "mean": 0.0000040000234093895415
+      },
+      "bias": {
+        "n": 2,
+        "minimum": 0.000019987848645541817,
+        "maximum": 0.000019988561689388007,
+        "mean": 0.000019988205167464912
+      }
+    }
+  }
+}
