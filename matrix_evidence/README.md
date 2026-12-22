@@ -1,6 +1,6 @@
 # 历史方向、矩阵约束与持续学习的开发记录
 
-[7B 预训练投影对照](../matrix_instruction_alignment_v335/report_zh.md)、[随机投影对照](../matrix_instruction_pair_v331/report_zh.md)与[论文和公开代码的区别](../matrix_instruction_pair_v331/alignment_zh.md)单列。这里用两组各 256 道固定测试题刻画有限训练量下的行为。未纳入分类开发配对或正式十任务表。[对齐尺度后的历史开关](../matrix_instruction_history_v336/report_zh.md)在共享的首学终点上验证保留与学习。[按维数分块的候选](../matrix_overlap_v339/report_zh.md)单列数学核查与反例。
+[扩大训练量后的 7B 终测](../matrix_instruction_coverage_v337/report_zh.md)覆盖 6,265 道识别题和 702 道位置题，同时与原 256 题的首学结果分开报告。[7B 预训练投影对照](../matrix_instruction_alignment_v335/report_zh.md)、[随机投影对照](../matrix_instruction_pair_v331/report_zh.md)与[论文和公开代码的区别](../matrix_instruction_pair_v331/alignment_zh.md)单列。前两组各用每任务 256 道固定测试题刻画有限训练量下的行为。未纳入分类开发配对或正式十任务表。[对齐尺度后的历史开关](../matrix_instruction_history_v336/report_zh.md)在共享的首学终点上验证保留与学习。[按维数分块的候选](../matrix_overlap_v339/report_zh.md)单列数学核查与反例。
 
 [44 篇论文与实验的对应表](reading_zh.md) · [单文件 PyTorch 优化器](optimizer.py) · [数学推导与误差范围](method_zh.md) · [接入与状态说明](usage_zh.md) · [按训练流汇总的读数](runs.csv) · [同流差值](paired.csv) · [无回放组间竞争](counts.csv) · [复算脚本](collect.py)
 

@@ -26,11 +26,11 @@ opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.
 
 ## 7B 连续视觉问答
 
-[相同预训练投影下的短程实验](matrix_instruction_alignment_v335/report_zh.md)中，固定 A 的识别首学比作者的 7B 优化器高 14.84 点，学完位置后仍高 7.03 点。两项终测均值为 **39.84% 和 35.35%**。第二阶段 A 的识别净减少 6 题，FOGO 净增加 14 题。这次首学优势未能支持更少遗忘。
+[完整终测的两任务实验](matrix_instruction_coverage_v337/report_zh.md)中，识别训练 8,192 条对话，位置 2,048 条。固定 A 在 6,265 道识别题里比 FOGO 多答对 87 题，在 702 道位置题里多答对 5 题。两个任务的等权均值为 **43.99% 和 42.94%**。同一批预抽的 256 道识别题上，A 刚学完时多答对 10 题，学完位置后少答对 3 题。不能用完整题库上的领先证明更少遗忘。
 
-![同一批识别题的首学与后续变化](matrix_instruction_alignment_v335/results/recognition.svg)
+![识别训练量、首学与完整终测](matrix_instruction_coverage_v337/results/coverage.svg)
 
-两个任务各 64 步、256 道固定测试题，seed 42。与图像分类 14 对分开报告。[随机投影首轮](matrix_instruction_pair_v331/report_zh.md)的两项终测均值为 23.63% 和 0.78%。[公式、代码与实测核查](matrix_instruction_pair_v331/alignment_zh.md)列出插值、专家秩和冻结配额差异。本项目仅做有限训练量对照。论文表 2 的 AP 来自完整十任务。
+[识别只训练 2,048 条时](matrix_instruction_alignment_v335/report_zh.md)，A 在原题上的首学优势为 14.84 点，增加至 8,192 条后缩到 3.91 点。两者均使用 Vicuna-7B、冻结 CLIP、LCS-558K 视觉投影和种子 42。[随机投影首轮](matrix_instruction_pair_v331/report_zh.md)和[公式、代码与实测核查](matrix_instruction_pair_v331/alignment_zh.md)说明了起点、插值、专家秩与冻结配额的影响范围。以上是两任务开发结果，单列于图像分类的 14 对之外，不能直接与 FOGO 论文完整十任务表比较。
 
 [对齐矩阵步幅并关闭初值缩放的实验](matrix_instruction_history_v336/report_zh.md)从同一次识别首学分叉。开启历史时的均值为 35.74%，关闭为 37.50%。这条结果限于改过尺度的版本。[允许部分随机重合](matrix_overlap_v339/report_zh.md)的另一个候选已通过数值检验，尚无训练收益证据。
 
