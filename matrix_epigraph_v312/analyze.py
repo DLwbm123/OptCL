@@ -6,6 +6,15 @@ sys.path.insert(0,str(here.parent))
 from matrix_domains_v245.analyze import report,score,read,write
 import math
 
+
+def radius_from_peaks(checks,record):
+    """Correct the original archived screening radius without changing any run."""
+    version=checks.get("epigraph_bound_version",1)
+    if version not in (1,2):
+        raise ValueError("unknown epigraph certificate")
+    # v1 stores maxima of E and E+rounding, with ||d||/b <= E.
+    return record["peak_total"]+(record["peak_solve"] if version==1 else 0.)
+
 if __name__=="__main__":
     report(here)
     out=here/"results"
@@ -24,7 +33,9 @@ if __name__=="__main__":
                 d=dict(zip(c["epigraph_fields"],v,strict=True))
                 assert d["count"]==s["steps"] and all(math.isfinite(x) for x in v)
                 assert 0.<=d["history_weight"]<=d["count"] and 0.<=d["accepted"]<=d["count"]
-                passed=(max(d[k] for k in ("peak_total","peak_uphill","peak_excess"))<=.001
+                d["bound_version"]=c.get("epigraph_bound_version",1)
+                d["certified_total"]=radius_from_peaks(c,d)
+                passed=(max(d[k] for k in ("certified_total","peak_uphill","peak_excess"))<=.001
                         and d["accepted"]>=.99*d["count"])
                 rows.append(dict(row=i,stage=t,index=j,**d,passed=int(passed)))
         x=score(ref)

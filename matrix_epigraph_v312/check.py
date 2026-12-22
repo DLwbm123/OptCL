@@ -3,7 +3,7 @@ from copy import deepcopy
 import numpy as np
 from scipy.optimize import minimize
 import torch
-from optimizer import modes,split_energy,search,solution,Epigraph,AdaptiveMetric
+from optimizer import modes,split_energy,search,solution,Epigraph,AdaptiveMetric,distance_bound
 
 torch.set_num_threads(1)
 torch.manual_seed(5432)
@@ -45,6 +45,18 @@ def draw(*s):
     return torch.randn(*s,dtype=torch.double)
 
 
+# A generic approximate point need not attain the exact weighted minimum.
+# Old gap-only radii need not cover it, even with one coordinate and no normal.
+j=torch.tensor(1.e-4,dtype=torch.double)
+point=1.+j
+best=1./(1.+j)
+part=(point-1.).square()
+gap=(j.square()*point.square()-part).clamp_min(0.)
+legacy=(gap+part).sqrt()
+correct=distance_bound((point-1.).reshape(1),j.new_ones(()),gap)
+assert legacy<point-best<=correct
+print("scalar: gap term, error, corrected bound",float(legacy),float(point-best),float(correct))
+
 test=direct=active=reject=0
 worst=max_bound=objective=0.
 for m,n in ((1,6),(6,1),(3,4),(4,3),(4,4),(9,8)):
@@ -75,6 +87,19 @@ for m,n in ((1,6),(6,1),(3,4),(4,3),(4,4),(9,8)):
         x,f,g,bound=solution(p,normal,system,a,b,scale,128.,sol)
         y=dense(p.flatten(),normal.flatten(),k)
         error=float((x.flatten()-y).norm())
+        # Arbitrary primal/dual mismatch, checked against the independent optimum.
+        for displace in (.0001,.1):
+            trial=x+displace*draw(m,n)
+            trial=trial-normal*(normal*trial).sum().clamp_min(0.)
+            for t0 in (0.,.48,.997):
+                price=.1
+                first=(trial-p).square().sum()
+                second=trial.flatten()@k@trial.flatten()
+                low=(1.-t0)+t0*(scale.reciprocal()-1.)
+                gap=(max(first,second)-(1.-t0)*first-t0*second-
+                     2.*(1.-t0)*price*(trial*normal).sum()).clamp_min(0.)
+                residual=(1.-t0)*(trial-p+price*normal).flatten()+t0*(k@trial.flatten())
+                assert (trial.flatten()-y).norm()<=distance_bound(residual,low,gap)+1.e-9
         worst=max(worst,error)
         max_bound=max(max_bound,float(bound))
         assert (x*normal).sum()<=1.e-11

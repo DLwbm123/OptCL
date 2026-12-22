@@ -71,6 +71,12 @@ def reassemble(y,u,v,z):
     return base*y+u@(l*a)+(b*r+u@(joint*(a@v)))@v.T
 
 
+def distance_bound(station,lower,slack):
+    """The dual gap controls the distance from the Lagrangian's exact minimizer."""
+    residual=station.norm()/lower
+    return residual+(slack/lower+residual.square()).sqrt()
+
+
 def solution(p,n,system,left,right,scale,penalty,dual):
     """Recheck feasibility and curvature directly with the original factors."""
     u,v,k=system
@@ -88,7 +94,7 @@ def solution(p,n,system,left,right,scale,penalty,dual):
     lower=(1.-t)+t*prior
     slack=(torch.maximum(first,second)-(1.-t)*first-t*second
            -2.*(1.-t)*mu*(x*n).sum()).clamp_min(0.)
-    certificate=(slack/lower+station.square().sum()/lower.square()).sqrt()
+    certificate=distance_bound(station,lower,slack)
     return x,first,second,certificate
 
 
@@ -203,5 +209,5 @@ class Epigraph(AdaptiveMetric):
     def finish_task(self):
         rows=[s["epi"].tolist() for s in self.state.values() if "epi" in s]
         info=super().finish_task()
-        info.update(epigraph=rows,epigraph_fields=list(self.epi_fields))
+        info.update(epigraph=rows,epigraph_fields=list(self.epi_fields),epigraph_bound_version=2)
         return info
