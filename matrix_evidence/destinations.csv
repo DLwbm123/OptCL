@@ -22,6 +22,7 @@ current_only,cnn,6561,495101,293,coupled_rows,0,0,all,5000,2800,55,1048,1097,251
 current_only,cnn,6561,495101,299,joint_direction,0,0,all,5000,2731,75,863,1331,336,164,318,18,672
 current_only,cnn,6561,495101,301,residual,0,0,all,5000,2793,99,851,1257,355,166,303,31,689
 current_only,cnn,6561,495101,314,opposed_moments,0,0,all,5000,2842,88,1065,1005,311,183,296,21,628
+current_only,cnn,6561,495101,318,opposite,0,0,all,5000,2559,40,1252,1149,201,256,237,7,445
 current_only,cnn,6561,495102,288,context_pressure,0,0,all,5000,2692,79,1047,1182,244,224,259,17,520
 current_only,cnn,6561,495102,288,bounded_rows,1,0,all,5000,2794,56,1087,1063,290,211,274,15,579
 current_only,cnn,6562,495101,288,context_pressure,4,0,all,5000,2591,80,902,1427,568,96,398,6,972
@@ -29,6 +30,7 @@ current_only,cnn,6562,495101,288,bounded_rows,5,0,all,5000,2711,49,900,1340,497,
 current_only,cnn,6562,495102,262,context,0,0,all,5000,2488,96,1280,1136,355,160,336,4,695
 current_only,cnn,6562,495102,265,context_pressure,0,0,all,5000,2520,74,807,1599,640,104,390,6,1036
 current_only,cnn,6562,495102,279,bounded_rows,0,0,all,5000,2717,46,919,1318,484,108,388,4,876
+current_only,cnn,6562,495102,319,opposed_moments,0,0,all,5000,2629,88,1031,1252,450,102,393,5,848
 current_only,transformer,6561,495101,231,split,1,0,all,5000,1212,128,255,3405,1816,69,373,58,2247
 current_only,transformer,6561,495101,235,symmetry,1,0,all,5000,806,119,170,3905,2957,16,415,69,3441
 current_only,transformer,6561,495101,236,pooled,1,0,all,5000,1610,99,352,2939,1399,94,365,41,1805
@@ -50,6 +52,7 @@ current_only,transformer,6561,495101,293,coupled_rows,1,0,all,5000,2617,94,473,1
 current_only,transformer,6561,495101,299,joint_direction,1,0,all,5000,2636,96,467,1801,639,104,353,43,1035
 current_only,transformer,6561,495101,301,residual,1,0,all,5000,2661,99,523,1717,610,119,352,29,991
 current_only,transformer,6561,495101,314,opposed_moments,1,0,all,5000,2743,106,493,1658,572,114,357,29,958
+current_only,transformer,6561,495101,318,opposite,1,0,all,5000,2602,86,487,1825,789,110,360,30,1179
 current_only,transformer,6561,495102,288,context_pressure,2,0,all,5000,2698,89,571,1642,554,118,355,27,936
 current_only,transformer,6561,495102,288,bounded_rows,3,0,all,5000,2648,86,557,1709,703,103,361,36,1100
 current_only,transformer,6562,495101,288,context_pressure,6,0,all,5000,2448,78,615,1859,812,82,410,8,1230
@@ -57,6 +60,7 @@ current_only,transformer,6562,495101,288,bounded_rows,7,0,all,5000,2597,54,466,1
 current_only,transformer,6562,495102,262,context,1,0,all,5000,2367,78,672,1883,694,94,396,10,1100
 current_only,transformer,6562,495102,265,context_pressure,1,0,all,5000,2535,86,620,1759,684,77,406,17,1107
 current_only,transformer,6562,495102,279,bounded_rows,1,0,all,5000,2579,61,465,1895,714,78,412,10,1136
+current_only,transformer,6562,495102,319,opposed_moments,1,0,all,5000,2589,74,544,1793,682,81,411,8,1101
 external_DER++,cnn,fixed,73621,229,drift,0,0,within_correct,5000,2048,778,124,2050,1739,10,968,22,
 external_DER++,cnn,fixed,73621,229,open,1,0,within_correct,5000,2052,850,190,1908,1592,16,964,20,
 external_DER++,cnn,fixed,73621,230,split,0,0,within_correct,5000,2190,622,118,2070,1751,19,957,24,
@@ -85,6 +89,8 @@ external_DER++,cnn,fixed,73621,296,turn_control,0,0,within_correct,5000,2336,623
 external_DER++,cnn,fixed,73621,298,response,0,0,within_correct,5000,2246,757,138,1859,1497,12,965,23,
 external_DER++,cnn,fixed,73621,300,sphere,0,0,within_correct,5000,2257,843,157,1743,1417,8,971,21,
 external_DER++,cnn,fixed,73621,302,credit,0,0,within_correct,5000,1790,716,144,2350,2166,9,935,56,
+external_DER++,cnn,fixed,73621,313,epigraph,0,0,within_correct,5000,1986,803,133,2078,1876,11,964,25,
+external_DER++,cnn,fixed,73621,315,secant,0,0,within_correct,5000,2176,685,222,1917,1570,13,967,20,
 external_DER++,cnn,fixed,73622,243,split,1,0,within_correct,5000,2412,760,169,1659,1287,39,931,30,
 external_DER++,cnn,fixed,73622,243,both,2,0,within_correct,5000,2699,613,225,1463,1044,37,938,25,
 external_DER++,cnn,fixed,73622,266,minimax,1,0,within_correct,5000,2468,773,155,1604,1113,26,945,29,

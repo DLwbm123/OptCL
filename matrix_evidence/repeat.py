@@ -19,6 +19,8 @@ cohorts={
     "current_only":{
         "original":{(257,"pressure"),(265,"context_pressure"),(288,"context_pressure")},
         "rows":{(276,"bounded_rows"),(279,"bounded_rows"),(288,"bounded_rows")},
+        "moment":{(314,"opposed_moments"),(319,"opposed_moments")},
+        "reverse":{(318,"opposite")},
         "restore":{(217,"restore")},
         "FOGO":{(217,"FOGO")},
     },
@@ -35,7 +37,8 @@ pairs={
                      +[("turn",x) for x in ("split","orthogonal","matched","FOGO")]
                      +[("orthogonal","split"),("matched","FOGO")],
     "current_only":[("rows","original"),("rows","restore"),("rows","FOGO"),
-                    ("original","restore"),("original","FOGO")],
+                    ("original","restore"),("original","FOGO"),("moment","rows"),
+                    ("moment","original"),("moment","reverse")],
     "PACS":[("original","v209"),("original","FOGO"),("rows","original"),("turn","original")],
 }
 metrics=("ap","old","af","learn","last","old_drop")
