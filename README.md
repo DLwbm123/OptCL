@@ -26,7 +26,7 @@ opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.
 
 ## 7B 连续视觉问答
 
-[两颗训练种子的完整终测](matrix_instruction_retention_v341/report_zh.md)中，固定 A 在 6,265 道识别题上分别比同一训练器的 FOGO 多答对 87 和 95 题。平均识别 **49.82% 对 48.37%**，位置 **37.32% 对 36.75%**，两任务等权均值 **43.57% 对 42.56%**。种子 43 在全部识别题上测过首学。A 刚学完识别时多答对 157 题，训练位置后优势缩小了 62 题。双方首学都正确的 2,792 题中，A 少保住 50 题。识别终点领先，保持较弱。
+[三颗种子的短程终测和位置训练完整一轮的对照](matrix_instruction_location_v342/report_zh.md)。固定 A 与作者公开代码版 FOGO 训练识别 8,192 条、位置 2,048 条，两项均值为 **44.02% 对 42.68%**，三颗种子分别高 1.05、0.97、2.00 点。种子 44 用完 13,460 条位置对话后为 **46.30% 对 43.92%**，位置高 2.99 点，识别高 1.77 点，其中首学高 1.18 点，识别净下降少 0.59 点。加长位置训练的保持证据仍限一颗种子。[种子 43](matrix_instruction_retention_v341/report_zh.md)短程识别首学高 157 题，后续多净失 62 题。
 
 ![识别变化与两颗种子完整终测](matrix_instruction_retention_v341/results/retention.svg)
 
