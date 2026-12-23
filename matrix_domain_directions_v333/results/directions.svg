@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="650" viewBox="0 0 1270 650" role="img" aria-labelledby="head desc">
+<title id="head">PACS 固定步长和一阶下降量后的方向对照</title>
+<desc id="desc">每行以真实历史减去对照，横轴是旧域净下降的差值。六个点是每颗种子在正反域序上的均值。短竖线是六颗种子的均值，横线是配对区间。</desc>
+<rect width="1270" height="650" fill="white"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="36" y="45" fill="#172e48" font-size="28" font-weight="700" text-anchor="start">历史方向对旧域保持的贡献</text>
+<text x="36" y="78" fill="#475e75" font-size="17" font-weight="400" text-anchor="start">PACS  ·  共享七类预测  ·  无回放  ·  每颗种子先平均正反域序  ·  所有差值均为真实历史减对照，单位为百分点</text>
+<rect x="32" y="103" width="1206" height="44" rx="6" fill="#eef3f6"/>
+<text x="47" y="131" fill="#475e75" font-size="16" font-weight="600" text-anchor="start">架构</text>
+<text x="190" y="131" fill="#475e75" font-size="16" font-weight="600" text-anchor="start">方向对照</text>
+<text x="534" y="131" fill="#475e75" font-size="16" font-weight="600" text-anchor="middle">旧域净下降差，越靠左保留越好</text>
+<text x="817" y="131" fill="#475e75" font-size="16" font-weight="600" text-anchor="middle">下降差</text>
+<text x="931" y="131" fill="#475e75" font-size="16" font-weight="600" text-anchor="middle">下降减少</text>
+<text x="1033" y="131" fill="#475e75" font-size="16" font-weight="600" text-anchor="middle">AP 差</text>
+<text x="1124" y="131" fill="#475e75" font-size="16" font-weight="600" text-anchor="middle">首学差</text>
+<text x="1205" y="131" fill="#475e75" font-size="16" font-weight="600" text-anchor="middle">末域差</text>
+<path d="M 315.0 180 L 315.0 513" stroke="#cedae2" stroke-width="1"/>
+<text x="315.0" y="171" fill="#475e75" font-size="14" font-weight="400" text-anchor="middle">−6</text>
+<path d="M 424.0 180 L 424.0 513" stroke="#cedae2" stroke-width="1"/>
+<text x="424.0" y="171" fill="#475e75" font-size="14" font-weight="400" text-anchor="middle">−3</text>
+<path d="M 533.0 180 L 533.0 513" stroke="#475e75" stroke-width="1.5"/>
+<text x="533.0" y="171" fill="#475e75" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M 642.0 180 L 642.0 513" stroke="#cedae2" stroke-width="1"/>
+<text x="642.0" y="171" fill="#475e75" font-size="14" font-weight="400" text-anchor="middle">3</text>
+<path d="M 751.0 180 L 751.0 513" stroke="#cedae2" stroke-width="1"/>
+<text x="751.0" y="171" fill="#475e75" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<path d="M 34 345 L 1236 345" stroke="#cedae2" stroke-width="1"/>
+<text x="190" y="213" fill="#172e48" font-size="17" font-weight="500" text-anchor="start">原提议</text>
+<path d="M 387.32461739999997 207 L 525.7858241 207" stroke="#016b65" stroke-width="2.5"/>
+<path d="M 387.32461739999997 202 L 387.32461739999997 212" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 525.7858241 202 L 525.7858241 212" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 456.5552189333333 197 L 456.5552189333333 217" stroke="#016b65" stroke-width="4"/>
+<circle cx="472.6512598333333" cy="191" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="520.3637898666667" cy="197" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="434.95895083333335" cy="202" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="461.79683636666664" cy="212" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="511.1399482666667" cy="217" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="338.42054296666663" cy="223" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<text x="817" y="213" fill="#016b65" font-size="17" font-weight="650" text-anchor="middle">−2.10</text>
+<text x="931" y="213" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">6/6</text>
+<text x="1033" y="213" fill="#172e48" font-size="17" font-weight="650" text-anchor="middle">+1.51</text>
+<text x="1124" y="213" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−0.06</text>
+<text x="1205" y="213" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−0.59</text>
+<text x="46" y="268" fill="#172e48" font-size="19" font-weight="700" text-anchor="start">ResNet-18</text>
+<text x="190" y="268" fill="#172e48" font-size="17" font-weight="500" text-anchor="start">同谱随机</text>
+<path d="M 395.73749899999996 262 L 472.8974 262" stroke="#016b65" stroke-width="2.5"/>
+<path d="M 395.73749899999996 257 L 395.73749899999996 267" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 472.8974 257 L 472.8974 267" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 434.3174495 252 L 434.3174495 272" stroke="#016b65" stroke-width="4"/>
+<circle cx="448.1534117333333" cy="246" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="480.3078086" cy="252" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="372.4531406333333" cy="257" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="441.94715883333333" cy="267" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="414.9407811" cy="272" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="448.1023852" cy="278" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<text x="817" y="268" fill="#016b65" font-size="17" font-weight="650" text-anchor="middle">−2.72</text>
+<text x="931" y="268" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">6/6</text>
+<text x="1033" y="268" fill="#172e48" font-size="17" font-weight="650" text-anchor="middle">+1.68</text>
+<text x="1124" y="268" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−0.35</text>
+<text x="1205" y="268" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−0.96</text>
+<text x="190" y="323" fill="#172e48" font-size="17" font-weight="500" text-anchor="start">净位移</text>
+<path d="M 521.2834047 317 L 585.5053654 317" stroke="#a34d23" stroke-width="2.5"/>
+<path d="M 521.2834047 312 L 521.2834047 322" stroke="#a34d23" stroke-width="1.7"/>
+<path d="M 585.5053654 312 L 585.5053654 322" stroke="#a34d23" stroke-width="1.7"/>
+<path d="M 553.3943868666667 307 L 553.3943868666667 327" stroke="#a34d23" stroke-width="4"/>
+<circle cx="540.434018" cy="301" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="580.1919605666667" cy="307" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="522.0402316666666" cy="312" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="600.9777083" cy="322" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="531.4344947666667" cy="327" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="545.287897" cy="333" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<text x="817" y="323" fill="#a34d23" font-size="17" font-weight="650" text-anchor="middle">+0.56</text>
+<text x="931" y="323" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">2/6</text>
+<text x="1033" y="323" fill="#172e48" font-size="17" font-weight="650" text-anchor="middle">−0.33</text>
+<text x="1124" y="323" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">+0.09</text>
+<text x="1205" y="323" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">+0.09</text>
+<text x="190" y="382" fill="#172e48" font-size="17" font-weight="500" text-anchor="start">原提议</text>
+<path d="M 419.90887756666666 376 L 545.9867577666666 376" stroke="#016b65" stroke-width="2.5"/>
+<path d="M 419.90887756666666 371 L 419.90887756666666 381" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 545.9867577666666 371 L 545.9867577666666 381" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 482.94781766666665 366 L 482.94781766666665 386" stroke="#016b65" stroke-width="4"/>
+<circle cx="463.9246798666667" cy="360" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="529.3779736" cy="366" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="426.98693426666665" cy="371" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="505.2157074333333" cy="381" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="409.02988550000003" cy="386" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="563.1517253333334" cy="392" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<text x="817" y="382" fill="#016b65" font-size="17" font-weight="650" text-anchor="middle">−1.38</text>
+<text x="931" y="382" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">5/6</text>
+<text x="1033" y="382" fill="#172e48" font-size="17" font-weight="650" text-anchor="middle">−0.03</text>
+<text x="1124" y="382" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−1.06</text>
+<text x="1205" y="382" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−2.19</text>
+<text x="46" y="437" fill="#172e48" font-size="19" font-weight="700" text-anchor="start">DeiT-Tiny</text>
+<text x="190" y="437" fill="#172e48" font-size="17" font-weight="500" text-anchor="start">同谱随机</text>
+<path d="M 413.48865766666665 431 L 522.8118317666666 431" stroke="#016b65" stroke-width="2.5"/>
+<path d="M 413.48865766666665 426 L 413.48865766666665 436" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 522.8118317666666 426 L 522.8118317666666 436" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 468.15024289999997 421 L 468.15024289999997 441" stroke="#016b65" stroke-width="4"/>
+<circle cx="436.0285133333333" cy="415" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="536.4739717" cy="421" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="410.1371329333333" cy="426" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="440.14371386666664" cy="436" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="457.88541496666664" cy="441" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="528.2327142333334" cy="447" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<text x="817" y="437" fill="#016b65" font-size="17" font-weight="650" text-anchor="middle">−1.78</text>
+<text x="931" y="437" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">5/6</text>
+<text x="1033" y="437" fill="#172e48" font-size="17" font-weight="650" text-anchor="middle">+0.43</text>
+<text x="1124" y="437" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−0.91</text>
+<text x="1205" y="437" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−1.32</text>
+<text x="190" y="492" fill="#172e48" font-size="17" font-weight="500" text-anchor="start">净位移</text>
+<path d="M 476.4903125 486 L 575.5394917666666 486" stroke="#016b65" stroke-width="2.5"/>
+<path d="M 476.4903125 481 L 476.4903125 491" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 575.5394917666666 481 L 575.5394917666666 491" stroke="#016b65" stroke-width="1.7"/>
+<path d="M 526.0149021333333 476 L 526.0149021333333 496" stroke="#016b65" stroke-width="4"/>
+<circle cx="543.1126893666667" cy="470" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="552.3565034" cy="476" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="476.8500016" cy="481" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="497.96606656666665" cy="491" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="486.44517713333335" cy="496" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<circle cx="599.3589638333333" cy="502" r="4" fill="#172e48" stroke="white" stroke-width=".9"/>
+<text x="817" y="492" fill="#016b65" font-size="17" font-weight="650" text-anchor="middle">−0.19</text>
+<text x="931" y="492" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">3/6</text>
+<text x="1033" y="492" fill="#172e48" font-size="17" font-weight="650" text-anchor="middle">+0.03</text>
+<text x="1124" y="492" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−0.12</text>
+<text x="1205" y="492" fill="#172e48" font-size="17" font-weight="400" text-anchor="middle">−0.20</text>
+<text x="46" y="452" fill="#a34d23" font-size="15" font-weight="650" text-anchor="start">仅供诊断</text>
+<path d="M 34 527 L 1236 527" stroke="#cedae2" stroke-width="1"/>
+<text x="36" y="560" fill="#475e75" font-size="16" font-weight="400" text-anchor="start">每个圆点代表一颗训练种子。粗竖线是均值，横线为六颗种子的配对 t 区间（95%）。下降减少列给出净下降更小的种子数。</text>
+<text x="36" y="589" fill="#475e75" font-size="16" font-weight="400" text-anchor="start">每一步都匹配本条轨迹上真实历史解的长度和总梯度内积。方向对照仍使用历史提供的标量，无法检验完全移除历史的影响。</text>
+<text x="36" y="618" fill="#475e75" font-size="16" font-weight="400" text-anchor="start">AP 为四域终点等权均值，首学为四域各自刚学完时的均值。DeiT-Tiny 存在写回超限，全部 48 条仅供诊断。</text>
+</g></svg>
