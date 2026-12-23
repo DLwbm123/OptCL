@@ -1,0 +1,87 @@
+{
+  "version": 355,
+  "purpose": "Separate matrix history from the first-order halfspace constraint in a matched 20M-step trajectory",
+  "device": 4,
+  "worlds": 64,
+  "rollout": 32,
+  "buffer": 2048,
+  "batch": 128,
+  "epochs": 10,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "clip": 0.2,
+  "phase_steps": 2000000,
+  "track_start": 200000,
+  "track_end": 200000,
+  "seed": 0,
+  "frictions": [
+    0.2960884225146193,
+    0.2399197539967471,
+    0.038678322001718814,
+    0.352795426445335,
+    0.0828636676111156,
+    0.09279477745212762,
+    1.8262872513767916,
+    1.7566662238159723,
+    1.1028553486210813,
+    1.3035135138289335
+  ],
+  "paper_repo": "3138c5556859e0e2918d40f113b40699b6575cfa",
+  "dependencies": [
+    "mujoco-core==4.2.0",
+    "mujoco-warp==4.2.0",
+    "warp-lang==1.20.1",
+    "etils==1.15.0",
+    "zipp==3.23.0",
+    "absl-py==2.3.1"
+  ],
+  "rules": [
+    "free"
+  ],
+  "adam": {
+    "lr": 0.0001,
+    "betas": [
+      0.99,
+      0.99
+    ],
+    "eps": 1e-8
+  },
+  "max_seconds": 28800,
+  "free_reserve_mib": 12288,
+  "max_mib": 8192,
+  "max_dir_bytes": 4000000000,
+  "training_fraction": 0.8,
+  "seed_measure": 5540,
+  "holdout_episodes": 16,
+  "parent": 350,
+  "spans": [
+    160,
+    32
+  ],
+  "penalty": 128,
+  "rank": 8,
+  "source": {
+    "free": 9
+  },
+  "lengths": [
+    977,
+    977,
+    976,
+    977,
+    976,
+    977,
+    976,
+    977,
+    977,
+    976
+  ],
+  "cutoff_seconds": 600,
+  "calibration_sources": [
+    350,
+    352
+  ],
+  "eval_min_seconds": 10,
+  "stage_margin_seconds": 6,
+  "controls": 354,
+  "required_horizon": 10
+}
