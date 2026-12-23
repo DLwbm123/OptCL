@@ -38,7 +38,19 @@ opt = ContinualMatrix(model.parameters(), lr=0.1, condition=True, coefficient=0.
 
 在共享 GPU 7 上，十类 ResNet-18 的 128+32 张合成输入交错计时中，默认 Adam 完整计算步为 **99.97 ms**，A 的实验实现为 **162.31 ms**，约为 **1.62 倍**。训练中优化器状态为 87.25 和 133.03 MiB，A 在阶段切换后压缩到 1.13 MiB。计时不含数据读取、回放抽样、切换和验证。[测量条件与逐块记录](matrix_compute_pair_v329/report_zh.md) · [主要算术量约 1.15 倍的推导](matrix_compute_pair_v329/cost_zh.md)
 
+## 变摩擦 Ant 持续控制
+
+[RL 结果与分析](matrix_evidence/rl_zh.md) · [六种更新的短程对照](matrix_policy_repeat_v353/report_zh.md) · [长程在线与回访](matrix_policy_horizon_v354/report_zh.md) · [投影与历史的分解](matrix_policy_projection_v355/report_zh.md)
+
+从 Adam 提议出发，[十段控制对照](matrix_policy_projection_v355/report_zh.md)每组约 2,000 万步。在一条训练流上，调好 Adam、只作梯度投影、投影与整批历史的新增七段在线回报均值分别为 **1,302、2,322、1,731**，十个地面最终回访分别为 **1,215、1,456、446**。只投影的终点优势主要来自更高首学，旧地面净下降比 Adam 多 294 分。[单行输出同检查点分叉](matrix_policy_isotropy_v356/report_zh.md)解除了过度缩步，末四段在线回报仅从 335 提高到 347。
+
+[两条三地面训练流](matrix_policy_repeat_v353/report_zh.md)上，**仅端点估计**相对 Adam 的终点回报分别高 1,029 和 265，整段在线回报分别低 6 和 11。平均切换早期回报的优势复现，32 步交错的终点优势没有复现。
+
+这些结果使用以 Adam 实际位移为基础的矩阵约束。图像分类的固定 A 在 PPO 首次学习时已失稳。此处没有 FOGO 对照，不能直接与 Nature 的百次运行比较。
+
 ## 候选机制和复验
+
+[PACS 的方向对照](matrix_domain_writeback_v345/report_zh.md)补齐了 DeiT-Tiny 的 48 条轨迹。在匹配更新长度和梯度内积时，真实历史相对原提议少损失 1.72 点旧域成绩，平均首学也低 1.17 点，最终 AP 只高 0.12 点。[ResNet-18 的结果](matrix_domain_directions_v333/report_zh.md)更有利，暂不作跨架构归因。
 
 [近期平均](matrix_path_mixture_v323/report_zh.md)在十类种子 73621 上将 AP 从 43.80% 提高到 46.56%，首学从 93.62% 提高到 94.70%。四次均选近期平均，没有证据证明自适应选择在这条流上提供了额外收益。[联合坐标](matrix_affine_repeat_v325/report_zh.md)两颗种子的平均 AP 为 47.39%，相对原更新分别高 2.94 点、低 0.20 点，未通过复验。
 

@@ -16,7 +16,19 @@
 
 [统一设置下的八条配对](fixed_zh.md)同时列出开、关逐行约束时的结果。在两个候选与 FOGO 共同覆盖的流上，AP 均高于 FOGO，但只有六条的旧组净下降变小。PACS 的提升主要来自更高首学，十类则有新学习代价。表内区分直接训练与在已记录触发条件下的等价更新，未对每个数据集分别挑最高分。
 
+## 变摩擦 Ant 持续控制
+
+[RL 结果与分析](rl_zh.md) · [六种更新的短程对照](../matrix_policy_repeat_v353/report_zh.md) · [长程在线与回访](../matrix_policy_horizon_v354/report_zh.md) · [投影与历史的分解](../matrix_policy_projection_v355/report_zh.md)
+
+从 Adam 提议出发，[十段控制对照](../matrix_policy_projection_v355/report_zh.md)每组约 2,000 万步。在一条训练流上，调好 Adam、只作梯度投影、投影与整批历史的新增七段在线回报均值分别为 **1,302、2,322、1,731**，十个地面最终回访分别为 **1,215、1,456、446**。只投影的终点优势主要来自更高首学，旧地面净下降比 Adam 多 294 分。[单行输出同检查点分叉](../matrix_policy_isotropy_v356/report_zh.md)解除了过度缩步，末四段在线回报仅从 335 提高到 347。
+
+[两条三地面训练流](../matrix_policy_repeat_v353/report_zh.md)上，**仅端点估计**相对 Adam 的终点回报分别高 1,029 和 265，整段在线回报分别低 6 和 11。平均切换早期回报的优势复现，32 步交错的终点优势没有复现。
+
+这些结果使用以 Adam 实际位移为基础的矩阵约束。图像分类的固定 A 在 PPO 首次学习时已失稳。此处没有 FOGO 对照，不能直接与 Nature 的百次运行比较。
+
 ## 哪些比较有重复证据
+
+[PACS 的方向对照](../matrix_domain_writeback_v345/report_zh.md)补齐了 DeiT-Tiny 的 48 条轨迹。在匹配更新长度和梯度内积时，真实历史相对原提议少损失 1.72 点旧域成绩，平均首学也低 1.17 点，最终 AP 只高 0.12 点。[ResNet-18 的结果](../matrix_domain_directions_v333/report_zh.md)更有利，暂不作跨架构归因。[随机探测的十类结果](../matrix_response_pair_v344/report_zh.md)也未改善固定 A。
 
 [逐项配对](repeated_pairs.csv)和[跨流汇总](repeated.csv)列出主要路线在相同架构、类序或域序、种子上的差值及极差。[脚本](repeat.py)按实现和开关归组，所有配对保留原版号。不同对照覆盖的流数不尽相同，比较均值前先查 `pairs`。十类的追加种子、百类补充的交叉项和 PACS 追加流各有分表标志。重复使用了相同的开发图像，不能把每条记录视为独立样本。`improved_af` 和 `improved_old_drop` 统计下降次数，其他列统计上升次数。它们只描述方向，完整筛选仍见各实验的预设。
 
