@@ -1,0 +1,672 @@
+{
+ "parent": 0,
+ "stage": 2,
+ "limit": 14,
+ "checks": {
+  "full": [
+   {
+    "batch": 1,
+    "active": 6,
+    "readout": {
+     "policy_loss": 0.32453665137290955,
+     "value_loss": "nan",
+     "approximate_kl": 15380322975744.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.540253162384033,
+     "log_std_abs": 2.3085525035858154,
+     "max_loss_abs": "nan"
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [
+     "value_loss",
+     "max_loss_abs"
+    ],
+    "parameters": [
+     "val.0.weight",
+     "val.0.bias",
+     "val.2.weight",
+     "val.2.bias",
+     "val.4.weight",
+     "val.4.bias"
+    ],
+    "max_abs": {
+     "stdlog": 2.3085525035858154,
+     "actor.0.weight": 40.35388946533203,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.01985168457031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.193939208984375,
+     "actor.4.bias": 1.2977057695388794,
+     "val.0.weight": "nan",
+     "val.0.bias": "nan",
+     "val.2.weight": "nan",
+     "val.2.bias": "nan",
+     "val.4.weight": "nan",
+     "val.4.bias": "nan"
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   }
+  ],
+  "free": [
+   {
+    "batch": 1,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.32453665137290955,
+     "value_loss": 4.9237624268562077e+27,
+     "approximate_kl": 51768130011136.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.540253162384033,
+     "log_std_abs": 2.3085525035858154,
+     "max_loss_abs": 2.5249735644083492e+28
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.3085525035858154,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2977057695388794,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 14.546594619750977,
+     "val.2.bias": 237788649750528.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 673838157266944.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 2,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.33647269010543823,
+     "value_loss": 1.6346769089541698e+28,
+     "approximate_kl": 2514314592256.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.538125038146973,
+     "log_std_abs": 2.311204195022583,
+     "max_loss_abs": 7.727845795394788e+28
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.311204195022583,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.3012065887451172,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 14.546594619750977,
+     "val.2.bias": 219657562750976.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 860275909591040.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 3,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.3369855582714081,
+     "value_loss": 2.2821596329471303e+28,
+     "approximate_kl": 10606480457728.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.529274940490723,
+     "log_std_abs": 2.313629150390625,
+     "max_loss_abs": 1.0373781124433574e+29
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.313629150390625,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2913447618484497,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 14.546594619750977,
+     "val.2.bias": 192662099460096.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 1137865685729280.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 4,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.3366355895996094,
+     "value_loss": 4.0680457722094895e+28,
+     "approximate_kl": 18186021896192.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.519874095916748,
+     "log_std_abs": 2.323695659637451,
+     "max_loss_abs": 1.7753636678178994e+29
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.323695659637451,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2885233163833618,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 14.546594619750977,
+     "val.2.bias": 156626434654208.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 1508414257627136.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 5,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.3372703492641449,
+     "value_loss": 7.761056309922217e+28,
+     "approximate_kl": 7450809860096.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.529690742492676,
+     "log_std_abs": 2.323268413543701,
+     "max_loss_abs": 3.6168582224939495e+29
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.323268413543701,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 84.64720916748047,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2820159196853638,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 14.546594619750977,
+     "val.2.bias": 186106838515712.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 2022695923351552.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 6,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.33700576424598694,
+     "value_loss": 7.776438474266868e+28,
+     "approximate_kl": 30181255282688.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.53541898727417,
+     "log_std_abs": 2.3218162059783936,
+     "max_loss_abs": 4.683520673970878e+29
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.3218162059783936,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 90.60668182373047,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2796369791030884,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 14.546594619750977,
+     "val.2.bias": 209386802774016.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 2254041518178304.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 7,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.33724749088287354,
+     "value_loss": 1.4747709685311276e+29,
+     "approximate_kl": 2147941351424.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.54329776763916,
+     "log_std_abs": 2.3217384815216064,
+     "max_loss_abs": 7.904152703507496e+29
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.3217384815216064,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 90.28685760498047,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2837239503860474,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 14.546594619750977,
+     "val.2.bias": 257085384163328.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 2728050483527680.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 8,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.33631056547164917,
+     "value_loss": 1.0205215308354246e+29,
+     "approximate_kl": 57665401126912.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.538083553314209,
+     "log_std_abs": 2.328220844268799,
+     "max_loss_abs": 4.981238679884868e+29
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.328220844268799,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 84.03929901123047,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2878074645996094,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 14.546594619750977,
+     "val.2.bias": 296892466462720.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 3123636835713024.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 9,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.3375469744205475,
+     "value_loss": 2.236540628249313e+28,
+     "approximate_kl": 15621362286592.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.533130168914795,
+     "log_std_abs": 2.3276116847991943,
+     "max_loss_abs": 1.1893247875015118e+29
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.3276116847991943,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2903671264648438,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 17.58660316467285,
+     "val.2.bias": 315851928502272.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 3312046045134848.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 10,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.3374162018299103,
+     "value_loss": 2.372277703616562e+27,
+     "approximate_kl": 18349973045248.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.527327537536621,
+     "log_std_abs": 2.3264126777648926,
+     "max_loss_abs": 1.317767158430133e+28
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.3264126777648926,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2930099964141846,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 23.40753936767578,
+     "val.2.bias": 322029265879040.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 3373434818002944.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 11,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.33731454610824585,
+     "value_loss": 9.206133923452776e+26,
+     "approximate_kl": 93848508301312.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.533740520477295,
+     "log_std_abs": 2.3155627250671387,
+     "max_loss_abs": 4.8707762943267896e+27
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.3155627250671387,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2889481782913208,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 29.22174644470215,
+     "val.2.bias": 318177485520896.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 3335158874767360.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 12,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.33739808201789856,
+     "value_loss": 9.636556082569266e+27,
+     "approximate_kl": 23094240477184.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.52952241897583,
+     "log_std_abs": 2.313457489013672,
+     "max_loss_abs": 5.03721893443542e+28
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.313457489013672,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2916259765625,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 29.85468292236328,
+     "val.2.bias": 330687248859136.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 3459475360972800.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 13,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.33695781230926514,
+     "value_loss": 4.68784893535892e+26,
+     "approximate_kl": 41105131307008.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.532614707946777,
+     "log_std_abs": 2.310792922973633,
+     "max_loss_abs": 2.3340603295404608e+27
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.310792922973633,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 81.02961730957031,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2953450679779053,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 29.85773468017578,
+     "val.2.bias": 333445926486016.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 3486889063481344.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   },
+   {
+    "batch": 14,
+    "active": 0,
+    "readout": {
+     "policy_loss": 0.33748435974121094,
+     "value_loss": 1.4215794130597046e+28,
+     "approximate_kl": 23664435134464.0,
+     "ratio_outside": 0.9937515258789062,
+     "entropy": 4.5389580726623535,
+     "log_std_abs": 2.3017737865448,
+     "max_loss_abs": 7.600067058628004e+28
+    },
+    "totals": {
+     "return": 0.0,
+     "progress": 0.0,
+     "action_cost": 0.0,
+     "contact_cost": 0.0,
+     "survival": 0.0,
+     "episodes": 0.0
+    },
+    "bad": [],
+    "parameters": [],
+    "max_abs": {
+     "stdlog": 2.3017737865448,
+     "actor.0.weight": 40.70728302001953,
+     "actor.0.bias": 664.7457275390625,
+     "actor.2.weight": 85.25023651123047,
+     "actor.2.bias": 9.656071662902832,
+     "actor.4.weight": 24.223236083984375,
+     "actor.4.bias": 1.2991803884506226,
+     "val.0.weight": 193.37828063964844,
+     "val.0.bias": 3443876039753728.0,
+     "val.2.weight": 29.86078643798828,
+     "val.2.bias": 348709703385088.0,
+     "val.4.weight": 0.14624984562397003,
+     "val.4.bias": 3638573349732352.0
+    },
+    "physical": {
+     "contacts": 192.0,
+     "constraints": 20.0,
+     "invalid": 0.0
+    }
+   }
+  ]
+ },
+ "resources": {
+  "used_mib": 692,
+  "free_mib": 59989,
+  "dir_bytes": 465363015,
+  "remaining": 27006
+ }
+}
