@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="676" viewBox="0 0 1140 676" role="img" aria-labelledby="title desc">
+<title id="title">同一识别起点，两种位置训练量</title>
+<desc id="desc">先逐个优化器对比两个位置训练量的识别保持和位置准确率，再对比两种优化器之间的差距。</desc>
+<rect width="1140" height="676" fill="white"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="36" y="47" fill="#172d48" font-size="27" font-weight="700" text-anchor="start">训练完整一轮位置任务后，识别保留了多少</text>
+<text x="36" y="79" fill="#456076" font-size="16" font-weight="400" text-anchor="start">Vicuna-7B  ·  种子 44  ·  识别训练 8,192 条，位置训练从 2,048 条增至全部 13,460 条  ·  无回放</text>
+<rect x="33" y="101" width="1074" height="38" rx="6" fill="#edf3f5"/>
+<text x="48" y="126" fill="#456076" font-size="16" font-weight="600" text-anchor="start">优化器</text>
+<text x="248" y="126" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">位置步数</text>
+<text x="366" y="126" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">识别首学</text>
+<text x="493" y="126" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">丢题</text>
+<text x="616" y="126" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">新增题</text>
+<text x="748" y="126" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">识别终测</text>
+<text x="881" y="126" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">位置终测</text>
+<text x="1017" y="126" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">两项均值</text>
+<text x="48" y="196" fill="#006961" font-size="20" font-weight="700" text-anchor="start">固定 A</text>
+<text x="366" y="196" fill="#006961" font-size="18" font-weight="600" text-anchor="middle">50.25%</text>
+<text x="248" y="177" fill="#006961" font-size="18" font-weight="400" text-anchor="middle">64</text>
+<text x="366" y="177" fill="#006961" font-size="18" font-weight="400" text-anchor="middle"></text>
+<text x="493" y="177" fill="#006961" font-size="18" font-weight="400" text-anchor="middle">225</text>
+<text x="616" y="177" fill="#006961" font-size="18" font-weight="400" text-anchor="middle">215</text>
+<text x="748" y="177" fill="#006961" font-size="18" font-weight="400" text-anchor="middle">50.09%</text>
+<text x="881" y="177" fill="#006961" font-size="18" font-weight="400" text-anchor="middle">39.74%</text>
+<text x="1017" y="177" fill="#006961" font-size="18" font-weight="400" text-anchor="middle">44.92%</text>
+<text x="248" y="217" fill="#006961" font-size="18" font-weight="650" text-anchor="middle">421</text>
+<text x="366" y="217" fill="#006961" font-size="18" font-weight="650" text-anchor="middle"></text>
+<text x="493" y="217" fill="#006961" font-size="18" font-weight="650" text-anchor="middle">326</text>
+<text x="616" y="217" fill="#006961" font-size="18" font-weight="650" text-anchor="middle">293</text>
+<text x="748" y="217" fill="#006961" font-size="18" font-weight="650" text-anchor="middle">49.72%</text>
+<text x="881" y="217" fill="#006961" font-size="18" font-weight="650" text-anchor="middle">42.88%</text>
+<text x="1017" y="217" fill="#006961" font-size="18" font-weight="650" text-anchor="middle">46.30%</text>
+<path d="M 36 246 H 1104" stroke="#c9d9df"/>
+<text x="48" y="296" fill="#9e491f" font-size="20" font-weight="700" text-anchor="start">FOGO</text>
+<text x="366" y="296" fill="#9e491f" font-size="18" font-weight="600" text-anchor="middle">49.07%</text>
+<text x="248" y="277" fill="#9e491f" font-size="18" font-weight="400" text-anchor="middle">64</text>
+<text x="366" y="277" fill="#9e491f" font-size="18" font-weight="400" text-anchor="middle"></text>
+<text x="493" y="277" fill="#9e491f" font-size="18" font-weight="400" text-anchor="middle">168</text>
+<text x="616" y="277" fill="#9e491f" font-size="18" font-weight="400" text-anchor="middle">151</text>
+<text x="748" y="277" fill="#9e491f" font-size="18" font-weight="400" text-anchor="middle">48.79%</text>
+<text x="881" y="277" fill="#9e491f" font-size="18" font-weight="400" text-anchor="middle">37.04%</text>
+<text x="1017" y="277" fill="#9e491f" font-size="18" font-weight="400" text-anchor="middle">42.92%</text>
+<text x="248" y="317" fill="#9e491f" font-size="18" font-weight="650" text-anchor="middle">421</text>
+<text x="366" y="317" fill="#9e491f" font-size="18" font-weight="650" text-anchor="middle"></text>
+<text x="493" y="317" fill="#9e491f" font-size="18" font-weight="650" text-anchor="middle">304</text>
+<text x="616" y="317" fill="#9e491f" font-size="18" font-weight="650" text-anchor="middle">234</text>
+<text x="748" y="317" fill="#9e491f" font-size="18" font-weight="650" text-anchor="middle">47.95%</text>
+<text x="881" y="317" fill="#9e491f" font-size="18" font-weight="650" text-anchor="middle">39.89%</text>
+<text x="1017" y="317" fill="#9e491f" font-size="18" font-weight="650" text-anchor="middle">43.92%</text>
+<path d="M 36 346 H 1104" stroke="#c9d9df"/>
+<text x="36" y="390" fill="#172d48" font-size="22" font-weight="700" text-anchor="start">两种优化器的成绩差</text>
+<text x="1101" y="390" fill="#456076" font-size="16" font-weight="400" text-anchor="end">固定 A 减 FOGO，单位为百分点</text>
+<rect x="33" y="408" width="1074" height="38" rx="6" fill="#edf3f5"/>
+<text x="48" y="433" fill="#456076" font-size="16" font-weight="600" text-anchor="start">位置训练量</text>
+<text x="396" y="433" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">识别终测差</text>
+<text x="647" y="433" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">位置终测差</text>
+<text x="918" y="433" fill="#456076" font-size="16" font-weight="600" text-anchor="middle">两项均值差</text>
+<text x="48" y="480" fill="#172d48" font-size="17" font-weight="400" text-anchor="start">64 步</text>
+<text x="396" y="480" fill="#172d48" font-size="20" font-weight="500" text-anchor="middle">+1.29</text>
+<text x="647" y="480" fill="#172d48" font-size="20" font-weight="500" text-anchor="middle">+2.71</text>
+<text x="918" y="480" fill="#172d48" font-size="20" font-weight="500" text-anchor="middle">+2.00</text>
+<text x="48" y="525" fill="#172d48" font-size="17" font-weight="400" text-anchor="start">421 步</text>
+<text x="396" y="525" fill="#172d48" font-size="20" font-weight="500" text-anchor="middle">+1.77</text>
+<text x="647" y="525" fill="#172d48" font-size="20" font-weight="500" text-anchor="middle">+2.99</text>
+<text x="918" y="525" fill="#172d48" font-size="20" font-weight="500" text-anchor="middle">+2.38</text>
+<text x="48" y="570" fill="#172d48" font-size="17" font-weight="700" text-anchor="start">差距的变化</text>
+<text x="396" y="570" fill="#172d48" font-size="20" font-weight="700" text-anchor="middle">+0.48</text>
+<text x="647" y="570" fill="#172d48" font-size="20" font-weight="700" text-anchor="middle">+0.28</text>
+<text x="918" y="570" fill="#172d48" font-size="20" font-weight="700" text-anchor="middle">+0.38</text>
+<path d="M 36 590 H 1104" stroke="#c9d9df"/>
+<text x="36" y="620" fill="#456076" font-size="15" font-weight="400" text-anchor="start">每种优化器从自己的同一次识别训练终点分叉。识别测 6,265 题，位置测 702 题。两项均值按任务等权。</text>
+<text x="36" y="647" fill="#456076" font-size="15" font-weight="400" text-anchor="start">差距的变化为 421 步的两臂差减去 64 步的两臂差。只有位置走完一轮，调度也随训练量改变。</text>
+</g></svg>

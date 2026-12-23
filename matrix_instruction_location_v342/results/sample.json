@@ -1,0 +1,41 @@
+{
+  "tasks": [
+    {
+      "task": "recognition",
+      "train": 8192,
+      "length": 76981,
+      "test": 6265,
+      "steps": 256,
+      "last_halves": [
+        16,
+        16
+      ],
+      "clipped": 0,
+      "ignored": 0,
+      "max_length": 1280,
+      "tokens": 47286
+    },
+    {
+      "task": "location",
+      "train": 13460,
+      "length": 13460,
+      "test": 702,
+      "steps": 421,
+      "last_halves": [
+        10,
+        10
+      ],
+      "clipped": 0,
+      "ignored": 0,
+      "max_length": 737,
+      "tokens": 42328
+    }
+  ],
+  "train_images": 20699,
+  "test_images": 3596,
+  "train_test": 0,
+  "overlap_long": 953,
+  "overlap_short": 122,
+  "short_is_prefix": true,
+  "same_evaluation_order": true
+}
