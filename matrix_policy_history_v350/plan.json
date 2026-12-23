@@ -1,0 +1,64 @@
+{
+  "version": 350,
+  "purpose": "Paired test of history estimates on a scale-adaptive proposal after unstable initial policy learning",
+  "device": 4,
+  "worlds": 64,
+  "rollout": 32,
+  "buffer": 2048,
+  "batch": 128,
+  "epochs": 10,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "clip": 0.2,
+  "phase_steps": 2000000,
+  "track_start": 200000,
+  "track_end": 200000,
+  "seed": 0,
+  "frictions": [
+    0.2960884225146193,
+    0.2399197539967471,
+    0.038678322001718814
+  ],
+  "paper_repo": "3138c5556859e0e2918d40f113b40699b6575cfa",
+  "dependencies": [
+    "mujoco-core==4.2.0",
+    "mujoco-warp==4.2.0",
+    "warp-lang==1.20.1",
+    "etils==1.15.0",
+    "zipp==3.23.0",
+    "absl-py==2.3.1"
+  ],
+  "rules": [
+    "tuned",
+    "free",
+    "full",
+    "within",
+    "endpoint"
+  ],
+  "adam": {
+    "lr": 0.0001,
+    "betas": [
+      0.99,
+      0.99
+    ],
+    "eps": 1e-8
+  },
+  "max_seconds": 28800,
+  "free_reserve_mib": 12288,
+  "max_mib": 8192,
+  "max_dir_bytes": 4000000000,
+  "training_fraction": 0.8,
+  "seed_measure": 5540,
+  "holdout_episodes": 16,
+  "parent": 349,
+  "spans": [
+    160,
+    32
+  ],
+  "candidate_schedules": [
+    6000000,
+    4500000
+  ],
+  "penalty": 128,
+  "rank": 8
+}
