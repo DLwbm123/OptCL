@@ -1,0 +1,82 @@
+{
+  "version": 351,
+  "purpose": "Identify which proposal fails before the first friction change, with an upstream gradient safeguard",
+  "device": 4,
+  "worlds": 64,
+  "rollout": 32,
+  "buffer": 2048,
+  "batch": 128,
+  "epochs": 10,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "clip": 0.2,
+  "seed": 0,
+  "frictions": [
+    0.2960884225146193
+  ],
+  "paper_repo": "3138c5556859e0e2918d40f113b40699b6575cfa",
+  "dependencies": [
+    "mujoco-core==4.2.0",
+    "mujoco-warp==4.2.0",
+    "warp-lang==1.20.1",
+    "etils==1.15.0",
+    "zipp==3.23.0",
+    "absl-py==2.3.1"
+  ],
+  "rules": [
+    {
+      "name": "direct",
+      "matrices": "A",
+      "vectors": "A",
+      "clip": false
+    },
+    {
+      "name": "guard",
+      "matrices": "A",
+      "vectors": "A",
+      "clip": true
+    },
+    {
+      "name": "matrix",
+      "matrices": "A",
+      "vectors": "adaptive",
+      "clip": true
+    },
+    {
+      "name": "vector",
+      "matrices": "adaptive",
+      "vectors": "A",
+      "clip": true
+    },
+    {
+      "name": "reference",
+      "matrices": "adaptive",
+      "vectors": "adaptive",
+      "clip": true
+    }
+  ],
+  "adam": {
+    "lr": 0.0001,
+    "betas": [
+      0.99,
+      0.99
+    ],
+    "eps": 1e-8
+  },
+  "options": {
+    "lr": 0.1,
+    "condition": true,
+    "coefficient": 0.5,
+    "penalty": 128,
+    "rms": 0.00035
+  },
+  "max_seconds": 28800,
+  "free_reserve_mib": 12288,
+  "max_mib": 8192,
+  "max_dir_bytes": 4000000000,
+  "batches": 98,
+  "holdout_episodes": 16,
+  "seed_measure": 5540,
+  "grad_cap": 1000000000,
+  "parent": 349
+}
