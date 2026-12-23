@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="606" viewBox="0 0 1320 606" role="img" aria-labelledby="name desc">
+<title id="name">保留步长和当前梯度内积后的回报差</title>
+<desc id="desc">新方向减对照。前两列是两次切换的平均训练回报差，后两列是终点独立评测差。每颗种子单列。</desc>
+<rect width="1320" height="100%" fill="white"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="38.0" y="46" fill="#142c42" font-size="29" font-weight="700" text-anchor="start">保留步长和梯度内积后，改变方向的收益</text>
+<text x="38.0" y="80" fill="#465c6f" font-size="17" font-weight="400" text-anchor="start">方向更新减同起点对照，单位为回合回报。各列共用比例尺，绿条向右表示回报提高，棕条向左表示回报降低。</text>
+<rect x="32" y="102" width="1256" height="45" rx="5" fill="#eef3f6"/>
+<text x="50.0" y="131" fill="#465c6f" font-size="17" font-weight="600" text-anchor="start">比较对象</text>
+<text x="332.0" y="131" fill="#465c6f" font-size="17" font-weight="600" text-anchor="middle">新地面早期</text>
+<text x="603.0" y="131" fill="#465c6f" font-size="17" font-weight="600" text-anchor="middle">新地面末期</text>
+<text x="874.0" y="131" fill="#465c6f" font-size="17" font-weight="600" text-anchor="middle">最终回访旧地面</text>
+<text x="1145.0" y="131" fill="#465c6f" font-size="17" font-weight="600" text-anchor="middle">最终评测新地面</text>
+<text x="49.0" y="179" fill="#142c42" font-size="17" font-weight="700" text-anchor="start">种子 0    开发，沿用相同首段</text>
+<path d="M297 191L297 308" stroke="#91a5b2" stroke-width="1.6"/>
+<path d="M568 191L568 308" stroke="#91a5b2" stroke-width="1.6"/>
+<path d="M839 191L839 308" stroke="#91a5b2" stroke-width="1.6"/>
+<path d="M1110 191L1110 308" stroke="#91a5b2" stroke-width="1.6"/>
+<text x="49.0" y="214" fill="#142c42" font-size="16" font-weight="400" text-anchor="start">调好 Adam</text>
+<rect x="297.00" y="202" width="10.26" height="12" fill="#006b62" rx="1"/>
+<text x="461.0" y="214" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+220.1</text>
+<rect x="553.91" y="202" width="14.09" height="12" fill="#a04d28" rx="1"/>
+<text x="732.0" y="214" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−302.2</text>
+<rect x="839.00" y="202" width="93.00" height="12" fill="#006b62" rx="1"/>
+<text x="1003.0" y="214" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+1994.5</text>
+<rect x="1084.70" y="202" width="25.30" height="12" fill="#a04d28" rx="1"/>
+<text x="1274.0" y="214" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−542.5</text>
+<text x="49.0" y="255" fill="#142c42" font-size="16" font-weight="400" text-anchor="start">只作梯度投影</text>
+<rect x="294.86" y="243" width="2.14" height="12" fill="#a04d28" rx="1"/>
+<text x="461.0" y="255" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−45.8</text>
+<rect x="554.33" y="243" width="13.67" height="12" fill="#a04d28" rx="1"/>
+<text x="732.0" y="255" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−293.3</text>
+<rect x="839.00" y="243" width="39.08" height="12" fill="#006b62" rx="1"/>
+<text x="1003.0" y="255" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+838.1</text>
+<rect x="1096.39" y="243" width="13.61" height="12" fill="#a04d28" rx="1"/>
+<text x="1274.0" y="255" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−291.9</text>
+<text x="49.0" y="296" fill="#142c42" font-size="16" font-weight="400" text-anchor="start">原历史约束</text>
+<rect x="297.00" y="284" width="38.40" height="12" fill="#006b62" rx="1"/>
+<text x="461.0" y="296" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+823.5</text>
+<rect x="533.70" y="284" width="34.30" height="12" fill="#a04d28" rx="1"/>
+<text x="732.0" y="296" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−735.6</text>
+<rect x="836.97" y="284" width="2.03" height="12" fill="#a04d28" rx="1"/>
+<text x="1003.0" y="296" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−43.6</text>
+<rect x="1075.12" y="284" width="34.88" height="12" fill="#a04d28" rx="1"/>
+<text x="1274.0" y="296" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−748.0</text>
+<path d="M38 316L1283 316" stroke="#d6e0e5" stroke-width="1"/>
+<text x="49.0" y="356" fill="#142c42" font-size="17" font-weight="700" text-anchor="start">种子 1    新初始化与摩擦序列</text>
+<path d="M297 368L297 485" stroke="#91a5b2" stroke-width="1.6"/>
+<path d="M568 368L568 485" stroke="#91a5b2" stroke-width="1.6"/>
+<path d="M839 368L839 485" stroke="#91a5b2" stroke-width="1.6"/>
+<path d="M1110 368L1110 485" stroke="#91a5b2" stroke-width="1.6"/>
+<text x="49.0" y="391" fill="#142c42" font-size="16" font-weight="400" text-anchor="start">调好 Adam</text>
+<rect x="297.00" y="379" width="38.10" height="12" fill="#006b62" rx="1"/>
+<text x="461.0" y="391" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+817.1</text>
+<rect x="543.22" y="379" width="24.78" height="12" fill="#a04d28" rx="1"/>
+<text x="732.0" y="391" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−531.5</text>
+<rect x="824.14" y="379" width="14.86" height="12" fill="#a04d28" rx="1"/>
+<text x="1003.0" y="391" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−318.8</text>
+<rect x="1082.03" y="379" width="27.97" height="12" fill="#a04d28" rx="1"/>
+<text x="1274.0" y="391" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−599.9</text>
+<text x="49.0" y="432" fill="#142c42" font-size="16" font-weight="400" text-anchor="start">只作梯度投影</text>
+<rect x="297.00" y="420" width="8.57" height="12" fill="#006b62" rx="1"/>
+<text x="461.0" y="432" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+183.7</text>
+<rect x="535.59" y="420" width="32.41" height="12" fill="#a04d28" rx="1"/>
+<text x="732.0" y="432" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−695.0</text>
+<rect x="839.00" y="420" width="25.92" height="12" fill="#006b62" rx="1"/>
+<text x="1003.0" y="432" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+555.9</text>
+<rect x="1110.00" y="420" width="1.81" height="12" fill="#006b62" rx="1"/>
+<text x="1274.0" y="432" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+38.9</text>
+<text x="49.0" y="473" fill="#142c42" font-size="16" font-weight="400" text-anchor="start">原历史约束</text>
+<rect x="297.00" y="461" width="26.33" height="12" fill="#006b62" rx="1"/>
+<text x="461.0" y="473" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+564.6</text>
+<rect x="567.70" y="461" width="0.30" height="12" fill="#a04d28" rx="1"/>
+<text x="732.0" y="473" fill="#a04d28" font-size="16" font-weight="600" text-anchor="end">−6.4</text>
+<rect x="839.00" y="461" width="8.70" height="12" fill="#006b62" rx="1"/>
+<text x="1003.0" y="473" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+186.6</text>
+<rect x="1110.00" y="461" width="33.19" height="12" fill="#006b62" rx="1"/>
+<text x="1274.0" y="473" fill="#006b62" font-size="16" font-weight="600" text-anchor="end">+711.7</text>
+<path d="M38 493L1283 493" stroke="#d6e0e5" stroke-width="1"/>
+<text x="38.0" y="552" fill="#465c6f" font-size="16" font-weight="400" text-anchor="start">早期与末期分别为每次换地面后首尾 200,704 步，两次切换等权。最终回访旧地面为前两种摩擦的等权回报。</text>
+<text x="38.0" y="583" fill="#465c6f" font-size="16" font-weight="400" text-anchor="start">每个独立评测使用 16 个固定初值和策略均值动作。不同种子的摩擦序列不同，不能把这些初值当成独立训练。</text>
+</g></svg>
