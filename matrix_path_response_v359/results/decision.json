@@ -1,0 +1,228 @@
+{
+  "primary": "safe",
+  "control": "endpoint",
+  "development_only": true,
+  "seeds": [
+    496711
+  ],
+  "orders": [
+    2,
+    3
+  ],
+  "n_runs": 24,
+  "total_steps": 18720,
+  "device": 3,
+  "primary_pass": false,
+  "candidates": {
+    "fixed": {
+      "primary": false,
+      "by_model": {
+        "cnn": {
+          "delta": {
+            "ap": 1.6894459571790748,
+            "old": 3.9708210570123015,
+            "end_loss": -6.291546037311747,
+            "learn": -3.0292135708047283,
+            "last": -5.154679342320577,
+            "worst_old": 8.319869319623109,
+            "worst": 5.255980674822723,
+            "af": -6.202893555042243,
+            "first": 9.48141510169095,
+            "old_at2": 6.664458817112127,
+            "new_at2": -3.1343577620173377,
+            "first_drop": -6.664458817112127,
+            "old_learn": -2.3207249802994525
+          },
+          "gates": {
+            "old_higher": true,
+            "last_not_lower": false,
+            "learn_within_one": false
+          },
+          "practical": false
+        },
+        "transformer": {
+          "delta": {
+            "ap": -0.6324753254160242,
+            "old": 1.644426520058829,
+            "end_loss": -5.662025679501957,
+            "learn": -4.878994585042484,
+            "last": -7.4631808618405735,
+            "worst_old": 6.794981687836046,
+            "worst": -1.8195277799423408,
+            "af": -5.662025679501957,
+            "first": 6.794981687836046,
+            "old_at2": 4.471869399205172,
+            "new_at2": -4.996059889676914,
+            "first_drop": -4.471869399205172,
+            "old_learn": -4.0175991594431295
+          },
+          "gates": {
+            "old_higher": true,
+            "last_not_lower": false,
+            "learn_within_one": false
+          },
+          "practical": false
+        }
+      },
+      "both_pass": false
+    },
+    "step": {
+      "primary": false,
+      "by_model": {
+        "cnn": {
+          "delta": {
+            "ap": -0.757723812113376,
+            "old": 2.0920548917269457,
+            "end_loss": -7.2430924541120305,
+            "learn": -6.190043152697406,
+            "last": -9.307059923634377,
+            "worst_old": 6.185722978159703,
+            "worst": 1.1036000935089234,
+            "af": -6.397442271841885,
+            "first": 10.265526377308504,
+            "old_at2": 7.274214914673102,
+            "new_at2": -7.009456264775416,
+            "first_drop": -7.274214914673102,
+            "old_learn": -5.151037562385078
+          },
+          "gates": {
+            "old_higher": true,
+            "last_not_lower": false,
+            "learn_within_one": false
+          },
+          "practical": false
+        },
+        "transformer": {
+          "delta": {
+            "ap": -3.698937376838934,
+            "old": -1.268184976957734,
+            "end_loss": -6.2160545817499075,
+            "learn": -8.360978313151357,
+            "last": -10.991194576482513,
+            "worst_old": 3.971435013785939,
+            "worst": -5.347541494584281,
+            "af": -5.950097134941396,
+            "first": 7.288825683783994,
+            "old_at2": 3.2523572040832214,
+            "new_at2": -8.92828999211978,
+            "first_drop": -3.2523572040832214,
+            "old_learn": -7.4842395587076425
+          },
+          "gates": {
+            "old_higher": false,
+            "last_not_lower": false,
+            "learn_within_one": false
+          },
+          "practical": false
+        }
+      },
+      "both_pass": false
+    },
+    "path": {
+      "primary": false,
+      "by_model": {
+        "cnn": {
+          "delta": {
+            "ap": -0.42695495851815934,
+            "old": 2.38794639001911,
+            "end_loss": -7.380722854426784,
+            "learn": -5.9624970993382505,
+            "last": -8.871659004129974,
+            "worst_old": 6.7176378717767165,
+            "worst": 1.5390010130133263,
+            "af": -6.556903446019936,
+            "first": 10.250915608197616,
+            "old_at2": 7.433959323618794,
+            "new_at2": -7.275413711583923,
+            "first_drop": -7.433959323618794,
+            "old_learn": -4.992776464407669
+          },
+          "gates": {
+            "old_higher": true,
+            "last_not_lower": false,
+            "learn_within_one": false
+          },
+          "practical": false
+        },
+        "transformer": {
+          "delta": {
+            "ap": -3.745613391941596,
+            "old": -1.0206713586104996,
+            "end_loss": -5.9506971730417195,
+            "learn": -8.208636271722874,
+            "last": -11.920439491934857,
+            "worst_old": 4.503349907402953,
+            "worst": -6.276786410036625,
+            "af": -5.773392208502711,
+            "first": 7.12908127483831,
+            "old_at2": 3.3974908439180247,
+            "new_at2": -8.396375098502759,
+            "first_drop": -3.3974908439180247,
+            "old_learn": -6.9713685316522245
+          },
+          "gates": {
+            "old_higher": false,
+            "last_not_lower": false,
+            "learn_within_one": false
+          },
+          "practical": false
+        }
+      },
+      "both_pass": false
+    },
+    "safe": {
+      "primary": true,
+      "by_model": {
+        "cnn": {
+          "delta": {
+            "ap": -0.4222024096048145,
+            "old": 2.5105199072746203,
+            "end_loss": -6.724467897818355,
+            "learn": -5.465553332968582,
+            "last": -9.220369360243119,
+            "worst_old": 6.98359531858523,
+            "worst": 1.1902906569001814,
+            "af": -6.309106592905067,
+            "first": 9.611937972414864,
+            "old_at2": 6.025481181329383,
+            "new_at2": -5.204885736800634,
+            "first_drop": -6.025481181329383,
+            "old_learn": -4.21394799054373
+          },
+          "gates": {
+            "old_higher": true,
+            "last_not_lower": false,
+            "learn_within_one": false
+          },
+          "practical": false
+        },
+        "transformer": {
+          "delta": {
+            "ap": -2.631042671766309,
+            "old": 0.2573006460659215,
+            "end_loss": -5.493707265451265,
+            "learn": -6.7513231208547495,
+            "last": -11.296072625263001,
+            "worst_old": 6.514247675955108,
+            "worst": -5.652419543364768,
+            "af": -5.351806646866532,
+            "first": 7.724226603288397,
+            "old_at2": 3.412101613028913,
+            "new_at2": -6.373128447596528,
+            "first_drop": -3.412101613028913,
+            "old_learn": -5.236406619385342
+          },
+          "gates": {
+            "old_higher": true,
+            "last_not_lower": false,
+            "learn_within_one": false
+          },
+          "practical": false
+        }
+      },
+      "both_pass": false
+    }
+  },
+  "original_primary_valid": false,
+  "primary_reference": "realized diagnostic only"
+}
