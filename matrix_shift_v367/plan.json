@@ -1,0 +1,79 @@
+{
+  "version": 367,
+  "source": "22e0efbbfaf577214f27e6a6247ccad3a8178839",
+  "frozen": true,
+  "split": "decision",
+  "seeds": [
+    498511,
+    498523
+  ],
+  "epochs": 15,
+  "batch_size": 128,
+  "resolution": 96,
+  "lr_matrix": 0.1,
+  "memory_fraction": 0.1,
+  "max_seconds": 7200,
+  "jobs": [
+    [
+      "transformer",
+      2,
+      498511,
+      "observe"
+    ],
+    [
+      "transformer",
+      3,
+      498511,
+      "observe"
+    ],
+    [
+      "transformer",
+      0,
+      498511,
+      "observe"
+    ],
+    [
+      "cnn",
+      2,
+      498511,
+      "observe"
+    ],
+    [
+      "cnn",
+      3,
+      498511,
+      "observe"
+    ],
+    [
+      "transformer",
+      2,
+      498523,
+      "observe"
+    ],
+    [
+      "transformer",
+      3,
+      498523,
+      "observe"
+    ],
+    [
+      "transformer",
+      0,
+      498523,
+      "observe"
+    ],
+    [
+      "cnn",
+      2,
+      498523,
+      "observe"
+    ],
+    [
+      "cnn",
+      3,
+      498523,
+      "observe"
+    ]
+  ],
+  "parent": 365
+}
