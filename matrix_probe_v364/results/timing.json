@@ -1,0 +1,399 @@
+{
+  "version": 364,
+  "gram": {
+    "window": 1.0728836059570312e-06,
+    "external": 1.9900495317415334e-05
+  },
+  "device": 6,
+  "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell",
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "seed": 81431,
+  "batch": 128,
+  "warm": 60,
+  "period": 20,
+  "steps_per_arm": 220,
+  "blocks": [
+    {
+      "mode": "full",
+      "block": 0,
+      "position": 0,
+      "arm": "adam",
+      "wall_ms": 40.314102452248335,
+      "cuda_ms": 40.31051940917969,
+      "extra_peak_bytes": 458589184
+    },
+    {
+      "mode": "full",
+      "block": 0,
+      "position": 1,
+      "arm": "fresh1",
+      "wall_ms": 74.5424471795559,
+      "cuda_ms": 74.53858642578125,
+      "extra_peak_bytes": 461263360
+    },
+    {
+      "mode": "full",
+      "block": 0,
+      "position": 2,
+      "arm": "window",
+      "wall_ms": 49.421646958217025,
+      "cuda_ms": 49.418023681640626,
+      "extra_peak_bytes": 459739648
+    },
+    {
+      "mode": "full",
+      "block": 0,
+      "position": 3,
+      "arm": "external",
+      "wall_ms": 49.639252200722694,
+      "cuda_ms": 49.63584594726562,
+      "extra_peak_bytes": 460460544
+    },
+    {
+      "mode": "full",
+      "block": 1,
+      "position": 0,
+      "arm": "fresh1",
+      "wall_ms": 74.47878606617451,
+      "cuda_ms": 74.4746337890625,
+      "extra_peak_bytes": 461508096
+    },
+    {
+      "mode": "full",
+      "block": 1,
+      "position": 1,
+      "arm": "window",
+      "wall_ms": 47.06107955425978,
+      "cuda_ms": 47.05801086425781,
+      "extra_peak_bytes": 459739648
+    },
+    {
+      "mode": "full",
+      "block": 1,
+      "position": 2,
+      "arm": "external",
+      "wall_ms": 48.55609270744026,
+      "cuda_ms": 48.55284729003906,
+      "extra_peak_bytes": 459264512
+    },
+    {
+      "mode": "full",
+      "block": 1,
+      "position": 3,
+      "arm": "adam",
+      "wall_ms": 40.65108681097627,
+      "cuda_ms": 40.64772338867188,
+      "extra_peak_bytes": 457704448
+    },
+    {
+      "mode": "full",
+      "block": 2,
+      "position": 0,
+      "arm": "window",
+      "wall_ms": 51.3823164626956,
+      "cuda_ms": 51.378662109375,
+      "extra_peak_bytes": 458854912
+    },
+    {
+      "mode": "full",
+      "block": 2,
+      "position": 1,
+      "arm": "external",
+      "wall_ms": 52.83234431408346,
+      "cuda_ms": 52.82763671875,
+      "extra_peak_bytes": 460608000
+    },
+    {
+      "mode": "full",
+      "block": 2,
+      "position": 2,
+      "arm": "adam",
+      "wall_ms": 41.75895252265036,
+      "cuda_ms": 41.755499267578124,
+      "extra_peak_bytes": 459457536
+    },
+    {
+      "mode": "full",
+      "block": 2,
+      "position": 3,
+      "arm": "fresh1",
+      "wall_ms": 78.54123818688095,
+      "cuda_ms": 78.53018188476562,
+      "extra_peak_bytes": 461689344
+    },
+    {
+      "mode": "full",
+      "block": 3,
+      "position": 0,
+      "arm": "external",
+      "wall_ms": 54.150553327053785,
+      "cuda_ms": 54.14688720703125,
+      "extra_peak_bytes": 460608000
+    },
+    {
+      "mode": "full",
+      "block": 3,
+      "position": 1,
+      "arm": "adam",
+      "wall_ms": 40.88260983116925,
+      "cuda_ms": 40.87916870117188,
+      "extra_peak_bytes": 459506688
+    },
+    {
+      "mode": "full",
+      "block": 3,
+      "position": 2,
+      "arm": "fresh1",
+      "wall_ms": 74.74856022745371,
+      "cuda_ms": 74.74481201171875,
+      "extra_peak_bytes": 462279168
+    },
+    {
+      "mode": "full",
+      "block": 3,
+      "position": 3,
+      "arm": "window",
+      "wall_ms": 48.15920293331146,
+      "cuda_ms": 48.15509948730469,
+      "extra_peak_bytes": 460657152
+    },
+    {
+      "mode": "isolated",
+      "block": 0,
+      "position": 0,
+      "arm": "adam",
+      "wall_ms": 2.1964804269373417,
+      "cuda_ms": 2.1931711196899415,
+      "extra_peak_bytes": 22003712
+    },
+    {
+      "mode": "isolated",
+      "block": 0,
+      "position": 1,
+      "arm": "fresh1",
+      "wall_ms": 45.4289804212749,
+      "cuda_ms": 45.4259765625,
+      "extra_peak_bytes": 29700608
+    },
+    {
+      "mode": "isolated",
+      "block": 0,
+      "position": 2,
+      "arm": "window",
+      "wall_ms": 11.027584783732891,
+      "cuda_ms": 11.024617767333984,
+      "extra_peak_bytes": 49200128
+    },
+    {
+      "mode": "isolated",
+      "block": 0,
+      "position": 3,
+      "arm": "external",
+      "wall_ms": 11.286370689049363,
+      "cuda_ms": 11.283689880371094,
+      "extra_peak_bytes": 47302656
+    },
+    {
+      "mode": "isolated",
+      "block": 1,
+      "position": 0,
+      "arm": "fresh1",
+      "wall_ms": 45.48300001770258,
+      "cuda_ms": 45.47956848144531,
+      "extra_peak_bytes": 30274048
+    },
+    {
+      "mode": "isolated",
+      "block": 1,
+      "position": 1,
+      "arm": "window",
+      "wall_ms": 11.665929621085525,
+      "cuda_ms": 11.663014221191407,
+      "extra_peak_bytes": 51297280
+    },
+    {
+      "mode": "isolated",
+      "block": 1,
+      "position": 2,
+      "arm": "external",
+      "wall_ms": 11.09310183674097,
+      "cuda_ms": 11.090243530273437,
+      "extra_peak_bytes": 47302656
+    },
+    {
+      "mode": "isolated",
+      "block": 1,
+      "position": 3,
+      "arm": "adam",
+      "wall_ms": 2.236310951411724,
+      "cuda_ms": 2.2333871841430666,
+      "extra_peak_bytes": 22003712
+    },
+    {
+      "mode": "isolated",
+      "block": 2,
+      "position": 0,
+      "arm": "window",
+      "wall_ms": 11.237329104915261,
+      "cuda_ms": 11.234366607666015,
+      "extra_peak_bytes": 48937984
+    },
+    {
+      "mode": "isolated",
+      "block": 2,
+      "position": 1,
+      "arm": "external",
+      "wall_ms": 11.073181964457035,
+      "cuda_ms": 11.070329284667968,
+      "extra_peak_bytes": 47302656
+    },
+    {
+      "mode": "isolated",
+      "block": 2,
+      "position": 2,
+      "arm": "adam",
+      "wall_ms": 2.218184107914567,
+      "cuda_ms": 2.2151872634887697,
+      "extra_peak_bytes": 22003712
+    },
+    {
+      "mode": "isolated",
+      "block": 2,
+      "position": 3,
+      "arm": "fresh1",
+      "wall_ms": 45.4633061774075,
+      "cuda_ms": 45.460260009765626,
+      "extra_peak_bytes": 29327872
+    },
+    {
+      "mode": "isolated",
+      "block": 3,
+      "position": 0,
+      "arm": "external",
+      "wall_ms": 11.147345695644617,
+      "cuda_ms": 11.144324493408202,
+      "extra_peak_bytes": 47302656
+    },
+    {
+      "mode": "isolated",
+      "block": 3,
+      "position": 1,
+      "arm": "adam",
+      "wall_ms": 2.224656008183956,
+      "cuda_ms": 2.2213680267333986,
+      "extra_peak_bytes": 22003712
+    },
+    {
+      "mode": "isolated",
+      "block": 3,
+      "position": 2,
+      "arm": "fresh1",
+      "wall_ms": 45.43735459446907,
+      "cuda_ms": 45.43419189453125,
+      "extra_peak_bytes": 30097920
+    },
+    {
+      "mode": "isolated",
+      "block": 3,
+      "position": 3,
+      "arm": "window",
+      "wall_ms": 10.931937862187624,
+      "cuda_ms": 10.928854370117188,
+      "extra_peak_bytes": 49560576
+    }
+  ],
+  "state_bytes": {
+    "adam": 43960984,
+    "fresh1": 36393120,
+    "window": 30162920,
+    "external": 30162920
+  },
+  "summary": {
+    "full": {
+      "adam": {
+        "wall_ms": 40.76684832107276,
+        "paired_ratio": 1.0,
+        "paired_range": [
+          1.0,
+          1.0
+        ],
+        "cuda_ms": 40.76344604492188,
+        "max_extra_bytes": 459506688
+      },
+      "fresh1": {
+        "wall_ms": 74.6455037035048,
+        "paired_ratio": 1.8405944716179305,
+        "paired_range": [
+          1.8283705599064954,
+          1.8808239537205729
+        ],
+        "cuda_ms": 74.64169921875,
+        "max_extra_bytes": 462279168
+      },
+      "window": {
+        "wall_ms": 48.790424945764244,
+        "paired_ratio": 1.2019510471064772,
+        "paired_range": [
+          1.1576831825699858,
+          1.230450319241735
+        ],
+        "cuda_ms": 48.78656158447266,
+        "max_extra_bytes": 460657152
+      },
+      "external": {
+        "wall_ms": 51.235798257403076,
+        "paired_ratio": 1.2482432143484015,
+        "paired_range": [
+          1.1944598906597879,
+          1.3245375858017985
+        ],
+        "cuda_ms": 51.23174133300781,
+        "max_extra_bytes": 460608000
+      }
+    },
+    "isolated": {
+      "adam": {
+        "wall_ms": 2.2214200580492616,
+        "paired_ratio": 1.0,
+        "paired_range": [
+          1.0,
+          1.0
+        ],
+        "cuda_ms": 2.218277645111084,
+        "max_extra_bytes": 22003712
+      },
+      "fresh1": {
+        "wall_ms": 45.45033038593829,
+        "paired_ratio": 20.460086136470657,
+        "paired_range": [
+          20.338405975694194,
+          20.682624740990164
+        ],
+        "cuda_ms": 45.44722595214844,
+        "max_extra_bytes": 30274048
+      },
+      "window": {
+        "wall_ms": 11.132456944324076,
+        "paired_ratio": 5.043287134905377,
+        "paired_range": [
+          4.913990217800749,
+          5.216595488977564
+        ],
+        "cuda_ms": 11.129492187499999,
+        "max_extra_bytes": 51297280
+      },
+      "external": {
+        "wall_ms": 11.120223766192794,
+        "paired_ratio": 5.001410403340799,
+        "paired_range": [
+          4.960446949355673,
+          5.13838892012641
+        ],
+        "cuda_ms": 11.11728401184082,
+        "max_extra_bytes": 47302656
+      }
+    }
+  },
+  "scope": "Synthetic GPU inputs. BF16 autocast, FP32 weights, global clip 1. Default Adam, CUDA graph on fresh1, batched eager fast updates. Full blocks precede isolated blocks reusing the last clipped gradient of each arm. All models co-resident. Extra peaks exclude preallocated memory and graph pools. No accuracy claim."
+}
