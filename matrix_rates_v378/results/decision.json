@@ -1,0 +1,47 @@
+{
+  "primary": {
+    "group": "all",
+    "policy": "select_raw",
+    "metric": "ap",
+    "delta": 2.9637184379754533,
+    "positive": 8,
+    "negative": 0,
+    "tie": 0,
+    "lower": 2.5277836359574035,
+    "upper": 3.399653239993503,
+    "p": 0.0078125
+  },
+  "delta_by_model": {
+    "transformer": 2.0403735056602716,
+    "cnn": 3.887063370290635
+  },
+  "practical": {
+    "transformer": true,
+    "cnn": true
+  },
+  "overall_advantage": true,
+  "vs_adam_with_readout": {
+    "group": "all",
+    "policy": "raw_vs_any",
+    "metric": "ap",
+    "delta": -0.9381013125928108,
+    "positive": 1,
+    "negative": 7,
+    "tie": 0,
+    "lower": -1.449483477753708,
+    "upper": -0.4267191474319135,
+    "p": 0.015625
+  },
+  "both_with_readout": {
+    "group": "all",
+    "policy": "select_any",
+    "metric": "ap",
+    "delta": 1.8243482171687786,
+    "positive": 8,
+    "negative": 0,
+    "tie": 0,
+    "lower": 1.3300092407107522,
+    "upper": 2.318687193626805,
+    "p": 0.0078125
+  }
+}

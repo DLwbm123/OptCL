@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="982" viewBox="0 0 1240 982" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title>两种优化器的学习率与权重平均对照</title>
+<rect x="0" y="0" width="1240" height="982" rx="0" fill="white" stroke="none" stroke-width="2.5"/>
+<text x="36" y="49" font-size="30" font-weight="650" fill="#152F42" text-anchor="start">学习率和权重平均如何影响四域终点准确率</text>
+<text x="36" y="83" font-size="17" font-weight="400" fill="#496275" text-anchor="start">PACS 开发留出集   /   每格为 8 颗训练种子均值，单位为 %   /   顺序流先对四种顺序取平均</text>
+<rect x="34" y="115" width="570" height="42" rx="6" fill="#ECF2F6" stroke="none" stroke-width="2.5"/>
+<text x="48" y="143" font-size="20" font-weight="650" fill="#152F42" text-anchor="start">DeiT-Tiny  ·  顺序训练</text>
+<text x="48" y="188" font-size="15" font-weight="400" fill="#496275" text-anchor="start">优化器 / 评估参数</text>
+<text x="275" y="188" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.000015</text>
+<text x="403" y="188" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.00005</text>
+<text x="531" y="188" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.00015</text>
+<text x="44" y="228" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  原权重</text>
+<rect x="216" y="202" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="275" y="228" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">69.73</text>
+<rect x="344" y="202" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="403" y="228" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">75.67</text>
+<rect x="472" y="202" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="531" y="228" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">73.07</text>
+<text x="44" y="272" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  EMA 100</text>
+<rect x="216" y="246" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="275" y="272" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">70.38</text>
+<rect x="344" y="246" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="403" y="272" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">77.17</text>
+<rect x="472" y="246" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="531" y="272" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">77.64</text>
+<text x="44" y="316" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  EMA 300</text>
+<rect x="216" y="290" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="275" y="316" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">67.61</text>
+<rect x="344" y="290" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="403" y="316" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">76.45</text>
+<rect x="472" y="290" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="531" y="316" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">79.60</text>
+<text x="44" y="370" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  原权重</text>
+<rect x="216" y="344" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="275" y="370" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">70.40</text>
+<rect x="344" y="344" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="403" y="370" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">77.71</text>
+<rect x="472" y="344" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="531" y="370" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">77.01</text>
+<text x="44" y="414" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  EMA 100</text>
+<rect x="216" y="388" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="275" y="414" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">70.87</text>
+<rect x="344" y="388" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="403" y="414" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">78.27</text>
+<rect x="472" y="388" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="531" y="414" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">79.65</text>
+<text x="44" y="458" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  EMA 300</text>
+<rect x="216" y="432" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="275" y="458" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">67.17</text>
+<rect x="344" y="432" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="403" y="458" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">76.36</text>
+<rect x="472" y="432" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="531" y="458" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">81.14</text>
+<rect x="34" y="501" width="570" height="42" rx="6" fill="#ECF2F6" stroke="none" stroke-width="2.5"/>
+<text x="48" y="529" font-size="20" font-weight="650" fill="#152F42" text-anchor="start">DeiT-Tiny  ·  四域混合</text>
+<text x="48" y="574" font-size="15" font-weight="400" fill="#496275" text-anchor="start">优化器 / 评估参数</text>
+<text x="275" y="574" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.000015</text>
+<text x="403" y="574" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.00005</text>
+<text x="531" y="574" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.00015</text>
+<text x="44" y="614" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  原权重</text>
+<rect x="216" y="588" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="275" y="614" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">76.43</text>
+<rect x="344" y="588" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="403" y="614" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">81.54</text>
+<rect x="472" y="588" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="531" y="614" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">83.50</text>
+<text x="44" y="658" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  EMA 100</text>
+<rect x="216" y="632" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="275" y="658" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">76.51</text>
+<rect x="344" y="632" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="403" y="658" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">83.06</text>
+<rect x="472" y="632" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="531" y="658" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">86.96</text>
+<text x="44" y="702" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  EMA 300</text>
+<rect x="216" y="676" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="275" y="702" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">74.65</text>
+<rect x="344" y="676" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="403" y="702" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">82.39</text>
+<rect x="472" y="676" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="531" y="702" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">87.47</text>
+<text x="44" y="756" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  原权重</text>
+<rect x="216" y="730" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="275" y="756" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">75.18</text>
+<rect x="344" y="730" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="403" y="756" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">80.95</text>
+<rect x="472" y="730" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="531" y="756" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">83.71</text>
+<text x="44" y="800" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  EMA 100</text>
+<rect x="216" y="774" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="275" y="800" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">74.94</text>
+<rect x="344" y="774" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="403" y="800" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">82.26</text>
+<rect x="472" y="774" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="531" y="800" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">86.95</text>
+<text x="44" y="844" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  EMA 300</text>
+<rect x="216" y="818" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="275" y="844" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">72.73</text>
+<rect x="344" y="818" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="403" y="844" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">81.26</text>
+<rect x="472" y="818" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="531" y="844" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">86.95</text>
+<rect x="636" y="115" width="570" height="42" rx="6" fill="#ECF2F6" stroke="none" stroke-width="2.5"/>
+<text x="650" y="143" font-size="20" font-weight="650" fill="#152F42" text-anchor="start">ResNet-18  ·  顺序训练</text>
+<text x="650" y="188" font-size="15" font-weight="400" fill="#496275" text-anchor="start">优化器 / 评估参数</text>
+<text x="877" y="188" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.000015</text>
+<text x="1005" y="188" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.00005</text>
+<text x="1133" y="188" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.00015</text>
+<text x="646" y="228" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  原权重</text>
+<rect x="818" y="202" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="877" y="228" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">80.00</text>
+<rect x="946" y="202" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="1005" y="228" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">79.69</text>
+<rect x="1074" y="202" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="228" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">76.14</text>
+<text x="646" y="272" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  EMA 100</text>
+<rect x="818" y="246" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="877" y="272" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">81.63</text>
+<rect x="946" y="246" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="1005" y="272" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">82.63</text>
+<rect x="1074" y="246" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="272" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">81.74</text>
+<text x="646" y="316" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  EMA 300</text>
+<rect x="818" y="290" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="877" y="316" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">81.36</text>
+<rect x="946" y="290" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="1005" y="316" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">83.87</text>
+<rect x="1074" y="290" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="316" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">83.63</text>
+<text x="646" y="370" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  原权重</text>
+<rect x="818" y="344" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="877" y="370" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">82.80</text>
+<rect x="946" y="344" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="1005" y="370" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">83.88</text>
+<rect x="1074" y="344" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="370" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">80.59</text>
+<text x="646" y="414" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  EMA 100</text>
+<rect x="818" y="388" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="877" y="414" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">83.28</text>
+<rect x="946" y="388" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="1005" y="414" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">85.62</text>
+<rect x="1074" y="388" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="414" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">84.86</text>
+<text x="646" y="458" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  EMA 300</text>
+<rect x="818" y="432" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="877" y="458" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">81.67</text>
+<rect x="946" y="432" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="1005" y="458" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">85.14</text>
+<rect x="1074" y="432" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="1133" y="458" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">85.98</text>
+<rect x="636" y="501" width="570" height="42" rx="6" fill="#ECF2F6" stroke="none" stroke-width="2.5"/>
+<text x="650" y="529" font-size="20" font-weight="650" fill="#152F42" text-anchor="start">ResNet-18  ·  四域混合</text>
+<text x="650" y="574" font-size="15" font-weight="400" fill="#496275" text-anchor="start">优化器 / 评估参数</text>
+<text x="877" y="574" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.000015</text>
+<text x="1005" y="574" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.00005</text>
+<text x="1133" y="574" font-size="16" font-weight="500" fill="#496275" text-anchor="middle">0.00015</text>
+<text x="646" y="614" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  原权重</text>
+<rect x="818" y="588" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="877" y="614" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">87.01</text>
+<rect x="946" y="588" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="1005" y="614" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">88.42</text>
+<rect x="1074" y="588" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="614" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">88.37</text>
+<text x="646" y="658" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  EMA 100</text>
+<rect x="818" y="632" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="877" y="658" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">87.33</text>
+<rect x="946" y="632" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="1005" y="658" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">90.70</text>
+<rect x="1074" y="632" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="658" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">92.10</text>
+<text x="646" y="702" font-size="17" font-weight="550" fill="#315383" text-anchor="start">Adam  ·  EMA 300</text>
+<rect x="818" y="676" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="877" y="702" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">86.01</text>
+<rect x="946" y="676" width="118" height="38" rx="6" fill="#EFF4FD" stroke="#315383" stroke-width="2.5"/>
+<text x="1005" y="702" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">90.28</text>
+<rect x="1074" y="676" width="118" height="38" rx="6" fill="#EFF4FD" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="702" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">91.75</text>
+<text x="646" y="756" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  原权重</text>
+<rect x="818" y="730" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="877" y="756" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">86.63</text>
+<rect x="946" y="730" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="1005" y="756" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">88.79</text>
+<rect x="1074" y="730" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="756" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">88.26</text>
+<text x="646" y="800" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  EMA 100</text>
+<rect x="818" y="774" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="877" y="800" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">86.64</text>
+<rect x="946" y="774" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="1005" y="800" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">90.28</text>
+<rect x="1074" y="774" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="1133" y="800" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">91.91</text>
+<text x="646" y="844" font-size="17" font-weight="550" fill="#056B60" text-anchor="start">RA  ·  EMA 300</text>
+<rect x="818" y="818" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="877" y="844" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">85.40</text>
+<rect x="946" y="818" width="118" height="38" rx="6" fill="#E5F5F1" stroke="none" stroke-width="2.5"/>
+<text x="1005" y="844" font-size="18" font-weight="400" fill="#152F42" text-anchor="middle">89.88</text>
+<rect x="1074" y="818" width="118" height="38" rx="6" fill="#E5F5F1" stroke="#056B60" stroke-width="2.5"/>
+<text x="1133" y="844" font-size="18" font-weight="650" fill="#152F42" text-anchor="middle">91.57</text>
+<text x="36" y="913" font-size="17" font-weight="550" fill="#152F42" text-anchor="start">RA 为 ResponseAdam。边框标记每行在顺序校准集上选定的学习率，混合行沿用这一选择。</text>
+<text x="36" y="949" font-size="16" font-weight="400" fill="#496275" text-anchor="start">三种读出共享同一条训练轨迹。平均权重只用于评估，任何一格的报告成绩都不参与选择。</text>
+</svg>

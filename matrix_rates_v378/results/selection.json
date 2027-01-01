@@ -1,0 +1,1053 @@
+{
+  "version": 378,
+  "cal_jobs": 180,
+  "seeds": [
+    581213,
+    581219,
+    581227
+  ],
+  "choices": [
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "constraint": "raw",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 77.0816901663809
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "constraint": "ema100",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 79.61021902181528
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "constraint": "ema300",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 82.58693723233212
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "constraint": "any",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 82.58693723233212
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "constraint": "raw",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 83.89043348551257
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "constraint": "ema100",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 86.46060049369568
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "constraint": "ema300",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.03546984157116
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "constraint": "any",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.03546984157116
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "constraint": "raw",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 78.50128416208766
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "constraint": "ema100",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 80.93636590620878
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "constraint": "ema300",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 82.45220635920462
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "constraint": "any",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 82.45220635920462
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "constraint": "raw",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 84.86190155697805
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "constraint": "ema100",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.24278323094688
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "constraint": "ema300",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.38215063319902
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "constraint": "any",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.38215063319902
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "constraint": "raw",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 81.52786646111308
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "constraint": "ema100",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 83.88046285921374
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "constraint": "ema300",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 85.07189911527587
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "constraint": "any",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 85.07189911527587
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "constraint": "raw",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 89.66103671298333
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "constraint": "ema100",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.48518803400893
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "constraint": "ema300",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.26548294616038
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "constraint": "any",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.48518803400893
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "constraint": "raw",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 85.77549390796848
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "constraint": "ema100",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 86.59698026908784
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "constraint": "ema300",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.33104176793344
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "constraint": "any",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.33104176793344
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "constraint": "raw",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 89.07363271183777
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "constraint": "ema100",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.41982978552055
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "constraint": "ema300",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.64425306649169
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "constraint": "any",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.64425306649169
+    }
+  ],
+  "grid": [
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 77.0816901663809,
+      "fraction": "600312943/778800960"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 71.11968296323963,
+      "fraction": "1661642321/2336402880"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 74.57772950528121,
+      "fraction": "12445973/16688592"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 78.37194379763818,
+      "fraction": "28610693/36506295"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 71.83242532212596,
+      "fraction": "93238603/129800160"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 79.61021902181528,
+      "fraction": "62000515/77880096"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 78.12435413536214,
+      "fraction": "30421661/38940048"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 69.63485248742717,
+      "fraction": "1626950699/2336402880"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 82.58693723233212,
+      "fraction": "4594199/5562864"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 81.90261193309263,
+      "fraction": "79732291/97350120"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 76.86551970009556,
+      "fraction": "224486027/292050360"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 83.89043348551257,
+      "fraction": "245002313/292050360"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 83.56478981912572,
+      "fraction": "488102539/584100720"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 77.08335576097218,
+      "fraction": "112561109/146025180"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 86.46060049369568,
+      "fraction": "50501699/58410072"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 83.32337511927737,
+      "fraction": "243346217/292050360"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 75.8569826792886,
+      "fraction": "221540591/292050360"
+    },
+    {
+      "model": "transformer",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.03546984157116,
+      "fraction": "254187403/292050360"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 78.50128416208766,
+      "fraction": "229263283/292050360"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 71.5988136001613,
+      "fraction": "1672836743/2336402880"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 77.63114450535174,
+      "fraction": "226722037/292050360"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 78.90312774310567,
+      "fraction": "1843494949/2336402880"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 71.69807285120278,
+      "fraction": "239307977/333771840"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 80.93636590620878,
+      "fraction": "59093737/73012590"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 77.91456625836722,
+      "fraction": "60679939/77880096"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 68.40451912985144,
+      "fraction": "4046089/5914944"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 82.45220635920462,
+      "fraction": "481603931/584100720"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 82.8356573503282,
+      "fraction": "483843671/584100720"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 75.72222526964185,
+      "fraction": "442294063/584100720"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 84.86190155697805,
+      "fraction": "27537721/32450040"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 83.53505008519764,
+      "fraction": "162642943/194700240"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 75.69518421411978,
+      "fraction": "110534029/146025180"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.24278323094688,
+      "fraction": "101917145/116820144"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 82.6486031381711,
+      "fraction": "241375543/292050360"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 74.38222110049787,
+      "fraction": "6896303/9271440"
+    },
+    {
+      "model": "transformer",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.38215063319902,
+      "fraction": "24304751/27814320"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 81.20488256717096,
+      "fraction": "42161627/51920064"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 81.52786646111308,
+      "fraction": "13605853/16688592"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 77.61482912570284,
+      "fraction": "1813395103/2336402880"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 83.88046285921374,
+      "fraction": "7258465/8653344"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 82.65182193235441,
+      "fraction": "482769887/584100720"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 83.03203533972703,
+      "fraction": "387992573/467280576"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 85.07189911527587,
+      "fraction": "94648681/111257280"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 82.20987790427651,
+      "fraction": "384150791/467280576"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 84.85437498690294,
+      "fraction": "220282229/259600320"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 87.79985872984372,
+      "fraction": "73262801/83442960"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 87.96500113884468,
+      "fraction": "102760841/116820144"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 89.66103671298333,
+      "fraction": "74815823/83442960"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 90.45896262548692,
+      "fraction": "18870409/20860740"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 88.7389298201858,
+      "fraction": "64790591/73012590"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.48518803400893,
+      "fraction": "267182821/292050360"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 90.3903686336836,
+      "fraction": "263985397/292050360"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 87.82608708306334,
+      "fraction": "512992807/584100720"
+    },
+    {
+      "model": "cnn",
+      "arm": "adam",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.26548294616038,
+      "fraction": "533082343/584100720"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 85.77549390796848,
+      "fraction": "66802037/77880096"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 84.55589046354882,
+      "fraction": "98778313/116820144"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 80.69937189086156,
+      "fraction": "628487483/778800960"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 86.59698026908784,
+      "fraction": "2023254341/2336402880"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 84.88331006508604,
+      "fraction": "1983216101/2336402880"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 86.06384490503623,
+      "fraction": "2010798151/2336402880"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 86.41019369056761,
+      "fraction": "336481709/389400480"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 83.0933111159322,
+      "fraction": "970697257/1168201440"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "seq",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 87.33104176793344,
+      "fraction": "58297285/66754368"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "raw",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 88.21633279274164,
+      "fraction": "103054447/116820144"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "raw",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 87.67651014023745,
+      "fraction": "512119127/584100720"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "raw",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 89.07363271183777,
+      "fraction": "52027973/58410072"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 89.76582497621301,
+      "fraction": "52432283/58410072"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 88.0092358044003,
+      "fraction": "25703129/29205036"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema100",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.41982978552055,
+      "fraction": "6356951/6953580"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 0,
+      "lr": 5e-05,
+      "cal_ap": 89.67992917385892,
+      "fraction": "65477639/73012590"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 1,
+      "lr": 1.5e-05,
+      "cal_ap": 86.91025975794038,
+      "fraction": "507643453/584100720"
+    },
+    {
+      "model": "cnn",
+      "arm": "identity",
+      "source": "mix",
+      "view": "ema300",
+      "rate": 2,
+      "lr": 0.00015,
+      "cal_ap": 91.64425306649169,
+      "fraction": "267647371/292050360"
+    }
+  ]
+}
