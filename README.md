@@ -1,6 +1,16 @@
 # OptCL · 持续学习优化器
 
-[当前方法与结果](matrix_evidence/current_zh.md) · [单文件 PyTorch 实现](matrix_evidence/optimizer.py) · [训练和恢复](matrix_evidence/usage_zh.md) · [数学推导](matrix_evidence/method_zh.md) · [44 篇论文与实验](matrix_evidence/reading_zh.md) · [开发记录](matrix_evidence/README.md)
+## 无边界优化器的最新实验
+
+[方法与实验汇总](matrix_evidence/boundary_free_zh.md) · [单文件 PyTorch 实现](matrix_balanced_v375/response_adam.py) · [冻结确认与逐域结果](matrix_balanced_v375/report_zh.md) · [恢复与计时](matrix_portable_v376/report_zh.md)
+
+**ResponseAdam** 对标准 Adam 的矩阵更新做低秩历史响应修正。优化器只读参数和总梯度，无需任务切换通知或样本缓存。PACS 96 像素开发留出集上，八颗新种子、四种顺序的 AP 相对 Adam 在 DeiT-Tiny 和 ResNet-18 上分别高 2.04 和 4.19 点。DeiT-Tiny 混合训练低 0.59 点，未通过预定容忍线。尚未开展本版的完整外部对比。
+
+## 早期有边界版本及其结果
+
+以下 FOGO、类增量和 7B 数据对应早期优化器，与上面的无边界候选分开报告。
+
+[早期方法与结果](matrix_evidence/current_zh.md) · [单文件 PyTorch 实现](matrix_evidence/optimizer.py) · [训练和恢复](matrix_evidence/usage_zh.md) · [数学推导](matrix_evidence/method_zh.md) · [44 篇论文与实验](matrix_evidence/reading_zh.md) · [开发记录](matrix_evidence/README.md)
 
 **用本阶段实际走过的方向，决定下一阶段哪些矩阵更新应当放慢。** 优化器把每 32 步交替分到两个时段，按位移的一致程度给左右方向赋权，每侧最多保留 8 个方向。下一阶段对动量做四轮谱迭代，在保护这些方向的同时，限制更新沿当前总梯度上升。新出现的矩阵没有历史，满足条件时用累计梯度确定参考方向和幅度。
 
