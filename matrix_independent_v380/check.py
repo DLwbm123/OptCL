@@ -56,6 +56,41 @@ def prerequisite():
     return {"seeds":ds,"delta":mean(ds)}
 
 
+def hits(r):
+    sizes=r["info"]["tests"]
+    domain=[round(a*n) for a,n in zip(r["stages"][-1]["all"],sizes)]
+    joint=round(r["metrics"]["final/acc_full"]*sum(sizes))
+    return domain,joint
+
+
+def validate_readout(r):
+    # The trainer calls test_task() per domain, then test(full=True) on one concatenation.
+    m=r["metrics"]
+    sizes=r["info"]["tests"]
+    n=sum(sizes)
+    per,full=hits(r)
+    assert 0<=full<=n and abs(full/n-m["final/acc_full"])<1.e-7
+    for j,k in enumerate(per):
+        assert abs(k/sizes[j]-m["final/acc_t"+str(j)])<1.e-7
+    if sum(per)==full and "readout_check" not in r:
+        return
+    d=r["readout_check"]
+    assert d["n"]==n and d["split_hits"]==per and d["combined_hits"]==full
+    assert d["gains"]-d["losses"]==full-sum(per)
+    assert 0<=d["gains"]+d["losses"]<=d["changed_predictions"]<=n
+    assert 0<=d["changed_batch_sizes"]<=d["changed_predictions"]
+    assert d["max_flip_excess"]<=1.e-7
+    assert 0<=d["max_logit_error"]<=1.e-4*max(1.,d["max_abs_logit"])
+
+
+def check_repeat(a,b):
+    for k in ("job","rule","info","row","gpu","version","dataset","profile","metrics"):
+        assert a[k]==b[k],k
+    for u,v in zip(a["stages"],b["stages"]):
+        for k in ("stage","all","steps","rates","epochs","start_step","end_step","tick"):
+            assert u[k]==v[k],k
+
+
 def cells(r,plan,order,seed,arm):
     assert r["job"]==[0,0,order,seed,int(arm!="fogo")]
     assert r["rule"]==arm and r["dataset"]==plan["dataset"]
@@ -97,7 +132,7 @@ def cells(r,plan,order,seed,arm):
     m=r["metrics"]
     assert abs(mean(final)-m["cl/avg_acc"])<1.e-7
     assert abs(mean(final)-r["stages"][-1]["ap"])<1.e-7
-    assert abs(sum(grid[3,j][0] for j in range(4))/sum(info["tests"])-m["final/acc_full"])<1.e-7
+    validate_readout(r)
     af=[]
     for j in range(3):
         best=m[f"final/best_ever_t{j}"]
@@ -114,6 +149,11 @@ def verify(i,path,p=None):
     r=load(path)
     assert r["version"]==380 and r["row"]==i and r["gpu"]==p["device"]
     cells(r,p,order,seed,arm)
+    if i==1:
+        original=load(out/"original-1.json")
+        repeat=load(out/"repeat-1.json")
+        check_repeat(original,repeat)
+        assert r=={**original,"readout_check":repeat["readout_check"]}
     for j in range(i-i%4,i):
         prev=load(out/f"run-{j}.json")
         assert r["info"]==prev["info"]

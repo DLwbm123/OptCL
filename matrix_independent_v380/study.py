@@ -9,7 +9,8 @@ from collections import Counter
 import numpy as np
 import torch
 
-from check import archive, here, load, out, validate, verify
+from check import archive, here, load, out, validate, verify, hits, check_repeat
+from readout import audit
 
 sys.path.insert(0,str(here.parent))
 from matrix_balanced_v375.response_adam import ResponseAdam
@@ -211,7 +212,19 @@ def main():
         loop.describe=lambda task,job:describe(task,job,plan,book)
         result=run.run()
     result.update(row=i,version=380,dataset=plan["dataset"],profile="default" if arm=="fogo" else None)
-    tmp=dest.with_suffix(".part")
+    split,joint=hits(result)
+    if i==1 or sum(split)!=joint:
+        # After all optimization, with the final model unchanged. No data retained.
+        result["readout_check"]=audit(run)
+        loop.progress("readout",i,result["readout_check"])
+    if i==1:
+        original=load(out/"original-1.json")
+        repeat=out/"repeat-1.json"
+        with repeat.open("x") as f:
+            f.write(json.dumps(result,allow_nan=False)+"\n")
+        check_repeat(original,result)
+        result={**original,"readout_check":result["readout_check"]}
+    tmp=dest.with_suffix(".checked")
     tmp.write_text(json.dumps(result,allow_nan=False)+"\n")
     verify(i,tmp,plan)
     tmp.replace(dest)
