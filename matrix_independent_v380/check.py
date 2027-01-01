@@ -80,7 +80,22 @@ def validate_readout(r):
     assert 0<=d["gains"]+d["losses"]<=d["changed_predictions"]<=n
     assert 0<=d["changed_batch_sizes"]<=d["changed_predictions"]
     assert d["max_flip_excess"]<=1.e-7
-    assert 0<=d["max_logit_error"]<=1.e-4*max(1.,d["max_abs_logit"])
+    assert 0<=d["max_logit_error"] and math.isfinite(d["max_logit_error"])
+    flags=r["precision_check"]
+    assert flags["deterministic"] and not flags["matmul_tf32"] and flags["conv_tf32"]
+    within=d["max_logit_error"]<=1.e-4*max(1.,d["max_abs_logit"])
+    assert flags["native_within"]==within
+    # Preserve a failed native precision check. Require both interventions to explain it.
+    for name in ("strict","padded"):
+        v=flags[name]
+        assert v["n"]==n and len(v["split_hits"])==4
+        assert v["max_flip_excess"]<=1.e-7
+        assert 0<=v["max_logit_error"]<=1.e-4*max(1.,v["max_abs_logit"])
+        assert v["combined_hits"]-sum(v["split_hits"])==v["gains"]-v["losses"]
+        if name=="padded":
+            assert v["changed_predictions"]==0 and v["changed_batch_sizes"]==0
+        if not within:
+            assert v["max_logit_error"]<d["max_logit_error"]
 
 
 def check_repeat(a,b):
@@ -153,7 +168,11 @@ def verify(i,path,p=None):
         original=load(out/"original-1.json")
         repeat=load(out/"repeat-1.json")
         check_repeat(original,repeat)
-        assert r=={**original,"readout_check":repeat["readout_check"]}
+        precision=load(out/"precision-1.json")
+        check_repeat(original,precision)
+        assert repeat["readout_check"]==precision["readout_check"]
+        assert r=={**original,"readout_check":repeat["readout_check"],
+                  "precision_check":precision["precision_check"]}
     for j in range(i-i%4,i):
         prev=load(out/f"run-{j}.json")
         assert r["info"]==prev["info"]

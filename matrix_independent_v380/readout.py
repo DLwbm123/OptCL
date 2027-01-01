@@ -4,7 +4,7 @@ from torch.utils.data import DataLoader
 
 
 @torch.inference_mode()
-def audit(run):
+def audit(run,pad=False):
     """Only aggregate counts and floating-point errors leave this function."""
     task,model=run.task,run.model
     device=next(model.parameters()).device
@@ -14,7 +14,10 @@ def audit(run):
     def read(ds):
         values,labels=[],[]
         for x,y in DataLoader(ds,batch_size=256,shuffle=False,num_workers=0):
-            z=model(x.to(device))
+            inputs=x.to(device)
+            if pad and len(inputs)<256:
+                inputs=torch.cat((inputs,inputs.new_zeros((256-len(inputs),*inputs.shape[1:]))))
+            z=model(inputs)[:len(y)]
             assert z.dtype==torch.float32 and z.shape==(len(y),65)
             values.append(z)
             labels.append(y.to(device))
@@ -47,6 +50,9 @@ def audit(run):
     joint_sizes=torch.full_like(sizes,256)
     if n%256:
         joint_sizes[-(n%256):]=n%256
+    if pad:
+        sizes.fill_(256)
+        joint_sizes.fill_(256)
     left,right=scores.argmax(1),full.argmax(1)
     flip=left!=right
     gain=(left!=truth)&(right==truth)

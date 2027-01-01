@@ -217,13 +217,28 @@ def main():
         # After all optimization, with the final model unchanged. No data retained.
         result["readout_check"]=audit(run)
         loop.progress("readout",i,result["readout_check"])
+        diag=result["readout_check"]
+        flags=dict(matmul_tf32=torch.backends.cuda.matmul.allow_tf32,
+                   conv_tf32=torch.backends.cudnn.allow_tf32,
+                   deterministic=torch.backends.cudnn.deterministic,
+                   native_within=diag["max_logit_error"]<=1.e-4*max(1.,diag["max_abs_logit"]))
+        # These diagnostic passes never feed back to the optimizer or the reported scores.
+        assert torch.backends.cudnn.enabled and not torch.backends.cudnn.benchmark
+        with torch.backends.cudnn.flags(enabled=True,benchmark=False,deterministic=True,allow_tf32=False):
+            assert not torch.backends.cudnn.allow_tf32
+            flags["strict"]=audit(run)
+        assert torch.backends.cudnn.allow_tf32==flags["conv_tf32"]
+        flags["padded"]=audit(run,pad=True)
+        result["precision_check"]=flags
+        loop.progress("verification",i,flags)
     if i==1:
         original=load(out/"original-1.json")
-        repeat=out/"repeat-1.json"
+        repeat=out/"precision-1.json"
         with repeat.open("x") as f:
             f.write(json.dumps(result,allow_nan=False)+"\n")
         check_repeat(original,result)
-        result={**original,"readout_check":result["readout_check"]}
+        result={**original,"readout_check":result["readout_check"],
+                "precision_check":result["precision_check"]}
     tmp=dest.with_suffix(".checked")
     tmp.write_text(json.dumps(result,allow_nan=False)+"\n")
     verify(i,tmp,plan)
