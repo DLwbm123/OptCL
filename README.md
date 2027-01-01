@@ -1,10 +1,20 @@
 # OptCL · 持续学习优化器
 
-## 无边界优化器的最新实验
+## 已冻结的 ResponseAdam
 
-[方法与实验汇总](matrix_evidence/boundary_free_zh.md) · [单文件 PyTorch 实现](matrix_balanced_v375/response_adam.py) · [冻结确认与逐域结果](matrix_balanced_v375/report_zh.md) · [恢复与计时](matrix_portable_v376/report_zh.md)
+[方法与实验汇总](matrix_evidence/boundary_free_zh.md) · [单文件 PyTorch 实现](matrix_balanced_v375/response_adam.py) · [冻结记录](matrix_evidence/response_adam_freeze_zh.md) · [FOGO 对齐实验计划](matrix_evidence/evaluation_plan_zh.md) · [恢复与计时](matrix_portable_v376/report_zh.md)
 
-**ResponseAdam** 对标准 Adam 的矩阵更新做低秩历史响应修正。优化器只读参数和总梯度，无需任务切换通知或样本缓存。PACS 96 像素开发留出集上，八颗新种子、四种顺序的 AP 相对 Adam 在 DeiT-Tiny 和 ResNet-18 上分别高 2.04 和 4.19 点。DeiT-Tiny 混合训练低 0.59 点，未通过预定容忍线。尚未开展本版的完整外部对比。
+**ResponseAdam** 从总梯度估计输入侧方向，记住矩阵参数在这些方向上的历史响应，周期性修正 Adam 的提议。优化器不接收任务编号或切换通知，不保存样本和激活。训练器仍按域安排数据，并在第一域之后固定 BN 统计。
+
+预训练 ResNet-18，四个域共享一个可训练分类头，无回放。每行采用三种域序、两颗种子，每域 15 轮。列出四域终点平均准确率 AP（%）及舍入前计算的配对差（百分点）。
+
+| 数据 | Adam 逐域重置 | Adam 连续 | FOGO | ResponseAdam | 相对连续 Adam | 相对 FOGO |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [PACS 224](matrix_alignment_v379/report_zh.md) | 82.10 | 82.79 | 87.68 | 90.55 | +7.75 | +2.86 |
+
+PACS 224 的六对里，本方法对连续 Adam 和 FOGO 均有提升。素描开头的两对中，逐域重建 Adam 领先本方法。该数据集与开发图像有交集。[Office-Home 验证方案](matrix_independent_v380/protocol_zh.md)另行预先登记。
+
+PACS 96 像素开发留出上的结论单独报告。[冻结确认](matrix_balanced_v375/report_zh.md)中，本方法相对默认 Adam 的 AP 提高 3.12 点，DeiT-Tiny 混合训练低 0.59 点，未通过原先的 0.50 点界限。[相同预算选择学习率](matrix_rates_v378/report_zh.md)后原参数仍高 2.96 点，双方同时选择平均权重读出时高 1.82 点。[96 像素 FOGO 对比](matrix_pair_v377/report_zh.md)不能替代上表的上游流程复测。
 
 ## 早期有边界版本及其结果
 
