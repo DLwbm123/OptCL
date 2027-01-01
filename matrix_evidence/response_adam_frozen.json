@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "method": "ResponseAdam",
+  "source": "matrix_balanced_v375/response_adam.py",
+  "revision": "2b4ec603f886633fe5c784be6c91a7aaf0cb66a6",
+  "git_blob": "2bf34d2219b492b9ae329e6dd020f960aa0cfc5a",
+  "optimizer": {
+    "lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0,
+    "amsgrad": false,
+    "seed": 0,
+    "gain": 0.05395185521001596,
+    "rank": 32,
+    "max_width": 8,
+    "sample_start": 1,
+    "sample_period": 10,
+    "refresh_period": 20,
+    "delay_windows": 1,
+    "correct_start": 45,
+    "correct_period": 5,
+    "eigenvalue_relative_cutoff": 0.000001,
+    "inverse_terms": 8,
+    "metric": "euclidean",
+    "reset_on_boundary": false,
+    "weight_averaging": false
+  },
+  "interface": {
+    "single_device": true,
+    "groups": 1,
+    "dense_every_step": true,
+    "parameter_dtype": "float32",
+    "requires_matrix": true,
+    "task_id": false,
+    "external_memory": false
+  },
+  "protocol_lr": {
+    "pacs_224": 0.00005,
+    "office_home_224": 0.00005,
+    "cifar10_derpp_planned": 0.002,
+    "cifar10_imbalance_planned": 0.001
+  },
+  "decision": {
+    "source": "matrix_alignment_v379/plan.json",
+    "dataset": "PACS",
+    "model": "ResNet-18",
+    "resolution": 224,
+    "metric": "AP",
+    "unit": "percentage_points",
+    "contrast": [
+      "response",
+      "continuous"
+    ],
+    "seeds": [
+      0,
+      1
+    ],
+    "orders": [
+      0,
+      1,
+      2
+    ],
+    "aggregate": "unrounded_mean_within_seed_then_equal_mean",
+    "criterion": "all(seed_mean > 0) and grand_mean >= 1.0",
+    "validity": "all 18 new and 6 archived streams complete and checked",
+    "pass": "first independent dataset on the same GPU only",
+    "fail": "hold independent training; keep frozen version and report"
+  }
+}
