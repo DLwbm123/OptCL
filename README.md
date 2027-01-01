@@ -11,8 +11,11 @@
 | 数据 | Adam 逐域重置 | Adam 连续 | FOGO | ResponseAdam | 相对连续 Adam | 相对 FOGO |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [PACS 224](matrix_alignment_v379/report_zh.md) | 82.10 | 82.79 | 87.68 | 90.55 | +7.75 | +2.86 |
+| [Office-Home 224](matrix_independent_v380/report_zh.md) | 66.97 | 68.20 | 74.48 | 73.47 | +5.27 | −1.01 |
 
-PACS 224 的六对里，本方法对连续 Adam 和 FOGO 均有提升。素描开头的两对中，逐域重建 Adam 领先本方法。该数据集与开发图像有交集。[Office-Home 验证方案](matrix_independent_v380/protocol_zh.md)另行预先登记。
+PACS 参与过开发，Office-Home 为冻结后新增。相对连续 Adam，两组各六对都提高，主要来自旧域少掉分。对使用真实切换信息的 FOGO，PACS 六对均高，Office-Home 六对均低。PACS 以素描开头的两对也低于逐域重建 Adam。每组只有两颗种子，不能据此断言统计等效或跨任务优越性。
+
+![相对连续 Adam 与 FOGO 的配对差及其分解](matrix_evidence/transfer.svg)
 
 PACS 96 像素开发留出上的结论单独报告。[冻结确认](matrix_balanced_v375/report_zh.md)中，本方法相对默认 Adam 的 AP 提高 3.12 点，DeiT-Tiny 混合训练低 0.59 点，未通过原先的 0.50 点界限。[相同预算选择学习率](matrix_rates_v378/report_zh.md)后原参数仍高 2.96 点，双方同时选择平均权重读出时高 1.82 点。[96 像素 FOGO 对比](matrix_pair_v377/report_zh.md)不能替代上表的上游流程复测。
 

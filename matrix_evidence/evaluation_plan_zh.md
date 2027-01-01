@@ -1,5 +1,9 @@
 # ResponseAdam 全面实验计划
 
+> **执行更新（2027 年 1 月 2 日）**　[预先登记的方案](https://github.com/DLwbm123/OptCL/blob/df71d0d39ee3da74349a05fadcf6531268e66236/matrix_evidence/evaluation_plan_zh.md)保持不变。以下正文保留登记当时的执行范围和成本预估。前两项已完成。后续项目为实验计划，未启动。
+>
+> [PACS 224](../matrix_alignment_v379/report_zh.md) 比连续 Adam 高 7.75 点，比 FOGO 高 2.86 点。[Office-Home 224](../matrix_independent_v380/report_zh.md) 比连续 Adam 高 5.27 点，比 FOGO 低 1.01 点。两组的首学和保持贡献见[配对分解](transfer.svg)。本版本继续冻结。后续优先检验 CIFAR-10 从头训练及外部 DER++，再做无需训练器切换操作的连续过渡验证。
+
 **第一目标是在相同训练流上量出历史响应比连续 Adam 多带来的收益。第二目标是检验，在不给优化器任务边界时，能否达到使用真实边界的 FOGO 的水平。** 两个问题分开报告。一个完整训练流指同一模型从初始化到最后一个任务结束，包含全部阶段评测。
 
 [方法冻结记录](response_adam_freeze_zh.md) · [参数和启动条件](response_adam_frozen.json) · [FOGO v2 正文](https://arxiv.org/html/2606.10406v2#S5) · [训练设置](https://arxiv.org/html/2606.10406v2#A5) · [补充结果](https://arxiv.org/html/2606.10406v2#A6) · [作者代码固定修订](https://github.com/CruiseResearchGroup/FOGO/tree/59a769f53c781c7ce5351551b1a4e948f6ca1619/continual_learning)

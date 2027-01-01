@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="616" viewBox="0 0 1250 616" font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" role="img">
+<title>ResponseAdam 相对连续 Adam 与 FOGO 的跨域 AP 差及分解</title>
+<rect x="0" y="0" width="1250" height="616" fill="white"/>
+<text x="34" y="47" fill="#162E43" font-size="29" font-weight="700" text-anchor="start">ResponseAdam 的 AP 差来自首学还是旧域保持？</text>
+<text x="35" y="83" fill="#4B6277" font-size="17" font-weight="400" text-anchor="start">224 像素   /   预训练 ResNet-18   /   无回放   /   本方法减对应对照，单位为百分点</text>
+<circle cx="944" cy="77" r="4.3" stroke="#4B6277" stroke-width="2.5" fill="#4B6277"/>
+<text x="960" y="83" fill="#4B6277" font-size="16" font-weight="400" text-anchor="start">种子 0</text>
+<circle cx="1046" cy="77" r="4.3" stroke="#4B6277" stroke-width="2.5" fill="white"/>
+<text x="1062" y="83" fill="#4B6277" font-size="16" font-weight="400" text-anchor="start">种子 1</text>
+<rect x="30" y="108" width="1190" height="46" fill="#EAF1F6"/>
+<text x="46" y="137" fill="#162E43" font-size="17" font-weight="650" text-anchor="start">数据集</text>
+<text x="212" y="137" fill="#162E43" font-size="17" font-weight="650" text-anchor="start">每行三组域序的 AP 差</text>
+<text x="879" y="137" fill="#162E43" font-size="17" font-weight="650" text-anchor="end">平均 ΔAP</text>
+<text x="1042" y="137" fill="#162E43" font-size="17" font-weight="650" text-anchor="end">首学贡献</text>
+<text x="1197" y="137" fill="#162E43" font-size="17" font-weight="650" text-anchor="end">保持贡献</text>
+<text x="45" y="186" fill="#162E43" font-size="18" font-weight="700" text-anchor="start">相对连续 Adam</text>
+<rect x="30" y="205" width="1190" height="64" fill="#F6F9FB"/>
+<text x="230.0" y="186" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">−1</text>
+<rect x="230.0" y="198" width="1" height="133" fill="#D9E3EC"/>
+<text x="263.6666666666667" y="186" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<rect x="263.6666666666667" y="198" width="2" height="133" fill="#73899C"/>
+<text x="364.66666666666663" y="186" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">3</text>
+<rect x="364.66666666666663" y="198" width="1" height="133" fill="#D9E3EC"/>
+<text x="465.66666666666663" y="186" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<rect x="465.66666666666663" y="198" width="1" height="133" fill="#D9E3EC"/>
+<text x="566.6666666666667" y="186" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">9</text>
+<rect x="566.6666666666667" y="198" width="1" height="133" fill="#D9E3EC"/>
+<text x="667.6666666666667" y="186" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">12</text>
+<rect x="667.6666666666667" y="198" width="1" height="133" fill="#D9E3EC"/>
+<text x="735.0" y="186" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">14</text>
+<rect x="735.0" y="198" width="1" height="133" fill="#D9E3EC"/>
+<text x="46" y="244" fill="#162E43" font-size="19" font-weight="600" text-anchor="start">PACS</text>
+<rect x="556.1023606628694" y="220" width="160.22909234119516" height="2" fill="#94A8BA"/>
+<text x="205" y="225" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<circle cx="716.3314530040645" cy="221" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="556.1023606628694" cy="221" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<rect x="596.8241848644439" y="237" width="33.81981575104123" height="2" fill="#94A8BA"/>
+<text x="205" y="242" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<circle cx="596.8241848644439" cy="238" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="630.6440006154851" cy="238" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<rect x="276.48983493233015" y="254" width="95.08279338397972" height="2" fill="#94A8BA"/>
+<text x="205" y="259" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<circle cx="276.48983493233015" cy="255" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="371.5726283163099" cy="255" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<text x="879" y="245" fill="#04796B" font-size="22" font-weight="700" text-anchor="end">+7.75</text>
+<text x="1042" y="245" fill="#04796B" font-size="22" font-weight="500" text-anchor="end">+0.38</text>
+<text x="1197" y="245" fill="#04796B" font-size="22" font-weight="500" text-anchor="end">+7.38</text>
+<text x="46" y="306" fill="#162E43" font-size="19" font-weight="600" text-anchor="start">Office-Home</text>
+<rect x="441.43529268363415" y="282" width="21.785353609031688" height="2" fill="#94A8BA"/>
+<text x="205" y="287" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<circle cx="463.22064629266583" cy="283" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="441.43529268363415" cy="283" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<rect x="436.9622184592764" y="299" width="12.64089270298632" height="2" fill="#94A8BA"/>
+<text x="205" y="304" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<circle cx="436.9622184592764" cy="300" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="449.60311116226273" cy="300" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<rect x="418.1035119324367" y="316" width="19.27782859257877" height="2" fill="#94A8BA"/>
+<text x="205" y="321" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<circle cx="418.1035119324367" cy="317" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="437.38134052501545" cy="317" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<text x="879" y="307" fill="#04796B" font-size="22" font-weight="700" text-anchor="end">+5.27</text>
+<text x="1042" y="307" fill="#04796B" font-size="22" font-weight="500" text-anchor="end">+0.15</text>
+<text x="1197" y="307" fill="#04796B" font-size="22" font-weight="500" text-anchor="end">+5.12</text>
+<text x="45" y="358" fill="#162E43" font-size="18" font-weight="700" text-anchor="start">相对 FOGO</text>
+<rect x="30" y="377" width="1190" height="64" fill="#F6F9FB"/>
+<text x="230.0" y="358" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">−3</text>
+<rect x="230.0" y="370" width="1" height="133" fill="#D9E3EC"/>
+<text x="275.9090909090909" y="358" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">−2</text>
+<rect x="275.9090909090909" y="370" width="1" height="133" fill="#D9E3EC"/>
+<text x="367.72727272727275" y="358" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<rect x="367.72727272727275" y="370" width="2" height="133" fill="#73899C"/>
+<text x="459.5454545454545" y="358" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<rect x="459.5454545454545" y="370" width="1" height="133" fill="#D9E3EC"/>
+<text x="551.3636363636364" y="358" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">4</text>
+<rect x="551.3636363636364" y="370" width="1" height="133" fill="#D9E3EC"/>
+<text x="643.1818181818182" y="358" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<rect x="643.1818181818182" y="370" width="1" height="133" fill="#D9E3EC"/>
+<text x="735.0" y="358" fill="#4B6277" font-size="14" font-weight="400" text-anchor="middle">8</text>
+<rect x="735.0" y="370" width="1" height="133" fill="#D9E3EC"/>
+<text x="46" y="416" fill="#162E43" font-size="19" font-weight="600" text-anchor="start">PACS</text>
+<rect x="411.5663782737023" y="392" width="3.71886403949145" height="2" fill="#94A8BA"/>
+<text x="205" y="397" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<circle cx="415.28524231319375" cy="389" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="411.5663782737023" cy="397" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<rect x="663.4708368456704" y="409" width="28.254735102177392" height="2" fill="#94A8BA"/>
+<text x="205" y="414" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<circle cx="691.7255719478478" cy="410" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="663.4708368456704" cy="410" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<rect x="390.51155447740757" y="426" width="32.346359065826846" height="2" fill="#94A8BA"/>
+<text x="205" y="431" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<circle cx="422.8579135432344" cy="427" r="4.3" stroke="#04796B" stroke-width="2.5" fill="#04796B"/>
+<circle cx="390.51155447740757" cy="427" r="4.3" stroke="#04796B" stroke-width="2.5" fill="white"/>
+<text x="879" y="417" fill="#04796B" font-size="22" font-weight="700" text-anchor="end">+2.86</text>
+<text x="1042" y="417" fill="#04796B" font-size="22" font-weight="500" text-anchor="end">+1.48</text>
+<text x="1197" y="417" fill="#04796B" font-size="22" font-weight="500" text-anchor="end">+1.39</text>
+<text x="46" y="478" fill="#162E43" font-size="19" font-weight="600" text-anchor="start">Office-Home</text>
+<rect x="356.64677637811354" y="454" width="0.8162890885606089" height="2" fill="#94A8BA"/>
+<text x="205" y="459" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<circle cx="356.64677637811354" cy="451" r="4.3" stroke="#B64730" stroke-width="2.5" fill="#B64730"/>
+<circle cx="357.46306546667415" cy="459" r="4.3" stroke="#B64730" stroke-width="2.5" fill="white"/>
+<rect x="323.67717402161077" y="471" width="4.179908167379665" height="2" fill="#94A8BA"/>
+<text x="205" y="476" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">1</text>
+<circle cx="323.67717402161077" cy="468" r="4.3" stroke="#B64730" stroke-width="2.5" fill="#B64730"/>
+<circle cx="327.85708218899043" cy="476" r="4.3" stroke="#B64730" stroke-width="2.5" fill="white"/>
+<rect x="276.1854775434881" y="488" width="10.724944501126345" height="2" fill="#94A8BA"/>
+<text x="205" y="493" fill="#4B6277" font-size="12" font-weight="400" text-anchor="middle">2</text>
+<circle cx="276.1854775434881" cy="489" r="4.3" stroke="#B64730" stroke-width="2.5" fill="#B64730"/>
+<circle cx="286.91042204461445" cy="489" r="4.3" stroke="#B64730" stroke-width="2.5" fill="white"/>
+<text x="879" y="479" fill="#B64730" font-size="22" font-weight="700" text-anchor="end">−1.01</text>
+<text x="1042" y="479" fill="#B64730" font-size="22" font-weight="500" text-anchor="end">−0.46</text>
+<text x="1197" y="479" fill="#B64730" font-size="22" font-weight="500" text-anchor="end">−0.55</text>
+<rect x="32" y="521" width="1186" height="1" fill="#CBDAE5"/>
+<text x="35" y="554" fill="#4B6277" font-size="16" font-weight="400" text-anchor="start">每个数据集从上到下为域序 0、1、2，线段连接同一域序的两颗种子。两组横轴范围不同。</text>
+<text x="35" y="585" fill="#4B6277" font-size="16" font-weight="400" text-anchor="start">平均 ΔAP = 首学差 − 0.75 × 旧域净降差。各列独立舍入。PACS 参与过开发，Office-Home 为冻结后的新数据。</text>
+</svg>
