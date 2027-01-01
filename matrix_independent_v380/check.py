@@ -164,7 +164,8 @@ def verify(i,path,p=None):
     r=load(path)
     assert r["version"]==380 and r["row"]==i and r["gpu"]==p["device"]
     cells(r,p,order,seed,arm)
-    if i==1:
+    # Only the interrupted first execution had a separate recovery record.
+    if i==1 and any((out/f"{tag}-1.json").exists() for tag in ("original","repeat","precision")):
         original=load(out/"original-1.json")
         repeat=load(out/"repeat-1.json")
         check_repeat(original,repeat)

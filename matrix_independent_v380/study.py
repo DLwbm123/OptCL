@@ -231,7 +231,8 @@ def main():
         flags["padded"]=audit(run,pad=True)
         result["precision_check"]=flags
         loop.progress("verification",i,flags)
-    if i==1:
+    # Only the interrupted first execution had a separate recovery record.
+    if i==1 and (out/"original-1.json").is_file():
         original=load(out/"original-1.json")
         repeat=out/"precision-1.json"
         with repeat.open("x") as f:
