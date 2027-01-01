@@ -1,0 +1,139 @@
+{
+  "version": 379,
+  "frozen": true,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "base_rows": [
+    0,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "orders": [
+    [
+      "photo",
+      "art_painting",
+      "cartoon",
+      "sketch"
+    ],
+    [
+      "art_painting",
+      "cartoon",
+      "sketch",
+      "photo"
+    ],
+    [
+      "sketch",
+      "photo",
+      "cartoon",
+      "art_painting"
+    ]
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "epochs": 15,
+  "resolution": 224,
+  "batch_size": 32,
+  "lr": 5e-05,
+  "gain": 0.05395185521001596,
+  "rule": "ResponseAdam",
+  "model": "ResNet-18",
+  "max_seconds": 28800,
+  "memory_fraction": 0.1,
+  "device": 4,
+  "jobs": [
+    [
+      0,
+      0,
+      "continuous"
+    ],
+    [
+      0,
+      0,
+      "response"
+    ],
+    [
+      0,
+      0,
+      "restart"
+    ],
+    [
+      0,
+      1,
+      "response"
+    ],
+    [
+      0,
+      1,
+      "restart"
+    ],
+    [
+      0,
+      1,
+      "continuous"
+    ],
+    [
+      1,
+      0,
+      "restart"
+    ],
+    [
+      1,
+      0,
+      "continuous"
+    ],
+    [
+      1,
+      0,
+      "response"
+    ],
+    [
+      1,
+      1,
+      "continuous"
+    ],
+    [
+      1,
+      1,
+      "response"
+    ],
+    [
+      1,
+      1,
+      "restart"
+    ],
+    [
+      2,
+      0,
+      "response"
+    ],
+    [
+      2,
+      0,
+      "restart"
+    ],
+    [
+      2,
+      0,
+      "continuous"
+    ],
+    [
+      2,
+      1,
+      "restart"
+    ],
+    [
+      2,
+      1,
+      "continuous"
+    ],
+    [
+      2,
+      1,
+      "response"
+    ]
+  ]
+}
