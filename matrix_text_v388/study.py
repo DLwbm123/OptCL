@@ -21,6 +21,8 @@ cfg = config()
 row = int(os.environ["ROW"])
 seed, rule = cfg["jobs"][row]
 lane = int(os.environ["LANE"])
+audit_run = os.environ.get("NUMERIC_CHECK", "0") == "1"
+prefix = "strict-" if audit_run else ""
 assert row in cfg["lanes"][lane]
 print("imports", row, int(time.time()), flush=True)
 import torch
@@ -29,9 +31,9 @@ from inputs import load, counts, blocks, steps, score, f1
 from network import build, backward, decoding
 from optim import continuous, reference, consolidate, bytes_used
 
-result = here / "results" / f"run-{row}.json"
-resume = here / "work" / f"resume-{row}.pt"
-scratch = here / "work" / f"next-{lane}.tmp"
+result = here / "results" / f"{prefix}run-{row}.json"
+resume = here / "work" / f"{prefix}resume-{row}.pt"
+scratch = here / "work" / f"{prefix}next-{lane}.tmp"
 
 
 def sync():
@@ -127,6 +129,8 @@ def run():
     torch.cuda.set_per_process_memory_fraction(limit / total)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
+    if audit_run:
+        torch.use_deterministic_algorithms(True)
     torch.manual_seed(seed)
     random.seed(seed)
     torch.set_float32_matmul_precision("highest")
@@ -143,6 +147,9 @@ def run():
                base_params=base_params, trainable=sum(p.numel() for p in params),
                matrices=len(params), banks=len(banks), device=torch.cuda.get_device_name(),
                audit=audit, schedule=schedule, stages=[], lr=cfg["lr"][rule])
+    if audit_run:
+        rec["deterministic"] = torch.are_deterministic_algorithms_enabled()
+        assert rec["deterministic"]
     print("loaded", row, rec["trainable"], round(sync()-start, 2), flush=True)
     if resume.is_file():
         rec, saved = restore(params, opt)
@@ -211,10 +218,10 @@ def run():
                      peak_reserved=torch.cuda.max_memory_reserved(), tick=tick)
         check_stage(cfg, rule, k, entry)
         rec["stages"].append(entry)
-        persist(rec, here / "work" / f"partial-{row}.json")
+        persist(rec, here / "work" / f"{prefix}partial-{row}.json")
         print("stage", row, k+1, tick, round(training, 2), round(evaluation, 2),
               [round(x["mean"], 2) for x in estimates], memory, flush=True)
-        if k in (2, 4, 6):
+        if k in ((4,) if audit_run else (2, 4, 6)):
             checkpoint(params, opt, saved, rec)
     assert tick == cfg["steps"]
     rec["active_seconds"] = sum(z["training"] + z["evaluation"] for z in rec["stages"])

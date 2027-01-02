@@ -4,7 +4,12 @@ set -euo pipefail
 umask 077
 test "$(findmnt -n -o TARGET -T .)" = /data
 test "$LANE" = 0 -o "$LANE" = 1
-exec 9>>"run-$LANE.lock"
+dir=.
+if test "${NUMERIC_CHECK:-0}" = 1; then
+    dir=check
+    test -d "$dir"
+fi
+exec 9>>"$dir/run-$LANE.lock"
 flock -n 9
 export JOB=run
 export CUDA_VISIBLE_DEVICES="$(nvidia-smi -i "$DEVICE" --query-gpu=uuid --format=csv,noheader)"
@@ -23,15 +28,15 @@ test -r ../matrix_instruction_pair_v331/assets/ref.py
 test -r ../matrix_balanced_v375/response_adam.py
 ulimit -c 0
 ulimit -f 8200000
-echo $$ > "run-$LANE.pid"
-echo running > "run-$LANE.exit"
-trap 'echo $? > "run-$LANE.exit"' EXIT
+echo $$ > "$dir/run-$LANE.pid"
+echo running > "$dir/run-$LANE.exit"
+trap 'echo $? > "$dir/run-$LANE.exit"' EXIT
 date -u
 remaining=$(( $(cat start.epoch) + 86400 - 100 - $(date +%s) ))
 (( remaining > 0 ))
 nice -n 12 timeout -k 15s "$remaining" python -B -u guard.py &
 child=$!
-echo "$child" > "timer-$LANE.pid"
+echo "$child" > "$dir/timer-$LANE.pid"
 trap 'kill -TERM "$child" 2>/dev/null || true' TERM INT
 wait "$child"
 date -u
