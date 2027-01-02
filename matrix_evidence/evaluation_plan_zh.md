@@ -10,8 +10,8 @@
 
 |顺序|问题与方案|新增轨迹|更新步数|记录|
 |---|---|---:|---:|---|
-|1|[miniImageNet 单遍小试](../matrix_online_v387/protocol_zh.md)，逐段噪声与 20 组类增量，各三种优化器|6|30,000|已启动|
-|2|[PACS 上关闭 FOGO 域间交接](../matrix_stream_v382/protocol_zh.md)，非官方消融|6|22,680|已登记|
+|1|[miniImageNet 单遍小试](../matrix_online_v387/protocol_zh.md)，逐段噪声与 20 组类增量，各三种优化器|6|30,000|[已完成](../matrix_online_v387/report_zh.md)|
+|2|[PACS 上关闭 FOGO 域间交接](../matrix_stream_v382/protocol_zh.md)，非官方消融|6|22,680|已启动|
 |3|[PACS 上的 SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|18|68,040|已登记|
 |4|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
 
