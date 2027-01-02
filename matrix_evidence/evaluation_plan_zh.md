@@ -14,7 +14,7 @@
 |2|[PACS 上关闭 FOGO 域间交接](../matrix_stream_v382/protocol_zh.md)，非官方消融|6|22,680|[已完成](../matrix_stream_v382/report_zh.md)|
 |3|[Qwen2.5-7B 八项连续指令微调](../matrix_text_v388/protocol_zh.md)，三种优化器、同一套适配器|3|2,715|已启动|
 |4|[PACS 上的 SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|18|68,040|[已完成](../matrix_reference_v383/report_zh.md)|
-|5|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
+|5|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已启动|
 
 合计 48 条、241,935 步。视觉队列仍按原相对顺序串行。7B 优先，使用两张卡并允许在第 2 项末尾先启动一个队列，全项目同时最多用两张卡。第 1 项由原先的五组完整结束后启动调整为该实验提前退出后启动。第 5 项的回放由训练器负责。[FOGO 的 Transformer 实验](transformer_zh.md)单独核对。第 3 项为变更基座后的纯文本扩展。完整十项 VQA 和 LLaMA-2 复测均暂停，GPT-2 和 RL 未加入。
 
@@ -25,6 +25,12 @@
 |问题与方案|新增轨迹|更新步数|记录|
 |---|---:|---:|---|
 |[八项指令微调的训练随机性](../matrix_text_repeat_v389/protocol_zh.md)，六颗新种子配对，前两颗含 FOGO|14|12,670|已登记|
+
+当六颗种子的主要复验与保持条件均通过，且时间允许时，用相同种子子集运行一项[方向机制诊断的登记](../matrix_text_direction_v390/protocol_zh.md)。按实际剩余双卡时间一次确定前四颗、前两颗或不启动。只改变草图的输入坐标符号，冻结方法的分数不随此对照更新。
+
+|问题与方案|新增轨迹|更新步数|记录|
+|---|---:|---:|---|
+|[七十亿参数适配器的输入方向对照](../matrix_text_direction_v390/protocol_zh.md)|至多 4|至多 3,620|有条件登记|
 
 ## 原先的方案与启动条件
 
