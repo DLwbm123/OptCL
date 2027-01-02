@@ -1,0 +1,113 @@
+{
+  "orders": [
+    [
+      "Real World",
+      "Art",
+      "Clipart",
+      "Product"
+    ],
+    [
+      "Art",
+      "Clipart",
+      "Product",
+      "Real World"
+    ],
+    [
+      "Product",
+      "Real World",
+      "Art",
+      "Clipart"
+    ]
+  ],
+  "domains": [
+    "Real World",
+    "Art",
+    "Clipart",
+    "Product"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "dataset": "Office-Home",
+  "resolution": 224,
+  "batch_size": 32,
+  "epochs": 15,
+  "precision": "FP32",
+  "frozen": true,
+  "gain": 0.05395185521001596,
+  "rule_revision": "2b4ec603f886633fe5c784be6c91a7aaf0cb66a6",
+  "lr": 5e-05,
+  "labels": 65,
+  "device": 4,
+  "memory_fraction": 0.1,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "clip": 1,
+  "version": 384,
+  "model": "DeiT-Tiny",
+  "max_seconds": 18000,
+  "cap_bytes": 2000000000,
+  "weights": "80e968688553f219e4a86f940ed945a23709c16f",
+  "jobs": [
+    [
+      0,
+      0,
+      "continuous"
+    ],
+    [
+      0,
+      0,
+      "response"
+    ],
+    [
+      0,
+      1,
+      "response"
+    ],
+    [
+      0,
+      1,
+      "continuous"
+    ],
+    [
+      1,
+      0,
+      "continuous"
+    ],
+    [
+      1,
+      0,
+      "response"
+    ],
+    [
+      1,
+      1,
+      "response"
+    ],
+    [
+      1,
+      1,
+      "continuous"
+    ],
+    [
+      2,
+      0,
+      "continuous"
+    ],
+    [
+      2,
+      0,
+      "response"
+    ],
+    [
+      2,
+      1,
+      "response"
+    ],
+    [
+      2,
+      1,
+      "continuous"
+    ]
+  ]
+}
