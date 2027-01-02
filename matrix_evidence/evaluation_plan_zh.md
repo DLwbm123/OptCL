@@ -6,16 +6,17 @@
 
 查看 Office-Home 扩展的部分结果后，停止该数据集的后续运行。保留[扩展的 8 条已完成记录](../matrix_external_v381/stopped_zh.md)，不补齐原计划，不作五组确认推断。取消该数据集在 v382、v383 中的行，v384 跨架构和 v385 混合流未启动。变更发生在看到部分效果之后，后续结论必须限定到实际测过的数据集与设置。原有的[七项登记](https://github.com/DLwbm123/OptCL/blob/3f437687398e5fccfa6c2080fd77605167d37843/matrix_evidence/evaluation_plan_zh.md)保留，已完成记录不挪入新对照。
 
-继续使用[冻结版本](response_adam_freeze_zh.md)。下表只计保留的四项新训练，已有配对对照不重复计数。参数、相对次序与比较标准不变。
+继续使用[冻结版本](response_adam_freeze_zh.md)。下表计入四项视觉训练和新增的一项语言训练，已有配对对照不重复计数。参数、相对次序与比较标准不变。
 
 |顺序|问题与方案|新增轨迹|更新步数|记录|
 |---|---|---:|---:|---|
 |1|[miniImageNet 单遍小试](../matrix_online_v387/protocol_zh.md)，逐段噪声与 20 组类增量，各三种优化器|6|30,000|[已完成](../matrix_online_v387/report_zh.md)|
 |2|[PACS 上关闭 FOGO 域间交接](../matrix_stream_v382/protocol_zh.md)，非官方消融|6|22,680|已启动|
-|3|[PACS 上的 SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|18|68,040|已登记|
-|4|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
+|3|[Qwen2.5-7B 八项连续指令微调](../matrix_text_v388/protocol_zh.md)，三种优化器、同一套适配器|3|2,715|已登记|
+|4|[PACS 上的 SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|18|68,040|已登记|
+|5|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
 
-合计 45 条、239,220 步，按上表顺序使用一张卡。第 1 项由原先的五组完整结束后启动调整为该实验提前退出后启动。第 4 项的回放由训练器负责。[FOGO 的 Transformer 实验](transformer_zh.md)单独核对。完整 7B 对照仍暂停，GPT-2 和 RL 未加入。
+合计 48 条、241,935 步。视觉队列仍按原相对顺序串行。7B 优先，使用两张卡并允许在第 2 项末尾先启动一个队列，全项目同时最多用两张卡。第 1 项由原先的五组完整结束后启动调整为该实验提前退出后启动。第 5 项的回放由训练器负责。[FOGO 的 Transformer 实验](transformer_zh.md)单独核对。第 3 项为变更基座后的纯文本扩展。完整十项 VQA 和 LLaMA-2 复测均暂停，GPT-2 和 RL 未加入。
 
 ## 原先的方案与启动条件
 

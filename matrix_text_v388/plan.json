@@ -1,0 +1,95 @@
+{
+  "version": 388,
+  "backbone": "Qwen/Qwen2.5-7B",
+  "revision": "5a8e0938505b903ba23a996430149c69a1a71527",
+  "source": "ModelScope",
+  "split_repo": "circle-hit/SAPT",
+  "split_revision": "52a52b920324c656bdb6dac08e43dc600ba22f21",
+  "upstream": "CruiseResearchGroup/FOGO",
+  "upstream_revision": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "optimizer_revision": "2b4ec603f886633fe5c784be6c91a7aaf0cb66a6",
+  "order": [
+    "1572",
+    "363",
+    "1290",
+    "181",
+    "002",
+    "1510",
+    "639",
+    "1729"
+  ],
+  "train": [
+    160,
+    1000,
+    1000,
+    338,
+    1000,
+    1000,
+    142,
+    1000
+  ],
+  "test": [
+    20,
+    100,
+    100,
+    43,
+    100,
+    100,
+    18,
+    100
+  ],
+  "seed": 42,
+  "optimizer_seed": 0,
+  "epochs": 5,
+  "batch": 32,
+  "micro": 16,
+  "train_tokens": 2304,
+  "eval_micro": 24,
+  "eval_tokens": 16384,
+  "max_source": 1024,
+  "max_target": 50,
+  "tail": 128,
+  "experts": 8,
+  "rank": 4,
+  "top_k": 2,
+  "alpha": 32,
+  "dropout": 0,
+  "aux": 0.1,
+  "weight_decay": 0,
+  "clip": 1,
+  "lr": {
+    "response": 0.00005,
+    "adamw": 0.00005,
+    "fogo": 0.0002
+  },
+  "max_seconds": 86400,
+  "stop_bytes": 32000000000,
+  "min_free_disk": 50000000000,
+  "min_free_mib": 57000,
+  "gpu_limit_mib": 53000,
+  "jobs": [
+    [
+      42,
+      "fogo"
+    ],
+    [
+      42,
+      "response"
+    ],
+    [
+      42,
+      "adamw"
+    ]
+  ],
+  "lanes": [
+    [
+      0
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "assess": "continuous online parameters only, greedy ROUGE-L F1, stemmed, maximum across references",
+  "steps": 905
+}
