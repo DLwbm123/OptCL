@@ -1,8 +1,25 @@
 # ResponseAdam 全面实验计划
 
-> **执行更新（2027 年 1 月 2 日）**　[预先登记的方案](https://github.com/DLwbm123/OptCL/blob/df71d0d39ee3da74349a05fadcf6531268e66236/matrix_evidence/evaluation_plan_zh.md)保持不变。以下正文保留登记当时的执行范围和成本预估。前两项已完成。后续项目为实验计划，未启动。
->
-> [PACS 224](../matrix_alignment_v379/report_zh.md) 比连续 Adam 高 7.75 点，比 FOGO 高 2.86 点。[Office-Home 224](../matrix_independent_v380/report_zh.md) 比连续 Adam 高 5.27 点，比 FOGO 低 1.01 点。两组的首学和保持贡献见[配对分解](transfer.svg)。本版本继续冻结。后续优先检验 CIFAR-10 从头训练及外部 DER++，再做无需训练器切换操作的连续过渡验证。
+## 2027 年 1 月 2 日追加的单卡实验
+
+[最初的登记](https://github.com/DLwbm123/OptCL/blob/df71d0d39ee3da74349a05fadcf6531268e66236/matrix_evidence/evaluation_plan_zh.md)已完成前两项。[PACS 224](../matrix_alignment_v379/report_zh.md) 比连续 Adam 高 7.75 点，比 FOGO 高 2.86 点。[Office-Home 224](../matrix_independent_v380/report_zh.md) 比连续 Adam 高 5.27 点，比 FOGO 低 1.01 点。[配对分解](transfer.svg)分别列出首学和保持贡献。
+
+以下按当前优先级排序。先在独立数据集复验方向和参考，再判断边界、外部对手、网络架构和训练流是否改变结论。保留[原始冻结版本](response_adam_freeze_zh.md)，不增加 EMA 读出或学习率搜索。表中只计需要新跑的轨迹。不同实验复用的同一批对照不能重复计数。
+
+|顺序|问题与方案|新增轨迹|更新步数|记录|
+|---|---|---:|---:|---|
+|1|[Office-Home 五组复验](../matrix_external_v381/protocol_zh.md)，分别看新增三颗及全部五颗种子|57|334,305|已启动|
+|2|[保留 FOGO 在线码本、关闭域间交接](../matrix_stream_v382/protocol_zh.md)，两套数据|12|57,870|已登记|
+|3|[SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|36|173,610|已登记|
+|4|[Office-Home DeiT-Tiny](../matrix_architecture_v384/protocol_zh.md)，三序两颗配对种子|12|70,380|已登记|
+|5|[局部混排与平稳混合](../matrix_transition_v385/protocol_zh.md)，八颗新种子、两架构、四个均衡顺序|160|233,760|已登记|
+|6|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
+
+计划合计 292 条、988,425 步。第 2 项属于非官方消融，保留原生对照。第 3 项只评价统一训练器下的迁移表现。第 5 项独立使用批量 128、BF16 前后向和 FP32 参数，不和分段训练的批量 32、FP32 读数直接相减。第 6 项的缓冲区只属于外部训练器。完成一项后才在同卡启动下一项。外部持续学习模块扩展、长任务序列和类别不平衡保留为后续研究。完整 7B 对照仍暂停，GPT-2 和 RL 未加入。
+
+## 原先的方案与启动条件
+
+以下保留初始范围和当时的成本估计，新增阶段的具体参数和停止规则见上表各自方案。
 
 **第一目标是在相同训练流上量出历史响应比连续 Adam 多带来的收益。第二目标是检验，在不给优化器任务边界时，能否达到使用真实边界的 FOGO 的水平。** 两个问题分开报告。一个完整训练流指同一模型从初始化到最后一个任务结束，包含全部阶段评测。
 
