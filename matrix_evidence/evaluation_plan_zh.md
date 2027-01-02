@@ -13,7 +13,7 @@
 |1|[miniImageNet 单遍小试](../matrix_online_v387/protocol_zh.md)，逐段噪声与 20 组类增量，各三种优化器|6|30,000|[已完成](../matrix_online_v387/report_zh.md)|
 |2|[PACS 上关闭 FOGO 域间交接](../matrix_stream_v382/protocol_zh.md)，非官方消融|6|22,680|[已完成](../matrix_stream_v382/report_zh.md)|
 |3|[Qwen2.5-7B 八项连续指令微调](../matrix_text_v388/protocol_zh.md)，三种优化器、同一套适配器|3|2,715|已启动|
-|4|[PACS 上的 SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|18|68,040|已登记|
+|4|[PACS 上的 SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|18|68,040|已启动|
 |5|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
 
 合计 48 条、241,935 步。视觉队列仍按原相对顺序串行。7B 优先，使用两张卡并允许在第 2 项末尾先启动一个队列，全项目同时最多用两张卡。第 1 项由原先的五组完整结束后启动调整为该实验提前退出后启动。第 5 项的回放由训练器负责。[FOGO 的 Transformer 实验](transformer_zh.md)单独核对。第 3 项为变更基座后的纯文本扩展。完整十项 VQA 和 LLaMA-2 复测均暂停，GPT-2 和 RL 未加入。
