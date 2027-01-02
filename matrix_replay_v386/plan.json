@@ -1,0 +1,102 @@
+{
+  "device": 4,
+  "memory_fraction": 0.1,
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "rule_revision": "2b4ec603f886633fe5c784be6c91a7aaf0cb66a6",
+  "gain": 0.05395185521001596,
+  "frozen": true,
+  "version": 386,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "archive_rows": [
+    2,
+    52,
+    54,
+    56,
+    58
+  ],
+  "derpp": {
+    "replay_batch_size": 16,
+    "buffer_size": 200,
+    "alpha": 0.25,
+    "beta": 0.25,
+    "temperature": 2.0
+  },
+  "batch_size": 128,
+  "epochs": 20,
+  "clip": [
+    2,
+    6
+  ],
+  "lr": 0.002,
+  "steps": 7900,
+  "max_seconds": 21600,
+  "cap_bytes": 2000000000,
+  "jobs": [
+    [
+      1,
+      "continuous"
+    ],
+    [
+      1,
+      "response"
+    ],
+    [
+      1,
+      "restart"
+    ],
+    [
+      2,
+      "response"
+    ],
+    [
+      2,
+      "restart"
+    ],
+    [
+      2,
+      "continuous"
+    ],
+    [
+      3,
+      "restart"
+    ],
+    [
+      3,
+      "continuous"
+    ],
+    [
+      3,
+      "response"
+    ],
+    [
+      4,
+      "continuous"
+    ],
+    [
+      4,
+      "response"
+    ],
+    [
+      4,
+      "restart"
+    ],
+    [
+      5,
+      "response"
+    ],
+    [
+      5,
+      "restart"
+    ],
+    [
+      5,
+      "continuous"
+    ]
+  ]
+}
