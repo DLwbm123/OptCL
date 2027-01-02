@@ -1,22 +1,21 @@
 # ResponseAdam 全面实验计划
 
-## 2027 年 1 月 2 日追加的单卡实验
+## 2027 年 1 月 2 日的范围调整
 
-[最初的登记](https://github.com/DLwbm123/OptCL/blob/df71d0d39ee3da74349a05fadcf6531268e66236/matrix_evidence/evaluation_plan_zh.md)已完成前两项。[PACS 224](../matrix_alignment_v379/report_zh.md) 比连续 Adam 高 7.75 点，比 FOGO 高 2.86 点。[Office-Home 224](../matrix_independent_v380/report_zh.md) 比连续 Adam 高 5.27 点，比 FOGO 低 1.01 点。[配对分解](transfer.svg)分别列出首学和保持贡献。
+已完成的 [PACS 224](../matrix_alignment_v379/report_zh.md) 比连续 Adam 高 7.75 点，比 FOGO 高 2.86 点。[Office-Home 224](../matrix_independent_v380/report_zh.md) 比连续 Adam 高 5.27 点，比 FOGO 低 1.01 点。[配对分解](transfer.svg)分别列出首学和保持贡献。
 
-以下按当前优先级排序。先在独立数据集复验方向和参考，再判断边界、外部对手、网络架构和训练流是否改变结论。保留[原始冻结版本](response_adam_freeze_zh.md)，不增加 EMA 读出或学习率搜索。表中只计需要新跑的轨迹。不同实验复用的同一批对照不能重复计数。
+查看 Office-Home 扩展的部分结果后，停止该数据集的后续运行。保留[扩展的 8 条已完成记录](../matrix_external_v381/stopped_zh.md)，不补齐原计划，不作五组确认推断。取消该数据集在 v382、v383 中的行，v384 跨架构和 v385 混合流未启动。变更发生在看到部分效果之后，后续结论必须限定到实际测过的数据集与设置。原有的[七项登记](https://github.com/DLwbm123/OptCL/blob/3f437687398e5fccfa6c2080fd77605167d37843/matrix_evidence/evaluation_plan_zh.md)保留，已完成记录不挪入新对照。
+
+继续使用[冻结版本](response_adam_freeze_zh.md)。下表只计保留的四项新训练，已有配对对照不重复计数。参数、相对次序与比较标准不变。
 
 |顺序|问题与方案|新增轨迹|更新步数|记录|
 |---|---|---:|---:|---|
-|1|[Office-Home 五组复验](../matrix_external_v381/protocol_zh.md)，分别看新增三颗及全部五颗种子|57|334,305|已启动|
-|2|[miniImageNet 单遍小试](../matrix_online_v387/protocol_zh.md)，逐段噪声与 20 组类增量，各三种优化器|6|30,000|已登记|
-|3|[保留 FOGO 在线码本、关闭域间交接](../matrix_stream_v382/protocol_zh.md)，两套数据|12|57,870|已登记|
-|4|[SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|36|173,610|已登记|
-|5|[Office-Home DeiT-Tiny](../matrix_architecture_v384/protocol_zh.md)，三序两颗配对种子|12|70,380|已登记|
-|6|[局部混排与平稳混合](../matrix_transition_v385/protocol_zh.md)，八颗新种子、两架构、四个均衡顺序|160|233,760|已登记|
-|7|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
+|1|[miniImageNet 单遍小试](../matrix_online_v387/protocol_zh.md)，逐段噪声与 20 组类增量，各三种优化器|6|30,000|已启动|
+|2|[PACS 上关闭 FOGO 域间交接](../matrix_stream_v382/protocol_zh.md)，非官方消融|6|22,680|已登记|
+|3|[PACS 上的 SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|18|68,040|已登记|
+|4|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
 
-计划合计 298 条、1,018,425 步。第 2 项按新增授权插入，只检查方向。第 3 项属于非官方消融，保留原生对照。第 4 项只评价统一训练器下的迁移表现。第 6 项独立使用批量 128、BF16 前后向和 FP32 参数，不和分段训练的批量 32、FP32 读数直接相减。第 7 项的缓冲区只属于外部训练器。完成一项后才在同卡启动下一项。外部持续学习模块扩展、长任务序列和类别不平衡保留为后续研究。完整 7B 对照仍暂停，GPT-2 和 RL 未加入。
+合计 45 条、239,220 步，按上表顺序使用一张卡。第 1 项由原先的五组完整结束后启动调整为该实验提前退出后启动。第 4 项的回放由训练器负责。[FOGO 的 Transformer 实验](transformer_zh.md)单独核对。完整 7B 对照仍暂停，GPT-2 和 RL 未加入。
 
 ## 原先的方案与启动条件
 

@@ -17,12 +17,10 @@ export XDG_CACHE_HOME="$PWD/cache" HF_HOME="$PWD/cache" TORCH_HOME="$BASE/cache"
 export CUDA_CACHE_PATH="$PWD/cache/cuda" TORCHINDUCTOR_CACHE_DIR="$PWD/cache/inductor" TRITON_CACHE_DIR="$PWD/cache/triton"
 export TORCHINDUCTOR_COMPILE_THREADS=1
 test -r ../visual_benchmark_v170/data/index.json
-test -r ../matrix_independent_v380/data/index.json
 test -f start.epoch
 test -r solver.py
 test -r ../matrix_stream_v382/flow.py
 test -r ../matrix_independent_v380/check.py
-test "$(cat ../matrix_independent_v380/run.exit)" = 0
 test -r ../visual_benchmark_v170/source/domain_il_pacs/train.py
 test -r "$BASE/cache/hub/checkpoints/resnet18-f37072fd.pth"
 test -r ../matrix_balanced_v375/response_adam.py

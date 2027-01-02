@@ -1,4 +1,4 @@
-"""Inputs, archived controls and repeated-measurement checks for two 224px streams."""
+"""Inputs, archived controls and repeated-measurement checks for the retained 224px stream."""
 from pathlib import Path
 from statistics import mean
 import math
@@ -18,12 +18,13 @@ roles=("response","continuous","fogo")
 def validate():
     p=load(here/"plan.json")
     assert __debug__ and p["version"]==382 and p["frozen"]
-    assert p["seeds"]==[0,1] and p["datasets"]==["Office-Home","PACS"]
+    assert p["seeds"]==[0,1] and p["datasets"]==["PACS"] and p["original_rows"]==[1,2,4,7,9,10]
     assert p["jobs"]==[[d,o,s,"online"] for o in range(3) for s in (0,1)
                        for d in (p["datasets"] if (s+o)%2==0 else p["datasets"][::-1])]
     assert p["max_seconds"]==21600 and p["cap_bytes"]==2_000_000_000
     assert p["profile"]=="upstream_initial" and p["memory_fraction"]==.1 and p["device"]==4
-    for d,ref in parents.items():
+    for d in p["datasets"]:
+        ref=parents[d]
         prev=ref.validate()
         assert p["orders"][d]==prev["orders"]
         for k in ("source","lr","model","epochs","batch_size","resolution","gain"):

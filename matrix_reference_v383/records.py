@@ -22,7 +22,8 @@ def validate():
     assert p["stable"]==dict(drift_budget_sq="auto",violation_memory=True,
                             dual_lr=.03,deadzone=.05,lambda_init=1.,weight_decay=0.)
     assert p["spin"]==dict(alpha=.05,beta=.05) and p["spin_reference"]=="2610.27835v1"
-    assert p["jobs"]==[[d,o,s,arms[(i+j)%3]] for i,(d,o,s,_) in enumerate(q["jobs"]) for j in range(3)]
+    assert p["original_rows"]==[3*k+j for k in q["original_rows"] for j in range(3)]
+    assert p["jobs"]==[[d,o,s,arms[(q["original_rows"][i]+j)%3]] for i,(d,o,s,_) in enumerate(q["jobs"]) for j in range(3)]
     return p
 
 

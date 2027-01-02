@@ -50,9 +50,9 @@ def collect(study,partial=False):
         data[d,o,s,a]=summarize(res,tag,r.cells(res,d,o,s,a),counts,domains)
     if not partial:
         new=len(p["jobs"])
-        assert len(list(study.out.glob("run-*.json")))==new and len(data)==36+new
+        assert len(list(study.out.glob("run-*.json")))==new and len(data)==18*len(p["datasets"])+new
         assert len(counts)==10*len(data) and len(domains)==4*len(data)
-        assert sum(x["steps"] for x in data.values() if x["version"]==p["version"])==57870*(new//12)
+        assert sum(x["steps"] for x in data.values() if x["version"]==p["version"])==sum(r.sizes[x[0]][3] for x in p["jobs"])
     return data,counts,domains
 
 

@@ -13,7 +13,7 @@ device=int(os.environ["DEVICE"])
 plan=json.loads((here/"plan.json").read_text())
 start=int((here/"start.epoch").read_text())
 deadline=start+min(plan["max_seconds"],21600)-120
-assert __debug__ and os.environ["JOB"]=="run" and len(plan["jobs"])==12
+assert __debug__ and os.environ["JOB"]=="run" and len(plan["jobs"])==6 and plan["datasets"]==["PACS"]
 
 
 def stop(signum, frame):
@@ -82,7 +82,7 @@ if __name__=="__main__":
     assert validate() == plan
     gate=prerequisite()
     print("accepted",gate["seeds"],flush=True)
-    for d in ("matrix_independent_v380","visual_benchmark_v170"):
+    for d in ("visual_benchmark_v170",):
         for f in ("index.json","pixels.npy"):
             assert (here.parent/d/"data"/f).is_file()
     for i in range(len(plan["jobs"])):
