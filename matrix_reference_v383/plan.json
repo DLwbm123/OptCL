@@ -1,0 +1,297 @@
+{
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "lr": 5e-05,
+  "model": "ResNet-18",
+  "epochs": 15,
+  "batch_size": 32,
+  "resolution": 224,
+  "gain": 0.05395185521001596,
+  "seeds": [
+    0,
+    1
+  ],
+  "frozen": true,
+  "device": 4,
+  "memory_fraction": 0.1,
+  "version": 383,
+  "cap_bytes": 2000000000,
+  "max_seconds": 32400,
+  "datasets": [
+    "Office-Home",
+    "PACS"
+  ],
+  "orders": {
+    "Office-Home": [
+      [
+        "Real World",
+        "Art",
+        "Clipart",
+        "Product"
+      ],
+      [
+        "Art",
+        "Clipart",
+        "Product",
+        "Real World"
+      ],
+      [
+        "Product",
+        "Real World",
+        "Art",
+        "Clipart"
+      ]
+    ],
+    "PACS": [
+      [
+        "photo",
+        "art_painting",
+        "cartoon",
+        "sketch"
+      ],
+      [
+        "art_painting",
+        "cartoon",
+        "sketch",
+        "photo"
+      ],
+      [
+        "sketch",
+        "photo",
+        "cartoon",
+        "art_painting"
+      ]
+    ]
+  },
+  "jobs": [
+    [
+      "Office-Home",
+      0,
+      0,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      0,
+      0,
+      "stable"
+    ],
+    [
+      "Office-Home",
+      0,
+      0,
+      "muon"
+    ],
+    [
+      "PACS",
+      0,
+      0,
+      "stable"
+    ],
+    [
+      "PACS",
+      0,
+      0,
+      "muon"
+    ],
+    [
+      "PACS",
+      0,
+      0,
+      "spin"
+    ],
+    [
+      "PACS",
+      0,
+      1,
+      "muon"
+    ],
+    [
+      "PACS",
+      0,
+      1,
+      "spin"
+    ],
+    [
+      "PACS",
+      0,
+      1,
+      "stable"
+    ],
+    [
+      "Office-Home",
+      0,
+      1,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      0,
+      1,
+      "stable"
+    ],
+    [
+      "Office-Home",
+      0,
+      1,
+      "muon"
+    ],
+    [
+      "PACS",
+      1,
+      0,
+      "stable"
+    ],
+    [
+      "PACS",
+      1,
+      0,
+      "muon"
+    ],
+    [
+      "PACS",
+      1,
+      0,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      1,
+      0,
+      "muon"
+    ],
+    [
+      "Office-Home",
+      1,
+      0,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      1,
+      0,
+      "stable"
+    ],
+    [
+      "Office-Home",
+      1,
+      1,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      1,
+      1,
+      "stable"
+    ],
+    [
+      "Office-Home",
+      1,
+      1,
+      "muon"
+    ],
+    [
+      "PACS",
+      1,
+      1,
+      "stable"
+    ],
+    [
+      "PACS",
+      1,
+      1,
+      "muon"
+    ],
+    [
+      "PACS",
+      1,
+      1,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      2,
+      0,
+      "muon"
+    ],
+    [
+      "Office-Home",
+      2,
+      0,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      2,
+      0,
+      "stable"
+    ],
+    [
+      "PACS",
+      2,
+      0,
+      "spin"
+    ],
+    [
+      "PACS",
+      2,
+      0,
+      "stable"
+    ],
+    [
+      "PACS",
+      2,
+      0,
+      "muon"
+    ],
+    [
+      "PACS",
+      2,
+      1,
+      "stable"
+    ],
+    [
+      "PACS",
+      2,
+      1,
+      "muon"
+    ],
+    [
+      "PACS",
+      2,
+      1,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      2,
+      1,
+      "muon"
+    ],
+    [
+      "Office-Home",
+      2,
+      1,
+      "spin"
+    ],
+    [
+      "Office-Home",
+      2,
+      1,
+      "stable"
+    ]
+  ],
+  "stable_revision": "764886a56334d0287f759a16e8de9f6b55bd49b0",
+  "stable": {
+    "drift_budget_sq": "auto",
+    "violation_memory": true,
+    "dual_lr": 0.03,
+    "deadzone": 0.05,
+    "lambda_init": 1.0,
+    "weight_decay": 0.0
+  },
+  "spin": {
+    "alpha": 0.05,
+    "beta": 0.05
+  },
+  "spin_reference": "2610.27835v1"
+}
