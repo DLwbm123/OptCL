@@ -1,0 +1,140 @@
+{
+  "source": "59a769f53c781c7ce5351551b1a4e948f6ca1619",
+  "lr": 5e-05,
+  "model": "ResNet-18",
+  "epochs": 15,
+  "batch_size": 32,
+  "resolution": 224,
+  "gain": 0.05395185521001596,
+  "seeds": [
+    0,
+    1
+  ],
+  "frozen": true,
+  "device": 4,
+  "memory_fraction": 0.1,
+  "version": 382,
+  "cap_bytes": 2000000000,
+  "max_seconds": 21600,
+  "datasets": [
+    "Office-Home",
+    "PACS"
+  ],
+  "profile": "upstream_initial",
+  "orders": {
+    "Office-Home": [
+      [
+        "Real World",
+        "Art",
+        "Clipart",
+        "Product"
+      ],
+      [
+        "Art",
+        "Clipart",
+        "Product",
+        "Real World"
+      ],
+      [
+        "Product",
+        "Real World",
+        "Art",
+        "Clipart"
+      ]
+    ],
+    "PACS": [
+      [
+        "photo",
+        "art_painting",
+        "cartoon",
+        "sketch"
+      ],
+      [
+        "art_painting",
+        "cartoon",
+        "sketch",
+        "photo"
+      ],
+      [
+        "sketch",
+        "photo",
+        "cartoon",
+        "art_painting"
+      ]
+    ]
+  },
+  "jobs": [
+    [
+      "Office-Home",
+      0,
+      0,
+      "online"
+    ],
+    [
+      "PACS",
+      0,
+      0,
+      "online"
+    ],
+    [
+      "PACS",
+      0,
+      1,
+      "online"
+    ],
+    [
+      "Office-Home",
+      0,
+      1,
+      "online"
+    ],
+    [
+      "PACS",
+      1,
+      0,
+      "online"
+    ],
+    [
+      "Office-Home",
+      1,
+      0,
+      "online"
+    ],
+    [
+      "Office-Home",
+      1,
+      1,
+      "online"
+    ],
+    [
+      "PACS",
+      1,
+      1,
+      "online"
+    ],
+    [
+      "Office-Home",
+      2,
+      0,
+      "online"
+    ],
+    [
+      "PACS",
+      2,
+      0,
+      "online"
+    ],
+    [
+      "PACS",
+      2,
+      1,
+      "online"
+    ],
+    [
+      "Office-Home",
+      2,
+      1,
+      "online"
+    ]
+  ]
+}
