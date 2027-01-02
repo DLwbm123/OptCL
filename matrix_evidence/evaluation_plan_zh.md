@@ -9,13 +9,14 @@
 |顺序|问题与方案|新增轨迹|更新步数|记录|
 |---|---|---:|---:|---|
 |1|[Office-Home 五组复验](../matrix_external_v381/protocol_zh.md)，分别看新增三颗及全部五颗种子|57|334,305|已启动|
-|2|[保留 FOGO 在线码本、关闭域间交接](../matrix_stream_v382/protocol_zh.md)，两套数据|12|57,870|已登记|
-|3|[SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|36|173,610|已登记|
-|4|[Office-Home DeiT-Tiny](../matrix_architecture_v384/protocol_zh.md)，三序两颗配对种子|12|70,380|已登记|
-|5|[局部混排与平稳混合](../matrix_transition_v385/protocol_zh.md)，八颗新种子、两架构、四个均衡顺序|160|233,760|已登记|
-|6|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
+|2|[miniImageNet 单遍小试](../matrix_online_v387/protocol_zh.md)，逐段噪声与 20 组类增量，各三种优化器|6|30,000|已登记|
+|3|[保留 FOGO 在线码本、关闭域间交接](../matrix_stream_v382/protocol_zh.md)，两套数据|12|57,870|已登记|
+|4|[SPIN、STABLE、Muon](../matrix_reference_v383/protocol_zh.md)，统一全参数训练器|36|173,610|已登记|
+|5|[Office-Home DeiT-Tiny](../matrix_architecture_v384/protocol_zh.md)，三序两颗配对种子|12|70,380|已登记|
+|6|[局部混排与平稳混合](../matrix_transition_v385/protocol_zh.md)，八颗新种子、两架构、四个均衡顺序|160|233,760|已登记|
+|7|[CIFAR-10 与外部 DER++](../matrix_replay_v386/protocol_zh.md)，从头训练，作者脚本口径|15|118,500|已登记|
 
-计划合计 292 条、988,425 步。第 2 项属于非官方消融，保留原生对照。第 3 项只评价统一训练器下的迁移表现。第 5 项独立使用批量 128、BF16 前后向和 FP32 参数，不和分段训练的批量 32、FP32 读数直接相减。第 6 项的缓冲区只属于外部训练器。完成一项后才在同卡启动下一项。外部持续学习模块扩展、长任务序列和类别不平衡保留为后续研究。完整 7B 对照仍暂停，GPT-2 和 RL 未加入。
+计划合计 298 条、1,018,425 步。第 2 项按新增授权插入，只检查方向。第 3 项属于非官方消融，保留原生对照。第 4 项只评价统一训练器下的迁移表现。第 6 项独立使用批量 128、BF16 前后向和 FP32 参数，不和分段训练的批量 32、FP32 读数直接相减。第 7 项的缓冲区只属于外部训练器。完成一项后才在同卡启动下一项。外部持续学习模块扩展、长任务序列和类别不平衡保留为后续研究。完整 7B 对照仍暂停，GPT-2 和 RL 未加入。
 
 ## 原先的方案与启动条件
 

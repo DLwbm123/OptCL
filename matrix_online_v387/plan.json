@@ -1,0 +1,64 @@
+{
+  "version": 387,
+  "dataset": "miniImageNet",
+  "frozen": true,
+  "seed": 781219,
+  "jobs": [
+    [
+      "noise",
+      "continuous"
+    ],
+    [
+      "noise",
+      "response"
+    ],
+    [
+      "noise",
+      "spin"
+    ],
+    [
+      "split",
+      "spin"
+    ],
+    [
+      "split",
+      "response"
+    ],
+    [
+      "split",
+      "continuous"
+    ]
+  ],
+  "batch_size": 10,
+  "steps": 5000,
+  "resolution": 84,
+  "lr": 0.001,
+  "weight_decay": 0,
+  "gain": 0.05395185521001596,
+  "spin": {
+    "alpha": 0.05,
+    "beta": 0.05
+  },
+  "noise_sd": [
+    0,
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28,
+    0.32,
+    0.36
+  ],
+  "replay": 0,
+  "rule_revision": "2b4ec603f886633fe5c784be6c91a7aaf0cb66a6",
+  "source": "6175ca034e56435acd82b8f17ff59f920f0bc45e",
+  "archive_version": 1,
+  "archive_size": 1073666401,
+  "device": 4,
+  "memory_fraction": 0.1,
+  "max_seconds": 7200,
+  "cap_bytes": 6000000000,
+  "sketch_seed": 0
+}
