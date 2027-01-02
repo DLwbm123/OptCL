@@ -63,7 +63,16 @@ def cells(r,s,a):
     joint=m["final/acc_full"]
     assert 0<=joint<=1 and abs(joint-round(joint*10000)/10000)<1.e-7
     if not base:
-        assert abs(mean(last)-joint)<1.e-7
+        b=r["batching"]
+        assert b["split_hits"]==[g[4,t] for t in range(5)]
+        assert b["full_hits"]==b["pooled_before"]==round(10000*joint)
+        assert 0<=b["changed_in_tail"]<=b["changed"]<=10000
+        assert b["pooled_gained"]>=0 and b["split_lost"]>=0
+        assert b["pooled_gained"]+b["split_lost"]<=b["changed"]
+        assert b["full_hits"]-sum(b["split_hits"])==b["pooled_gained"]-b["split_lost"]
+        assert all(math.isfinite(b[k]) and b[k]>=0 for k in
+                   ("max_logit_delta","max_switched_margin","pooled_repeat_delta"))
+        assert b["max_switched_margin"]<=2*b["max_logit_delta"]+1.e-6
     af=[]
     for t in range(4):
         assert abs(last[t]-m[f"final/acc_t{t}"])<1.e-7

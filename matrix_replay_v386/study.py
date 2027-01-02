@@ -5,6 +5,7 @@ import os
 import sys
 from pathlib import Path
 import torch
+from batches import FinalBatches
 from records import archive, here, out, validate, verify
 sys.path.insert(0,str(here.parent))
 from matrix_balanced_v375.response_adam import ResponseAdam
@@ -97,6 +98,12 @@ def main():
         replay=[]
 
         class Record(loop.Run):
+            def build(self,model,cfg,saved_codebooks=None,task_id=0):
+                obj=super().build(model,cfg,saved_codebooks,task_id)
+                if task_id==4:
+                    self.observer=FinalBatches(self)
+                return obj
+
             def log(self,record,**kw):
                 count=len(self.stages)
                 super().log(record,**kw)
@@ -144,7 +151,7 @@ def main():
         loop.init=init
         loop.Matrix=Instrument
         result=run.run()
-    result.update(row=i,version=386,last_best=run.last_best)
+    result.update(row=i,version=386,last_best=run.last_best,batching=run.observer.counts())
     tmp=dest.with_suffix(".checked")
     tmp.write_text(json.dumps(result,allow_nan=False)+"\n")
     verify(i,tmp,plan)
